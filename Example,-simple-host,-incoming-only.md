@@ -8,6 +8,7 @@ The most simple config is:
     }
 
     public-fw {
+      dhcp-client
       ping
       ssh
       drop log
