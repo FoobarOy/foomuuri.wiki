@@ -1,5 +1,11 @@
 # Host Firewall
 
+Following examples apply for:
+
+* Your personal laptop
+* Your personal workstation 
+* Corporate server behind router firewall
+
 ## Example config for incoming only
 
     zone {
