@@ -6,6 +6,7 @@ Following examples apply for:
 * Your personal workstation
 * Corporate server behind [[router firewall|Router-Firewall]]
 * Corporate server on cloud
+* Any other system with only one network connection
 
 ## Example configuration for incoming only
 
