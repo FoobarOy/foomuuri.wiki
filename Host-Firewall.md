@@ -35,7 +35,7 @@ Following examples apply for:
     public-fw {
       dhcp-client
       ping saddr_rate "5/second burst 20 packets"
-      ssh
+      ssh saddr_rate "5/minute"
       drop log
     }
 
@@ -63,7 +63,7 @@ Following examples apply for:
     public-fw {
       dhcp-client
       ping saddr_rate "5/second burst 20 packets"
-      ssh
+      ssh saddr_rate "5/minute"
       drop log
     }
 
