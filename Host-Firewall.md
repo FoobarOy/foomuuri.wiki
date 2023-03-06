@@ -5,6 +5,7 @@ Following examples apply for:
 * Your personal laptop
 * Your personal workstation 
 * Corporate server behind router firewall
+* Corporate server on cloud
 
 ## Example config for incoming only
 
