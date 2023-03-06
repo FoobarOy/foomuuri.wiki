@@ -3,11 +3,11 @@
 Following examples apply for:
 
 * Your personal laptop
-* Your personal workstation 
-* Corporate server behind router firewall
+* Your personal workstation
+* Corporate server behind [[router firewall|Router-Firewall]]
 * Corporate server on cloud
 
-## Example config for incoming only
+## Example configuration for incoming only
 
     zone {
       fw
@@ -25,7 +25,12 @@ Following examples apply for:
       accept
     }
 
-## Example config for bidirectional
+Above example is the simplest possible firewall. It allows incoming
+(public-fw) ping and SSH traffic, plus DHCP reply packets. All outgoing
+(fw-public) traffic is accepted.
+
+
+## Example configuration for bidirectional
 
     zone {
       fw
@@ -52,7 +57,7 @@ Following examples apply for:
       reject log
     }
 
-## Example config for multi-zone
+## Example configuration for multi-zone
 
     zone {
       fw

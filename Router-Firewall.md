@@ -1,5 +1,5 @@
 # Router Firewall
 
-## Example config for fw - public - internal
+## Example configuration for fw - public - internal
 
-## Example config for fw - public - dmz - internal
+## Example configuration for fw - public - dmz - internal
