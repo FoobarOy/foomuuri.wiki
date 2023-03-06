@@ -98,6 +98,7 @@ Following examples apply for:
       template outgoing_services
       googlemeet
       igmp
+      ipp
       mdns
       ssdp
       reject log
