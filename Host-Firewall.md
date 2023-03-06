@@ -1,0 +1,97 @@
+# Host Firewall
+
+## Example config for incoming only
+
+    zone {
+      fw
+      public
+    }
+
+    public-fw {
+      dhcp-client
+      ping
+      ssh
+      drop log
+    }
+
+    fw-public {
+      accept
+    }
+
+## Example config for bidirectional
+
+    zone {
+      fw
+      public
+    }
+
+    public-fw {
+      dhcp-client
+      ping saddr_rate "5/second burst 20 packets"
+      ssh
+      drop log
+    }
+
+    fw-public {
+      dhcp-server
+      domain
+      http
+      https
+      imap
+      ntp
+      ping
+      smtp
+      ssh
+      reject log
+    }
+
+## Example config for multi-zone
+
+    zone {
+      fw
+      public
+      home
+    }
+
+    public-fw {
+      dhcp-client
+      ping saddr_rate "5/second burst 20 packets"
+      ssh
+      drop log
+    }
+
+    home-fw {
+      dhcp-client
+      lsdp
+      mdns
+      ping
+      ssdb
+      ssh
+      drop log
+    }
+
+    template outgoing_services {
+      dhcp-server
+      domain
+      http
+      https
+      imap
+      ntp
+      ping
+      smtp
+      ssh
+    }
+
+    fw-public {
+      template outgoing_services
+      reject log
+    }
+
+    fw-home {
+      template outgoing_services
+      googlemeet
+      igmp
+      mdns
+      ssdp
+      reject log
+    }
