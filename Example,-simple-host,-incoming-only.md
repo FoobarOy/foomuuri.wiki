@@ -9,7 +9,7 @@ The most simple config is:
 
     public-fw {
       dhcp-client
-      ping saddr_rate "5/second burst 20 packets"
+      ping
       ssh
       drop log
     }
