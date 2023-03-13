@@ -78,6 +78,11 @@ template outgoing_services {
   ping
   ssh
 }
+
+fw-public {
+  template outgoing_services
+  reject log
+}
 ```
 
 ## zonemap
