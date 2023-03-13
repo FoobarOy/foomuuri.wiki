@@ -9,11 +9,98 @@ Raw `nftables` rules can be written to `/etc/foomuuri/*.nft` and they will be in
 See [[best practices|Best-Practices]] for recommendations how to split different sections to multiple configuration files.
 
 ## foomuuri
+
+```
+foomuuri {
+  log_rate "1/second burst 3 packets"
+  log_input yes
+  log_output yes
+  log_forward yes
+  log_rpfilter yes
+  log_invalid no
+  log_smurfs no
+  log_level "level info"
+  default_zone public
+  set_size 65535
+  rpfilter yes
+  counter no
+  dbus_firewalld no
+  recursion_limit 65535
+  nft_bin nft
+}
+```
+
 ## zone
+
+```
+zone {
+  fw
+  public
+}
+```
+
 ## macro
+
+```
+macro {
+  https       tcp 443; udp 443
+  googlemeet  udp 3478 19302-19309; https
+  goodhosts   10.0.0.1 10.0.0.2 fd00:f00::1 fd00:f00::2
+}
+```
+
 ## resolve
+
+```
+resolve {
+  @foobar_fi  foobar.fi
+}
+```
 ## zone-zone
+
+```
+public-fw {
+  dhcp-client
+  ping
+  ssh
+  drop log
+}
+```
+
 ## template
+
+```
+template outgoing_services {
+  dhcp-server
+  domain
+  https
+  ntp
+  ping
+  ssh
+}
+```
+
 ## zonemap
+
+```
+zonemap {
+  dst_ipsec dzone public new_dzone vpn
+  src_ipsec szone public new_szone vpn
+}
+```
+
 ## snat
+
+```
+snat {
+  saddr 10.0.0.0/8 oifname eth0 masquerade
+}
+```
+
 ## dnat
+
+```
+dnat {
+  daddr 10.0.0.1 http dnat to 10.0.0.2:8080
+}
+```
