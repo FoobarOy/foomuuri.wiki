@@ -13,9 +13,9 @@ or multiple files. Following is just a recommendation, not a rule:
   * `foomuuri.conf` contains everything but zone-zone sections.
   * `fw.conf` contains all xxx-fw sections (or fw-xxx).
   * `public.conf` contains all xxx-public sections (or public-xxx).
-* Subdirectories can be used, for exmaple `/etc/foomuuri/zones.d/fw.conf`.
+* Subdirectories can be used, for example `/etc/foomuuri/zones.d/fw.conf`.
 * Very large configuration could be split to multiple `fw-public.conf` etc.
-  files, containing only single zone-zone section.
+  files, containing only single zone-zone section per file.
 
 ## Zone names
 
