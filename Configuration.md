@@ -46,7 +46,8 @@ macro {
   https       tcp 443; udp 443
   googlemeet  udp 3478 19302-19309; https
   ssh_rate    saddr_rate "5/minute"
-  good_hosts  10.0.0.1 10.0.0.2 fd00:f00::1 fd00:f00::2
+  good_hosts  10.0.0.1 fd00:f00::1
+  good_hosts  + 10.0.0.2 fd00:f00::2
 }
 ```
 
