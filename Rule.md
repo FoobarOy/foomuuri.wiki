@@ -16,7 +16,7 @@ Each line in configuration section is a single rule. Long line can be split to m
 
 ## src_ipsec, dst_ipsec
 
-## accept, drop reject, return
+## accept, drop, reject, return
 
 ## masquerade, snat to, dnat to
 
