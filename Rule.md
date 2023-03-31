@@ -1,8 +1,11 @@
 # Rule
 
-Each line in configuration section is a single rule. Long line can be split
-to multiple lines by adding `\` to end of line. Single rule contains optional
-matching parts and statement part.
+Each line in configuration section is a single rule. Single rule contains
+optional matching parts and statement part.
+
+Comments can be written as `# comment`.
+
+Long line can be split to multiple lines by adding `\` to end of line.
 
 ## Matchers
 
@@ -109,8 +112,8 @@ to alter traffic source/destination.
 ### counter
 
 This flag adds byte and packet counter to rule. All traffic matching this
-rule will be counted and you can list counter values with `foomuuri list`.
-Example: `tcp 25 drop counter`
+rule will be counted and you can list counter values with `foomuuri list`
+command. Example: `tcp 25 drop counter`
 
 ### log
 
