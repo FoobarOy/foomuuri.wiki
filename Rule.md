@@ -108,13 +108,29 @@ to alter traffic source/destination.
 
 ### counter
 
+This flag adds byte and packet counter to rule. All traffic matching this
+rule will be counted and you can list counter values with `foomuuri list`.
+Example: `tcp 25 drop counter`
+
 ### log
+
+Write log entry (journal / syslog) when traffic matches this rule. Optional
+log text can be added. Default text is "zone-zone statement", for example
+"fw-public REJECT".
+
+Foomuuri will limit logging to [[log_rate|Configuration#foomuuri]] rate.
+Default value is to log first three entries per source IP and then one
+additional entry per second.
+
+## Rate limit
 
 ### global_rate
 
-### saddr_rate, saddr_rate_mask, saddr_rate_name
+### saddr_rate, daddr_rate
 
-### daddr_rate, daddr_rate_mask, daddr_rate_name
+### saddr_rate_mask, daddr_rate_mask
+
+### saddr_rate_name, daddr_rate_name
 
 ## Other
 

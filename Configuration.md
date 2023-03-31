@@ -2,11 +2,15 @@
 
 ## Configuration files
 
-Foomuuri reads configuration files from `/etc/foomuuri/*.conf` in alphabetical order, including all sub directories. Foomuuri also reads static configuration from `/usr/share/foomuuri/*.conf` which can be overwritten in `/etc/foomuuri`.
+Foomuuri reads configuration files from `/etc/foomuuri/*.conf` in alphabetical
+order, including all sub directories. Foomuuri also reads static configuration
+from `/usr/share/foomuuri/*.conf` which can be overwritten in `/etc/foomuuri`.
 
-Raw `nftables` rules can be written to `/etc/foomuuri/*.nft` and they will be included to generated ruleset.
+Raw `nftables` rules can be written to `/etc/foomuuri/*.nft` and they will be
+included to generated ruleset.
 
-See [[best practices|Best-Practices]] for recommendations how to split different sections to multiple configuration files.
+See [[best practices|Best-Practices]] for recommendations how to split
+different sections to multiple configuration files.
 
 ## foomuuri
 
@@ -50,6 +54,8 @@ macro {
   good_hosts  + 10.0.0.2 fd00:f00::2
 }
 ```
+
+All known macros can be listed with `foomuuri list macro` command.
 
 ## resolve
 

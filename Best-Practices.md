@@ -23,28 +23,28 @@ Following zones names are recommended, but you can use whatever you want to.
 
 ### fw
 
-The only fixed zone name is `fw`, shortcut from "firewall". It means the 
+The only fixed zone name is `fw`, shortcut from "firewall". It means the
 computer running Foomuuri, similar to "localhost" in hostnames.
 
 ### public
 
-`public` is the default external network zone, similar to "internet". Basic 
+`public` is the default external network zone, similar to "internet". Basic
 host firewall has only `fw` and `public` zones. If you decide to use some
-other name then you should configure it in 
+other name then you should configure it in
 [[foomuuri { default_zone }|Configuration#foomuuri]] section.
 
 `public` is for use in public areas. You do not trust the other computers on
-networks to not harm your computer. 
+networks to not harm your computer.
 
 ### home
 
 Similar to `public`, but for use in home areas. You mostly trust the other
-computers on networks to not harm your computer. 
+computers on networks to not harm your computer.
 
 ### work
 
 Similar to `public`, but for use in work areas. You mostly trust the other
-computers on networks to not harm your computer. 
+computers on networks to not harm your computer.
 
 ### internal
 
