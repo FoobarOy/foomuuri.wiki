@@ -135,6 +135,8 @@ additional entry per second.
 
 ### saddr_rate_name, daddr_rate_name
 
+### saddr_daddr_rate, saddr_daddr_rate_mask, saddr_daddr_rate_name
+
 ## Other
 
 ### szone, dzone, new_szone, new_dzone
