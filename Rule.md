@@ -66,7 +66,7 @@ Matches multicast or broadcast traffic. By default Foomuuri will drop all
 multicast and broadcast messages. Rule `broadcast udp 11430` allows broadcast
 messages on UDP port 11430.
 
-### src_ipsec, dst_ipsec
+### sipsec, dipsec
 
 Matches incoming / outgoing IPsec traffic. This matcher can be used for
 example in `zonemap` to [[split|Configuration#zonemap]] IPsec and non-IPsec

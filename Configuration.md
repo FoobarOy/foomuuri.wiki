@@ -97,8 +97,8 @@ fw-public {
 
 ```
 zonemap {
-  dst_ipsec dzone public new_dzone vpn
-  src_ipsec szone public new_szone vpn
+  dipsec dzone public new_dzone vpn
+  sipsec szone public new_szone vpn
 }
 ```
 
