@@ -55,6 +55,8 @@ Matches incoming / outgoing interface name. This is used mostly on `snat`,
 `saddr 10.0.0.0/8 oifname eth0 masquerade` will match all traffic coming
 from 10.0.0.0/8, going to eth0, and masquerades it.
 
+Multiple interface names can be used.
+
 ### ipv4, ipv6
 
 Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
