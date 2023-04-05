@@ -16,7 +16,7 @@ dnf install ./foomuuri-0.*.noarch.rpm ./foomuuri-firewalld-0.*.noarch.rpm
 $EDITOR /etc/foomuuri/foomuuri.conf
 foomuuri check
 
-# Disable and stop your current firewall, for example:
+# Disable and stop current firewall, for example:
 systemctl disable firewalld.service
 systemctl disable shorewall.service
 systemctl disable shorewall6.service
@@ -27,7 +27,7 @@ nft flush ruleset
 systemctl enable foomuuri.service
 systemctl start foomuuri.service
 
-# Check your journal log for Foomuuri logging
+# Check journal log for Foomuuri logging
 journalctl --follow --dmesg
 ```
 
@@ -45,7 +45,7 @@ apt install ./foomuuri-0.*.deb ./foomuuri-firewalld-0.*.deb
 $EDITOR /etc/foomuuri/foomuuri.conf
 foomuuri check
 
-# Disable and stop your current firewall, for example:
+# Disable and stop current firewall, for example:
 systemctl disable firewalld.service
 systemctl disable shorewall.service
 systemctl disable shorewall6.service
@@ -56,7 +56,7 @@ nft flush ruleset
 systemctl enable foomuuri.service
 systemctl start foomuuri.service
 
-# Check your journal log for Foomuuri logging
+# Check journal log for Foomuuri logging
 journalctl --follow --dmesg
 ```
 
@@ -82,7 +82,7 @@ sudo systemctl daemon-reload
 $EDITOR /etc/foomuuri/foomuuri.conf
 foomuuri check
 
-# Disable and stop your current firewall, for example:
+# Disable and stop current firewall, for example:
 systemctl disable firewalld.service
 systemctl disable shorewall.service
 systemctl disable shorewall6.service
@@ -93,6 +93,6 @@ nft flush ruleset
 systemctl enable foomuuri.service
 systemctl start foomuuri.service
 
-# Check your journal log for Foomuuri logging
+# Check journal log for Foomuuri logging
 journalctl --follow --dmesg
 ```
