@@ -17,6 +17,7 @@ or multiple files. Following is just a recommendation, not a rule:
 * Very large configuration could be split to multiple `fw-public.conf` etc.
   files, containing only single zone-zone section per file.
 
+
 ## Zone names
 
 Following zones names are recommended, but you can use whatever you want to.

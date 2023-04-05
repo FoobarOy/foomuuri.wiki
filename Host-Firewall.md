@@ -8,6 +8,7 @@ Following examples apply for:
 * Corporate server on cloud
 * Any other system with only one network connection
 
+
 ## Example configuration for incoming only
 
 ```
@@ -98,6 +99,7 @@ Following outgoing traffic is allowed:
 * SMTP
 * SSH
 * Everything else is rejected and logged
+
 
 ## Example configuration for multi-zone
 

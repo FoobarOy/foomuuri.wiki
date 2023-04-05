@@ -7,6 +7,7 @@ Comments can be written as `# comment`.
 
 Long line can be split to multiple lines by adding `\` to end of line.
 
+
 ## Matchers
 
 ### tcp, udp, icmp, icmpv6, igmp, esp
@@ -88,6 +89,7 @@ outgoing TCP 2703 traffic from user `amavis`.
 Multiple uid / gid names or numbers can be specified. Negative value(s)
 works too, meaning all but specified value(s).
 
+
 ## Statements
 
 ### accept, drop, reject
@@ -134,6 +136,7 @@ log text can be added. Default text is "zone-zone statement", for example
 Foomuuri will limit logging to [[log_rate|Configuration#foomuuri]] rate.
 Default value is to log first three entries per source IP and then one
 additional entry per second.
+
 
 ## Rate limit
 
@@ -197,6 +200,7 @@ This is special form of `saddr_rate + daddr_rate`, usable when you have
 multiple destination IPs per service (DNS round-robin). In this rule
 both source and destination address are counted as check key, instead of only
 source or destination.
+
 
 ## Other
 

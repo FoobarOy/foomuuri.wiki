@@ -1,4 +1,64 @@
 # Getting Started
 
-Source code and compiled RPM files (Fedora, RHEL9) are available in
+The easiest way to install Foomuuri is to use precompiled files.
+
+
+## Fedora, RHEL9
+
+Precompiled RPM files are available in
 [[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+
+```
+# Install RPM packages
+dnf install foomuuri-0.*.noarch.rpm foomuuri-firewalld-0.*.noarch.rpm
+
+# Configure Foomuuri
+$EDITOR /etc/foomuuri/foomuuri.conf
+foomuuri check
+
+# Disable and stop your current firewall, for example:
+systemctl disable firewalld.service
+systemctl disable shorewall.service
+systemctl disable shorewall6.service
+systemctl disable shorewall-init.service
+nft flush ruleset
+
+# Enable and start Foomuuri
+systemctl enable foomuuri.service
+systemctl start foomuuri.service
+```
+
+Check your journal log for Foomuuri logging: `journalctl --follow --dmesg`
+
+
+## Source code
+
+Source code tarball is available in
+[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+
+```
+# Untar source
+tar xf foomuuri-0.??.tar.gz
+cd foomuuri-0.??
+
+# Install it to root filesystem
+sudo make install PREFIX=/
+sudo systemctl daemon-reload
+
+# Configure Foomuuri
+$EDITOR /etc/foomuuri/foomuuri.conf
+foomuuri check
+
+# Disable and stop your current firewall, for example:
+systemctl disable firewalld.service
+systemctl disable shorewall.service
+systemctl disable shorewall6.service
+systemctl disable shorewall-init.service
+nft flush ruleset
+
+# Enable and start Foomuuri
+systemctl enable foomuuri.service
+systemctl start foomuuri.service
+```
+
+Check your journal log for Foomuuri logging: `journalctl --follow --dmesg`
