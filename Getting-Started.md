@@ -1,11 +1,11 @@
 # Getting Started
 
-The easiest way to install Foomuuri is to use precompiled files.
+The easiest way to install Foomuuri is to use precompiled packages.
 
 
 ## Fedora, RHEL9
 
-Precompiled RPM files are available in
+Precompiled RPM packages are available in
 [[releases page|https://github.com/FoobarOy/foomuuri/releases]].
 
 ```
