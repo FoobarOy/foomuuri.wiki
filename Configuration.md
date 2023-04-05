@@ -15,7 +15,9 @@ different sections to multiple configuration files.
 
 ## foomuuri
 
-This section defines common options for Foomuuri. Default values are:
+This section defines common options for Foomuuri. Default values should
+be fine for most use cases and this section can be omitted. Default values
+are:
 
 ```
 foomuuri {
@@ -86,10 +88,33 @@ D-Bus and do the same thing.
 
 ## zone
 
+This section is required on all configurations and it lists all known
+zones.
+
 ```
 zone {
   fw
   public
+}
+```
+
+Above example defines two zones, `fw` and `public`. All configurations must
+have zone `fw`, which is the computer running Foomuuri, similar to "localhost"
+in hostnames. See [[best practices|Best-Practices#zone-names]] for recommended
+zone names.
+
+Above example assumes you are using `dbus_firewalld` emulation where
+interfaces are attached and detached to zones by NetworkManager. It's the
+recommended way.
+
+You can also use static interface to zone mapping by specifying interface
+name(s) after zone name:
+
+```
+zone {
+  fw                   # There can be no interface in fw
+  public    eth0       # eth0 is attached to public
+  dmz       eth1 eth2  # eth1 and eth2 are in dmz
 }
 ```
 
@@ -101,6 +126,8 @@ macro {
   https       tcp 443; udp 443
   googlemeet  udp 3478 19302-19309; https
   ssh_rate    saddr_rate "5/minute"
+
+  # Macro can be split to two lines with + (append) or \ (continue in next line)
   good_hosts  10.0.0.1 fd00:f00::1
   good_hosts  + 10.0.0.2 fd00:f00::2
 }
@@ -114,6 +141,7 @@ All known macros can be listed with `foomuuri list macro` command.
 ```
 resolve {
   @foobar_fi  foobar.fi
+  @fooweb     foo-web.foobar.fi bar-web.foobar.fi
 }
 ```
 
