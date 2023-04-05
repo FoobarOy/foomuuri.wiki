@@ -32,7 +32,7 @@ journalctl --follow --dmesg
 ```
 
 
-## Debian
+## Debian, Ubuntu
 
 Precompiled deb packages are available in
 [[releases page|https://github.com/FoobarOy/foomuuri/releases]].
