@@ -32,6 +32,35 @@ journalctl --follow --dmesg
 ```
 
 
+## Debian
+
+Precompiled deb packages are available in
+[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+
+```
+# Install deb packages
+apt install foomuuri-0.*.deb foomuuri-firewalld-0.*.deb
+
+# Configure Foomuuri and verify it
+$EDITOR /etc/foomuuri/foomuuri.conf
+foomuuri check
+
+# Disable and stop your current firewall, for example:
+systemctl disable firewalld.service
+systemctl disable shorewall.service
+systemctl disable shorewall6.service
+systemctl disable shorewall-init.service
+nft flush ruleset
+
+# Enable and start Foomuuri
+systemctl enable foomuuri.service
+systemctl start foomuuri.service
+
+# Check your journal log for Foomuuri logging
+journalctl --follow --dmesg
+```
+
+
 ## Source code
 
 Source code tarball is available in
