@@ -12,7 +12,7 @@ Precompiled RPM files are available in
 # Install RPM packages
 dnf install foomuuri-0.*.noarch.rpm foomuuri-firewalld-0.*.noarch.rpm
 
-# Configure Foomuuri
+# Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
 foomuuri check
 
@@ -26,15 +26,19 @@ nft flush ruleset
 # Enable and start Foomuuri
 systemctl enable foomuuri.service
 systemctl start foomuuri.service
-```
 
-Check your journal log for Foomuuri logging: `journalctl --follow --dmesg`
+# Check your journal log for Foomuuri logging
+journalctl --follow --dmesg
+```
 
 
 ## Source code
 
 Source code tarball is available in
 [[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+
+Foomuuri depends on `nftables`, `python3-systemd`, `python3-dbus` and
+`python3-gobject`. Install these dependencies first.
 
 ```
 # Untar source
@@ -45,7 +49,7 @@ cd foomuuri-0.??
 sudo make install PREFIX=/
 sudo systemctl daemon-reload
 
-# Configure Foomuuri
+# Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
 foomuuri check
 
@@ -59,6 +63,7 @@ nft flush ruleset
 # Enable and start Foomuuri
 systemctl enable foomuuri.service
 systemctl start foomuuri.service
-```
 
-Check your journal log for Foomuuri logging: `journalctl --follow --dmesg`
+# Check your journal log for Foomuuri logging
+journalctl --follow --dmesg
+```

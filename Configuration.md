@@ -12,6 +12,7 @@ included to generated ruleset.
 See [[best practices|Best-Practices]] for recommendations how to split
 different sections to multiple configuration files.
 
+
 ## foomuuri
 
 ```
@@ -34,6 +35,7 @@ foomuuri {
 }
 ```
 
+
 ## zone
 
 ```
@@ -42,6 +44,7 @@ zone {
   public
 }
 ```
+
 
 ## macro
 
@@ -57,6 +60,7 @@ macro {
 
 All known macros can be listed with `foomuuri list macro` command.
 
+
 ## resolve
 
 ```
@@ -64,6 +68,8 @@ resolve {
   @foobar_fi  foobar.fi
 }
 ```
+
+
 ## zone-zone
 
 ```
@@ -74,6 +80,7 @@ public-fw {
   drop log
 }
 ```
+
 
 ## template
 
@@ -93,6 +100,7 @@ fw-public {
 }
 ```
 
+
 ## zonemap
 
 ```
@@ -102,6 +110,7 @@ zonemap {
 }
 ```
 
+
 ## snat
 
 ```
@@ -109,6 +118,7 @@ snat {
   saddr 10.0.0.0/8 oifname eth0 masquerade
 }
 ```
+
 
 ## dnat
 

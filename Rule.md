@@ -15,6 +15,9 @@ Long line can be split to multiple lines by adding `\` to end of line.
 Matches TCP / UDP / etc. traffic. This matcher must be followed by port
 number, for example `tcp 443` matches TCP traffic on port 443 (https).
 
+Instead of using `tcp 443` it's recommended to use pre-defined `https`
+macro. All known macros can be listed with `foomuuri list macro` command.
+
 ### sport, dport
 
 Matches source / destination port, followed by port number. `dport` matcher is
