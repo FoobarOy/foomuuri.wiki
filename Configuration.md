@@ -15,6 +15,8 @@ different sections to multiple configuration files.
 
 ## foomuuri
 
+This section defines common options for Foomuuri. Default values are:
+
 ```
 foomuuri {
   log_rate "1/second burst 3 packets"
@@ -26,14 +28,60 @@ foomuuri {
   log_smurfs no
   log_level "level info"
   default_zone public
-  set_size 65535
   rpfilter yes
   counter no
-  dbus_firewalld no
+  set_size 65535
   recursion_limit 65535
+  dbus_firewalld no
   nft_bin nft
 }
 ```
+
+`log_rate` is the default logging rate per source IP. Default value is to
+log first three entries per source IP and then one additional entry per second.
+Rate [[specification|Rule#global_rate]] is the same as in rate limit rule.
+
+`log_input` ... `log_smurfs` defines default value for specific logging.
+Value can be:
+
+* `yes` to log it with `log_rate`
+* `no` to not log
+* `"3/second burst 10 packets"` to log it with specific rate
+
+`log_level` is the syslog logging level.
+
+`default_zone` is the name of your outgoing internet zone.
+
+`rpfilter` is to enable or disable reverse path filtering. Value can be:
+
+* `yes` to enable it to all interfaces
+* `no` to disable it
+* `eth0 eth1 eth2` to enable it to specified interfaces `eth0 eth1 eth2`
+* `-eth1 -eth2` to enable it to all other interfaces than `eth1 eth2`
+
+`counter` is to add byte and packet [[counter|Rule#counter]] to all rules.
+Value can be:
+
+* `yes` to add it to all rules
+* `no` to not add it
+* `fw-public public-fw` to add it to all rules in `fw-public` and `public-fw`
+  sections
+
+`set_size` is the size for rate limit sets. Value 65535 is fine for normal
+hosts. For company firewall larger value is required, like 262143 (=2^18 - 1).
+This is the maximum amount of rate limit entries in kernel. If set is full,
+new entry can't be added and the traffic is accepted without rate limit. See
+`foomuuri list` for content of your active sets.
+
+`recursion_limit` is the internal limit to avoid template expansion loop.
+Increase this value if you get false "Possible template loop" error.
+
+`dbus_firewalld` is to enable or disable FirewallD D-Bus emulation inside
+Foomuuri. NetworkManager can tell FirewallD to attach and detach interfaces
+to zones via D-Bus call. This option enables Foomuuri to listen to FirewallD
+D-Bus and do the same thing.
+
+`nft_bin` is the name for `nft` binary. Full path can be specified if required.
 
 
 ## zone
