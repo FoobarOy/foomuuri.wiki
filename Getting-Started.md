@@ -10,7 +10,7 @@ Precompiled RPM packages are available in
 
 ```
 # Install RPM packages
-dnf install foomuuri-0.*.noarch.rpm foomuuri-firewalld-0.*.noarch.rpm
+dnf install ./foomuuri-0.*.noarch.rpm ./foomuuri-firewalld-0.*.noarch.rpm
 
 # Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
@@ -39,7 +39,7 @@ Precompiled deb packages are available in
 
 ```
 # Install deb packages
-apt install foomuuri-0.*.deb foomuuri-firewalld-0.*.deb
+apt install ./foomuuri-0.*.deb ./foomuuri-firewalld-0.*.deb
 
 # Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
