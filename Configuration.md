@@ -88,8 +88,7 @@ D-Bus and do the same thing.
 
 ## zone
 
-This section is required on all configurations and it lists all known
-zones.
+This section is required on all configurations. It lists all known zones.
 
 ```
 zone {
@@ -104,11 +103,12 @@ in hostnames. See [[best practices|Best-Practices#zone-names]] for recommended
 zone names.
 
 Above example assumes you are using `dbus_firewalld` emulation where
-interfaces are attached and detached to zones by NetworkManager. It's the
-recommended way.
+interfaces are attached and detached to zones by NetworkManager. It is the
+recommended way for laptops and personal servers.
 
 You can also use static interface to zone mapping by specifying interface
-name(s) after zone name:
+name(s) after zone name. This is useful for corporate servers with static
+network configuration.
 
 ```
 zone {
@@ -121,10 +121,18 @@ zone {
 
 ## macro
 
+Instead of writing rule `tcp 443` it's easier and more readable to use rule
+`https`. These alias names are called macros. Macro can be used in any part
+of rule you want to, defining rule fully or partially.
+
 ```
 macro {
+  # Define service as macro
+  smtp        tcp 25
   https       tcp 443; udp 443
   googlemeet  udp 3478 19302-19309; https
+
+  # Define rate limit as macro
   ssh_rate    saddr_rate "5/minute"
 
   # Macro can be split to two lines with + (append) or \ (continue in next line)
@@ -133,15 +141,43 @@ macro {
 }
 ```
 
+You can use above macros in zone-zone section:
+
+```
+fw-public {
+  https daddr good_hosts   # Allow https to specific IP addresses
+  tcp 23 daddr good_hosts  # Allow TCP 23 to specific IP addresses
+  https reject  # Reject all other https traffic
+  googlemeet    # Allow Google Meet to everywhere
+}
+
+public-fw {
+  ssh ssh_rate  # Allow incoming ssh with rate limit
+}
+```
+
 All known macros can be listed with `foomuuri list macro` command.
 
 
 ## resolve
 
+Instead of using static IP addresses Foomuuri can perform periodical DNS
+lookups for hostnames and store their IP addresses to set. Set name must begin
+with `@` character.
+
 ```
 resolve {
+  # Resolve foobar.fi and store it's IP addresses to @foobar_fi set
   @foobar_fi  foobar.fi
+
+  # Resolve multiple hostnames to set @fooweb
   @fooweb     foo-web.foobar.fi bar-web.foobar.fi
+  @fooweb     + baz-web.foobar.fi
+}
+
+fw-public {
+  https daddr @fooweb  # Allow https to above hostnames
+  https reject         # Reject all other https
 }
 ```
 
