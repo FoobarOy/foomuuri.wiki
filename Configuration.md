@@ -295,10 +295,17 @@ IP addresses to own zones.
 
 ## snat
 
+Source NAT is used to mangle traffic by using standard [[rules|Rule]].
+Example:
+
 ```
 snat {
+  # Masquerade all traffic from 10.0.0.0/8 going to eth0 interface.
+  # New outgoing IP is eth0's IP address.
   saddr 10.0.0.0/8 oifname eth0 masquerade
 
+  # Use outgoing IP 192.168.0.1 to all non-IPSEC traffic coming from
+  # 10.0.0.0/8 and going to eth1 interface.
   saddr 10.0.0.0/8 oifname eth1 -dipsec snat to 192.168.0.1
 }
 ```
@@ -306,12 +313,18 @@ snat {
 
 ## dnat
 
+Destination NAT is used to mangle traffic by using standard [[rules|Rule]].
+Example:
+
 ```
 dnat {
+  # http traffic to 10.0.0.1 is DNAT'ed to 10.0.0.2 port 8080
   daddr 10.0.0.1 http dnat to 10.0.0.2:8080
 
+  # All traffic from eth1 inteface is DNAT'ed to 10.0.0.3
   iifname eth1 dnat to 10.0.0.3
 
+  # http traffic to 10.0.0.4 coming from interface eth2 is DNAT'ed to 10.0.0.5
   iifname eth2 daddr 10.0.0.4 http dnat to 10.0.0.5
 }
 ```
