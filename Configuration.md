@@ -256,12 +256,41 @@ dmz-public {
 
 ## zonemap
 
+Normally Foomuuri will map incoming and outgoing traffic to zones by
+source and destination network interface. These interfaces are assigned to
+zones dynamically by NetworkManager, or configured static in
+[[zone|Configuration#zone]] section.
+
+Zonemap section can be used to map traffic to different zone by using
+standard [[rules|Rule]]. Example:
+
 ```
 zonemap {
+  # Map outgoing IPsec traffic that is going to zone "public" to use zone
+  # "vpn" instead.
   dipsec dzone public new_dzone vpn
+
+  # Same for incoming.
   sipsec szone public new_szone vpn
 }
+
+fw-public {
+  # Rules for non-IPsec traffic
+  ipsec   # You must allow IPsec traffic here and in public-fw
+  ...accept some traffic...
+  reject log
+}
+
+fw-vpn {
+  # Rules for IPsec traffic
+  ...accept some traffic...
+  reject log
+}
 ```
+
+Above example, splitting traffic to IPsec and non-IPsec zones is the most
+common use case. You could also use `daddr` and `saddr` to map some
+IP addresses to own zones.
 
 
 ## snat
@@ -269,6 +298,8 @@ zonemap {
 ```
 snat {
   saddr 10.0.0.0/8 oifname eth0 masquerade
+
+  saddr 10.0.0.0/8 oifname eth1 -dipsec snat to 192.168.0.1
 }
 ```
 
@@ -278,5 +309,9 @@ snat {
 ```
 dnat {
   daddr 10.0.0.1 http dnat to 10.0.0.2:8080
+
+  iifname eth1 dnat to 10.0.0.3
+
+  iifname eth2 daddr 10.0.0.4 http dnat to 10.0.0.5
 }
 ```
