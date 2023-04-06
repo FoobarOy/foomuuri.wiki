@@ -184,20 +184,49 @@ fw-public {
 
 ## zone-zone
 
+FromZone-ToZone section defines [[rules|Rule]] for traffic coming from
+FromZone and going to ToZone. Normally you first accept some traffic
+and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
+inside zone-zone section are parsed in listed order.
+
 ```
 public-fw {
+  # Allow some incoming traffic
   dhcp-client
   ping
   ssh
+
+  # Drop everything else
   drop log
 }
+
+fw-public {
+  # Allow some outgoing traffic
+  dhcp-server
+  domain
+  https
+  ping
+  ssh
+
+  # Reject everything else
+  reject log
+}
 ```
+
+If you have lot of zones there will be lot of zone-zone pairs. See
+[[best practices|Best-Practices#configuration-files]] for recommendations
+how to split them to multiple files. If you don't specify some zone-zone
+section then Foomuuri will automatically add one with `drop log` rule.
 
 
 ## template
 
+Template is similar to [[macro|Configuration#macro]] but it's used to
+define list of rules, while macro defines single rule. Example:
+
 ```
 template outgoing_services {
+  # Define template called "outgoing_services"
   dhcp-server
   domain
   https
@@ -207,7 +236,19 @@ template outgoing_services {
 }
 
 fw-public {
+  # Include template's content here
   template outgoing_services
+
+  # Continue with other rules
+  http
+  reject log
+}
+
+dmz-public {
+  # Use same template for traffic coming from dmz zone
+  template outgoing_services
+
+  # Continue with other rules
   reject log
 }
 ```
