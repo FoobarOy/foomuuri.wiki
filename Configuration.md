@@ -310,6 +310,8 @@ snat {
 }
 ```
 
+Remember to accept SNAT'ed traffic in zone-zone sections.
+
 
 ## dnat
 
@@ -328,3 +330,5 @@ dnat {
   iifname eth2 daddr 10.0.0.4 http dnat to 10.0.0.5
 }
 ```
+
+Remember to accept DNAT'ed traffic in zone-zone sections.

@@ -262,4 +262,13 @@ for another example.
 ### nft
 
 Raw nftables rule can written with `nft "raw rule here"`. This works in
-`zone-zone`, `zonemap`, `snat` and `dnat` sections.
+`zone-zone`, `zonemap`, `snat` and `dnat` sections. For example, `https`
+macro can be written as:
+
+```
+  nft "tcp dport 443 accept"
+  nft "udp dport 443 accept"
+```
+
+See [[nftables web page|https://wiki.nftables.org/]] for more information
+about it's syntax.

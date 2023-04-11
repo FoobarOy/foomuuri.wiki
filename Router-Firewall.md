@@ -3,6 +3,15 @@
 
 ## Example configuration for fw - public - internal
 
+This example is for small corporate network:
+
+* Single fw computer that runs:
+  * DHCP server
+  * DNS resolver
+* Email and all other services are run on cloud
+* Multiple laptops and workstations in internal network
+* Bidirectional firewalling
+
 ```
 zone {
   fw
@@ -11,37 +20,87 @@ zone {
 }
 
 snat {
-  # Masquerade internal to public
+  # Masquerade traffic from internal to public.
   saddr 10.0.0.0/8 oifname eth0 masquerade
 }
 
 public-fw {
+  # Allow only ping and SSH to fw.
+  ping saddr_rate "5/second burst 20 packets"
+  ssh saddr_rate "5/minute"
+  # If fw gets it's public IP with DHCP, add "dhcp-client" here.
   drop log
 }
 
 internal-fw {
+  # fw runs DHCP server and DNS resolver for internal network,
+  # plus basic SSH etc. rules.
+  dhcp-server
+  domain
+  domain-s
+  ntp
+  ping
+  ssh
   reject log
 }
 
 fw-public {
+  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
+  # Allow also SMTP so that fw can send email.
+  domain
+  domain-s
+  http
+  https
+  ntp
+  ping
+  smtp
+  ssh
+  # If fw gets it's public IP with DHCP, add "dhcp-server" here.
   reject log
 }
 
 internal-public {
+  # Laptops and workstations in internal network can access web and
+  # email services in internet. This ruleset is similar as fw-public
+  # in host firewall example. This is the most important zone-zone
+  # section to configure.
+  domain
+  domain-s
+  googlemeet
+  http
+  https
+  imap
+  ntp
+  ping
+  smtp
+  ssh
   reject log
 }
 
 public-internal {
+  # No traffic is allowed from internet to internal network.
   drop log
 }
 
 fw-internal {
+  # Very limited access from fw to internal network.
+  ping
+  ssh
   reject log
 }
 ```
 
 
 ## Example configuration for fw - public - dmz - internal
+
+This example is for larger corporate network:
+
+* Single fw computer that runs:
+  * DHCP server
+  * DNS resolver
+* Web and email services are run on premises, in dmz zone
+* Multiple laptops and workstations in internal network
+* Bidirectional firewalling
 
 ```
 zone {
@@ -52,55 +111,138 @@ zone {
 }
 
 snat {
-  # Masquerade internal to public
+  # Masquerade traffic from internal to public.
   saddr 10.0.0.0/8 oifname eth0 masquerade
 }
 
+dnat {
+  # DNAT incoming SMTP and HTTPS traffic from public to dmz server. This
+  # section is needed only if dmz server doesn't have public IP address.
+  iifname eth0 dnat smtp http https to 10.1.0.2
+}
+
+macro {
+  # Define rate limits as macros as same limits are used in public-fw and
+  # in public-dmz.
+  http_rate saddr_rate "100/second burst 400 packets" saddr_rate_name http_limit
+  mail_rate saddr_rate "1/second burst 10 packets"
+  ping_rate saddr_rate "5/second burst 20 packets"
+  ssh_rate  saddr_rate "5/minute"
+}
+
 public-fw {
+  # Allow only ping and SSH to fw.
+  ping ping_rate
+  ssh ssh_rate
   drop log
 }
 
 internal-fw {
+  # fw runs DHCP server and DNS resolver for internal network,
+  # plus basic SSH etc. rules.
+  dhcp-server
+  domain
+  domain-s
+  ntp
+  ping
+  ssh
   reject log
 }
 
 dmz-fw {
+  # Servers on dmz can access fw's basic services, similar to internal-fw.
+  dhcp-server
+  domain
+  domain-s
+  ntp
+  ping
+  ssh
   reject log
 }
 
 fw-public {
+  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
+  domain
+  domain-s
+  http
+  https
+  ntp
+  ping
+  ssh
   reject log
 }
 
 internal-public {
+  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
+  domain
+  domain-s
+  http
+  https
+  ntp
+  ping
+  ssh
   reject log
 }
 
 dmz-public {
+  # Servers on dmz can download software updates with https, plus
+  # transmit email.
+  http
+  https
+  ntp
+  ping
+  smtp
+  ssh
   reject log
 }
 
 public-internal {
+  # No traffic is allowed from internet to internal network.
   drop log
 }
 
 fw-internal {
+  # Very limited access from fw to internal network.
+  ping
+  ssh
   reject log
 }
 
 dmz-internal {
+  # Servers on dmz don't need any access to internal network.
   reject log
 }
 
 fw-dmz {
+  # fw can access dmz server services.
+  http
+  https
+  ping
+  smtp
+  ssh
   reject log
 }
 
+
 public-dmz {
+  # Allow traffic from internet to dmz server with rate limits.
+  http http_rate
+  https http_rate
+  smtp mail_rate
+  ping ping_rate
+  ssh ssh_rate
   drop log
 }
 
 internal-dmz {
+  # Laptops and workstations in internal network can access dmz server
+  # services.
+  http
+  https
+  imap
+  ping
+  smtp
+  ssh
   reject log
 }
 ```
