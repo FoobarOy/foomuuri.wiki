@@ -44,9 +44,8 @@ internal-fw {
   reject log
 }
 
-fw-public {
-  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
-  # Allow also SMTP so that fw can send email.
+template outgoing_services {
+  # Shared list of services for fw-public and internal-public.
   domain
   domain-s
   http
@@ -55,6 +54,12 @@ fw-public {
   ping
   smtp
   ssh
+}
+
+fw-public {
+  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
+  # Allow also SMTP so that fw can send email.
+  template outgoing_services
   # If fw gets it's public IP with DHCP, add "dhcp-server" here.
   reject log
 }
@@ -64,16 +69,9 @@ internal-public {
   # email services in internet. This ruleset is similar as fw-public
   # in host firewall example. This is the most important zone-zone
   # section to configure.
-  domain
-  domain-s
+  template outgoing_services
   googlemeet
-  http
-  https
   imap
-  ntp
-  ping
-  smtp
-  ssh
   reject log
 }
 
@@ -133,69 +131,64 @@ macro {
   ssh_rate  saddr_rate "5/minute"
 }
 
+template fw_services {
+  # Shared list of services running on fw. It runs DHCP server and DNS
+  # resolver for internal and dmz networks, plus basic SSH etc. rules.
+  dhcp-server
+  domain
+  domain-s
+  ntp
+  ping
+  ssh
+}
+
 public-fw {
-  # Allow only ping and SSH to fw.
+  # Allow only ping and SSH from internet to fw.
   ping ping_rate
   ssh ssh_rate
   drop log
 }
 
 internal-fw {
-  # fw runs DHCP server and DNS resolver for internal network,
-  # plus basic SSH etc. rules.
-  dhcp-server
-  domain
-  domain-s
-  ntp
-  ping
-  ssh
+  # Servers on internal network can access fw's basic services.
+  template fw_services
   reject log
 }
 
 dmz-fw {
   # Servers on dmz can access fw's basic services, similar to internal-fw.
-  dhcp-server
+  template fw_services
+  reject log
+}
+
+template public_services {
+  # Shared list of services that run on internet.
   domain
   domain-s
+  http
+  https
   ntp
   ping
   ssh
-  reject log
 }
 
 fw-public {
   # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
-  domain
-  domain-s
-  http
-  https
-  ntp
-  ping
-  ssh
+  template public_services
   reject log
 }
 
 internal-public {
-  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
-  domain
-  domain-s
-  http
-  https
-  ntp
-  ping
-  ssh
+  # Basic services from internal to internet: DNS queries, HTTPS, SSH, etc.
+  template public_services
+  googlemeet
   reject log
 }
 
 dmz-public {
-  # Servers on dmz can download software updates with https, plus
-  # transmit email.
-  http
-  https
-  ntp
-  ping
+  # Basic services from dmz to internet, plus SMTP for email transfer..
+  template public_services
   smtp
-  ssh
   reject log
 }
 
@@ -216,13 +209,18 @@ dmz-internal {
   reject log
 }
 
-fw-dmz {
-  # fw can access dmz server services.
+template dmz_services {
+  # Shared list of services that run on dmz.
   http
   https
   ping
   smtp
   ssh
+}
+
+fw-dmz {
+  # fw can access dmz server services.
+  template dmz_services
   reject log
 }
 
@@ -238,13 +236,9 @@ public-dmz {
 
 internal-dmz {
   # Laptops and workstations in internal network can access dmz server
-  # services.
-  http
-  https
+  # services, plus IMAP for reading email.
+  template dmz_services
   imap
-  ping
-  smtp
-  ssh
   reject log
 }
 ```
