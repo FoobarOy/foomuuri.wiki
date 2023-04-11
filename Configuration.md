@@ -304,9 +304,9 @@ snat {
   # New outgoing IP is eth0's IP address.
   saddr 10.0.0.0/8 oifname eth0 masquerade
 
-  # Use outgoing IP 192.168.0.1 to all non-IPsec traffic coming from
+  # Use outgoing IP 192.0.2.32 to all non-IPsec traffic coming from
   # 10.0.0.0/8 and going to eth1 interface.
-  saddr 10.0.0.0/8 oifname eth1 -dipsec snat to 192.168.0.1
+  saddr 10.0.0.0/8 oifname eth1 -dipsec snat to 192.0.2.32
 }
 ```
 

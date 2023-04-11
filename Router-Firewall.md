@@ -98,7 +98,9 @@ This example is for larger corporate network:
 * Single fw computer that runs:
   * DHCP server
   * DNS resolver
-* Web and email services are run on premises, in dmz zone
+* Single dmz computer that runs:
+  * Web server
+  * Email server
 * Multiple laptops and workstations in internal network
 * Bidirectional firewalling
 
@@ -118,7 +120,8 @@ snat {
 dnat {
   # DNAT incoming SMTP and HTTPS traffic from public to dmz server. This
   # section is needed only if dmz server doesn't have public IP address.
-  iifname eth0 dnat smtp http https to 10.1.0.2
+  iifname eth0 smtp http https dnat to 10.1.0.2  # public -> dmz
+  iifname eth1 daddr 192.0.2.32 smtp http https dnat to 10.1.0.2  # internal -> dmz
 }
 
 macro {
@@ -222,7 +225,6 @@ fw-dmz {
   ssh
   reject log
 }
-
 
 public-dmz {
   # Allow traffic from internet to dmz server with rate limits.
