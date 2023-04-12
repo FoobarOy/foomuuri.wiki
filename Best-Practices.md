@@ -31,8 +31,8 @@ computer running Foomuuri, similar to "localhost" in hostnames.
 
 `public` is the default external network zone, similar to "internet". Basic
 host firewall has only `fw` and `public` zones. If you decide to use some
-other name then you should configure it in
-[[foomuuri { default_zone }|Configuration#foomuuri]] section.
+other name then you should also configure it in
+[[foomuuri { dbus_zone }|Configuration#foomuuri]] section.
 
 `public` is for use in public areas. You do not trust the other computers on
 networks to not harm your computer.

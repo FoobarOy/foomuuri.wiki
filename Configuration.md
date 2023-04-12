@@ -29,7 +29,7 @@ foomuuri {
   log_invalid no
   log_smurfs no
   log_level "level info"
-  default_zone public
+  dbus_zone public
   rpfilter yes
   counter no
   set_size 65535
@@ -52,7 +52,8 @@ Value can be:
 
 `log_level` is the syslog logging level.
 
-`default_zone` is the name of your outgoing internet zone.
+`dbus_zone` is the name of your outgoing internet zone. This is used in
+D-Bus support.
 
 `rpfilter` is to enable or disable reverse path filtering. Value can be:
 
