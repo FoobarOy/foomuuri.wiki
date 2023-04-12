@@ -1,11 +1,11 @@
 # Router Firewall
 
 
-## Example configuration for fw - public - internal
+## Example configuration for localhost - public - internal
 
-This example is for small corporate network:
+This example is for small corporate firewall:
 
-* Single fw computer that runs:
+* Single firewall computer that runs:
   * DHCP server
   * DNS resolver
 * Email and all other services are run on cloud
@@ -14,7 +14,7 @@ This example is for small corporate network:
 
 ```
 zone {
-  fw
+  localhost
   public eth0
   internal eth1
 }
@@ -24,16 +24,16 @@ snat {
   saddr 10.0.0.0/8 oifname eth0 masquerade
 }
 
-public-fw {
-  # Allow only ping and SSH to fw.
+public-localhost {
+  # Allow only ping and SSH to localhost.
   ping saddr_rate "5/second burst 20 packets"
   ssh saddr_rate "5/minute"
-  # If fw gets it's public IP with DHCP, add "dhcp-client" here.
+  # If localhost gets it's public IP with DHCP, add "dhcp-client" here.
   drop log
 }
 
-internal-fw {
-  # fw runs DHCP server and DNS resolver for internal network,
+internal-localhost {
+  # localhost runs DHCP server and DNS resolver for internal network,
   # plus basic SSH etc. rules.
   dhcp-server
   domain
@@ -45,7 +45,7 @@ internal-fw {
 }
 
 template outgoing_services {
-  # Shared list of services for fw-public and internal-public.
+  # Shared list of services for localhost-public and internal-public.
   domain
   domain-s
   http
@@ -56,17 +56,17 @@ template outgoing_services {
   ssh
 }
 
-fw-public {
-  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
-  # Allow also SMTP so that fw can send email.
+localhost-public {
+  # Basic services from localhost to internet: DNS queries, HTTPS, SSH, etc.
+  # Allow also SMTP so that localhost can send email.
   template outgoing_services
-  # If fw gets it's public IP with DHCP, add "dhcp-server" here.
+  # If localhost gets it's public IP with DHCP, add "dhcp-server" here.
   reject log
 }
 
 internal-public {
   # Laptops and workstations in internal network can access web and
-  # email services in internet. This ruleset is similar as fw-public
+  # email services in internet. This ruleset is similar as localhost-public
   # in host firewall example. This is the most important zone-zone
   # section to configure.
   template outgoing_services
@@ -80,8 +80,8 @@ public-internal {
   drop log
 }
 
-fw-internal {
-  # Very limited access from fw to internal network.
+localhost-internal {
+  # Very limited access from localhost to internal network.
   ping
   ssh
   reject log
@@ -89,11 +89,11 @@ fw-internal {
 ```
 
 
-## Example configuration for fw - public - dmz - internal
+## Example configuration for localhost - public - dmz - internal
 
-This example is for larger corporate network:
+This example is for larger corporate firewall:
 
-* Single fw computer that runs:
+* Single firewall computer that runs:
   * DHCP server
   * DNS resolver
 * Single dmz computer that runs:
@@ -104,7 +104,7 @@ This example is for larger corporate network:
 
 ```
 zone {
-  fw
+  localhost
   public eth0
   internal eth1
   dmz eth2
@@ -123,16 +123,16 @@ dnat {
 }
 
 macro {
-  # Define rate limits as macros as same limits are used in public-fw and
-  # in public-dmz.
+  # Define rate limits as macros as same limits are used in public-localhost
+  # and in public-dmz.
   http_rate saddr_rate "100/second burst 400 packets" saddr_rate_name http_limit
   mail_rate saddr_rate "1/second burst 10 packets"
   ping_rate saddr_rate "5/second burst 20 packets"
   ssh_rate  saddr_rate "5/minute"
 }
 
-template fw_services {
-  # Shared list of services running on fw. It runs DHCP server and DNS
+template localhost_services {
+  # Shared list of services running on localhost. It runs DHCP server and DNS
   # resolver for internal and dmz networks, plus basic SSH etc. rules.
   dhcp-server
   domain
@@ -142,22 +142,23 @@ template fw_services {
   ssh
 }
 
-public-fw {
-  # Allow only ping and SSH from internet to fw.
+public-localhost {
+  # Allow only ping and SSH from internet to localhost.
   ping ping_rate
   ssh ssh_rate
   drop log
 }
 
-internal-fw {
-  # Servers on internal network can access fw's basic services.
-  template fw_services
+internal-localhost {
+  # Servers on internal network can access localhost's basic services.
+  template localhost_services
   reject log
 }
 
-dmz-fw {
-  # Servers on dmz can access fw's basic services, similar to internal-fw.
-  template fw_services
+dmz-localhost {
+  # Servers on dmz can access localhost's basic services, similar to
+  # internal-localhost.
+  template localhost_services
   reject log
 }
 
@@ -172,8 +173,8 @@ template public_services {
   ssh
 }
 
-fw-public {
-  # Basic services from fw to internet: DNS queries, HTTPS, SSH, etc.
+localhost-public {
+  # Basic services from localhost to internet: DNS queries, HTTPS, SSH, etc.
   template public_services
   reject log
 }
@@ -197,8 +198,8 @@ public-internal {
   drop log
 }
 
-fw-internal {
-  # Very limited access from fw to internal network.
+localhost-internal {
+  # Very limited access from localhost to internal network.
   ping
   ssh
   reject log
@@ -218,8 +219,8 @@ template dmz_services {
   ssh
 }
 
-fw-dmz {
-  # fw can access dmz server services.
+localhost-dmz {
+  # localhost can access dmz server services.
   template dmz_services
   reject log
 }

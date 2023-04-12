@@ -13,32 +13,32 @@ Following examples apply for:
 
 ```
 zone {
-  fw
+  localhost
   public
 }
 
-public-fw {
+public-localhost {
   dhcp-client
   ping
   ssh
   drop log
 }
 
-fw-public {
+localhost-public {
   accept
 }
 ```
 
 Above example is the simplest possible firewall. It allows incoming
-(`public-fw`) traffic:
+(`public-localhost`) traffic:
 
 * DHCP reply packets to obtain a lease from external DHCP server
 * Ping packets (no ping-flood protection)
 * SSH
 * Everything else is dropped and logged
 
-All outgoing (`fw-public`) traffic is accepted. This is usually safe, but
-more specific bidirectional firewall is safer.
+All outgoing (`localhost-public`) traffic is accepted. This is usually safe,
+but more specific bidirectional firewall is safer.
 
 Normally NetworkManager assigns network interfaces to zones via D-Bus and
 Foomuuri's FirewallD emulation. Alternative is to specify network interface(s)
@@ -46,7 +46,7 @@ in `zone` section:
 
 ```
 zone {
-  fw
+  localhost
   public eth0 wlan0
 }
 ```
@@ -56,18 +56,18 @@ zone {
 
 ```
 zone {
-  fw
+  localhost
   public
 }
 
-public-fw {
+public-localhost {
   dhcp-client
   ping saddr_rate "5/second burst 20 packets"
   ssh saddr_rate "5/minute"
   drop log
 }
 
-fw-public {
+localhost-public {
   dhcp-server
   domain
   http
@@ -105,19 +105,19 @@ Following outgoing traffic is allowed:
 
 ```
 zone {
-  fw
+  localhost
   public
   home
 }
 
-public-fw {
+public-localhost {
   dhcp-client
   ping saddr_rate "5/second burst 20 packets"
   ssh saddr_rate "5/minute"
   drop log
 }
 
-home-fw {
+home-localhost {
   dhcp-client
   lsdp
   mdns
@@ -139,12 +139,12 @@ template outgoing_services {
   ssh
 }
 
-fw-public {
+localhost-public {
   template outgoing_services
   reject log
 }
 
-fw-home {
+localhost-home {
   template outgoing_services
   googlemeet
   igmp
@@ -165,4 +165,4 @@ zones:
   zone when you're in a safe place, like at your home or office.
 
 This example also shows you how to use `template` to avoid listing
-same basic services in `fw-pubilc` and in `fw-home`.
+same basic services in `localhost-pubilc` and in `localhost-home`.

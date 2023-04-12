@@ -29,6 +29,7 @@ foomuuri {
   log_invalid no
   log_smurfs no
   log_level "level info"
+  localhost_zone localhost
   dbus_zone public
   rpfilter yes
   counter no
@@ -52,6 +53,9 @@ Value can be:
 
 `log_level` is the syslog logging level.
 
+`localhost_zone` is the name of zone used for the computer running Foomuuri,
+similar to "localhost" in hostnames.
+
 `dbus_zone` is the name of your outgoing internet zone. This is used in
 D-Bus support.
 
@@ -67,8 +71,8 @@ Value can be:
 
 * `yes` to add it to all rules
 * `no` to not add it
-* `fw-public public-fw` to add it to all rules in `fw-public` and `public-fw`
-  sections
+* `localhost-public public-localhost` to add it to all rules in
+  `localhost-public` and `public-localhost` sections
 
 `set_size` is the size for rate limit sets. Value 65535 is fine for normal
 hosts. For company firewall larger value is required, like 262143 (=2^18 - 1).
@@ -93,15 +97,15 @@ This section is required on all configurations. It lists all known zones.
 
 ```
 zone {
-  fw
+  localhost
   public
 }
 ```
 
-Above example defines two zones, `fw` and `public`. All configurations must
-have zone `fw`, which is the computer running Foomuuri, similar to "localhost"
-in hostnames. See [[best practices|Best-Practices#zone-names]] for recommended
-zone names.
+Above example defines two zones, `localhost` and `public`. All configurations
+must have zone `localhost`, which is the computer running Foomuuri,
+similar to "localhost" in hostnames. See
+[[best practices|Best-Practices#zone-names]] for recommended zone names.
 
 Above example assumes you are using `dbus_firewalld` emulation where
 interfaces are attached and detached to zones by NetworkManager. It is the
@@ -113,7 +117,7 @@ network configuration.
 
 ```
 zone {
-  fw                   # There can be no interface in fw
+  localhost            # There can be no interface in localhost
   public    eth0       # eth0 is attached to public
   dmz       eth1 eth2  # eth1 and eth2 are in dmz
 }
@@ -145,14 +149,14 @@ macro {
 You can use above macros in zone-zone section:
 
 ```
-fw-public {
+localhost-public {
   https daddr good_hosts   # Allow https to specific IP addresses
   tcp 23 daddr good_hosts  # Allow TCP 23 to specific IP addresses
   https reject  # Reject all other https traffic
   googlemeet    # Allow Google Meet to everywhere
 }
 
-public-fw {
+public-localhost {
   ssh ssh_rate  # Allow incoming ssh with rate limit
 }
 ```
@@ -176,7 +180,7 @@ resolve {
   @fooweb     + baz-web.foobar.fi
 }
 
-fw-public {
+localhost-public {
   https daddr @fooweb  # Allow https to above hostnames
   https reject         # Reject all other https
 }
@@ -191,7 +195,7 @@ and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
 inside zone-zone section are parsed in listed order.
 
 ```
-public-fw {
+public-localhost {
   # Allow some incoming traffic
   dhcp-client
   ping
@@ -201,7 +205,7 @@ public-fw {
   drop log
 }
 
-fw-public {
+localhost-public {
   # Allow some outgoing traffic
   dhcp-server
   domain
@@ -266,7 +270,7 @@ template outgoing_services {
   ssh
 }
 
-fw-public {
+localhost-public {
   # Include template's content here
   template outgoing_services
 
@@ -305,14 +309,14 @@ zonemap {
   sipsec szone public new_szone vpn
 }
 
-fw-public {
+localhost-public {
   # Rules for non-IPsec traffic
-  ipsec   # You must allow IPsec traffic here and in public-fw
+  ipsec   # You must allow IPsec traffic here and in public-localhost
   ...accept some traffic...
   reject log
 }
 
-fw-vpn {
+localhost-vpn {
   # Rules for IPsec traffic
   ...accept some traffic...
   reject log
