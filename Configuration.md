@@ -220,6 +220,36 @@ how to split them to multiple files. If you don't specify some zone-zone
 section then Foomuuri will automatically add one with `drop log` rule.
 
 
+## zone-any, any-zone, any-any
+
+These sections are similar to zone-zone section, except that they match
+any destination (zone-any), any source (any-zone) or all (any-any) traffic.
+These [[rules|Rule]] are processed first and then normal zone-zone rules.
+Example:
+
+```
+localhost-any {
+  # Allow ping and SSH for all traffic from localhost, no matter where
+  # it's going. Normally reject/drop statement is added to specific
+  # localhost-zone section, not to localhost-any.
+  ping
+  ssh
+}
+
+localhost-public {
+  # Accept HTTPS to public, in addition to localhost-any rules.
+  https
+  reject log
+}
+
+localhost-internal {
+  # Accept DNS queries to internal, in addition to localhost-any rules.
+  domain
+  reject log
+}
+```
+
+
 ## template
 
 Template is similar to [[macro|Configuration#macro]] but it's used to
