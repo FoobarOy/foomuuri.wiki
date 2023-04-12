@@ -12,11 +12,13 @@ for example configurations.
 * Bidirectional firewalling, for incoming, outgoing and forwarding traffic
 * Predefined list of services for simple rule writing
 * Rich rule language for flexible and complex rules
+* Rule language supports macros and templates
 * IPv4 and IPv6 support
 * SNAT and DNAT support
 * Logging
 * Rate limiting
 * DNS hostname support with dynamic IP address refresh
+* IPsec matching support
 * D-Bus API
 * FirewallD emulation for NetworkManager's zone support
 * Raw nftables rules can be used
