@@ -167,8 +167,8 @@ All known macros can be listed with `foomuuri list macro` command.
 ## resolve
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
-lookups for hostnames and store their IP addresses to set. Set name must begin
-with `@` character.
+lookups for hostnames and store their IPv4 and IPv6 addresses to set. Set
+name must begin with `@` character.
 
 ```
 resolve {
@@ -186,7 +186,9 @@ localhost-public {
 }
 ```
 
-Lookups are performed every 15 minutes by default, which can be changed using `systemctl edit foomuuri-resolve.timer`.
+Lookups are performed every 15 minutes by default, which can be changed using
+`systemctl edit foomuuri-resolve.timer`.
+
 
 ## zone-zone
 

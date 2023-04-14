@@ -43,7 +43,8 @@ Address can be
 * Address with netmask `10.0.0.0/8` or `fd00:f00::/32`
 * Interval `10.0.0.10-10.0.0.20` or `fd00:f00::10-fd00:f00::20`
 * Multiple addresses `10.0.0.1 10.0.0.10-10.0.0.20 fd00:f00::/32`.
-  You can list both IPv4 and IPv6 addresses in same rule.
+  You can list both IPv4 and IPv6 addresses in same rule. Foomuuri will
+  split them automatically to correct traffic chains.
 * Negative address `-10.0.0.1` or `-fd00:f00::1`, meaning all other
   addresses.
 * Multiple negative addresses `-10.0.0.1 -fd00:f00::1`
