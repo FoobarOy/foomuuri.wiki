@@ -20,6 +20,7 @@ for example configurations.
 * Rate limiting
 * DNS hostname lookup support with dynamic IP address refreshing
 * IPsec matching support
+* Ability to map certain traffic to separate zones
 * D-Bus API
 * FirewallD emulation for NetworkManager's zone support
 * Raw nftables rules can be used

@@ -89,6 +89,19 @@ localhost-internal {
 ```
 
 
+### Enable packet forwarding
+
+For public-internal and other forwarding you must enable IP packet forwarding
+on Linux kernel. That can be done by creating `/etc/sysctl.d/forwarding.conf`
+file with following lines:
+
+```
+# Enable packet forwarding
+net.ipv4.conf.all.forwarding = 1
+net.ipv6.conf.all.forwarding = 1
+```
+
+
 ## Example configuration for localhost - public - dmz - internal
 
 This example is for larger corporate firewall:
@@ -101,6 +114,8 @@ This example is for larger corporate firewall:
   * Email server
 * Multiple laptops and workstations in internal network
 * Bidirectional firewalling
+
+See note about enabling packet forwarding above.
 
 ```
 zone {
