@@ -186,6 +186,7 @@ localhost-public {
 }
 ```
 
+Lookups are performed every 15 minutes by default, which can be changed using `systemctl edit foomuuri-resolve.timer`.
 
 ## zone-zone
 
