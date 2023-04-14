@@ -16,7 +16,9 @@ Matches TCP / UDP / etc. traffic. This matcher must be followed by port
 number, for example `tcp 443` matches TCP traffic on port 443 (https).
 
 Instead of using `tcp 443` it's recommended to use pre-defined `https`
-macro. All known macros can be listed with `foomuuri list macro` command.
+macro. All
+[[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
+can be listed with `foomuuri list macro` command.
 
 ### sport, dport
 
@@ -241,7 +243,7 @@ localhost-vpn {
 ### template
 
 Template is similar to [[macro|Configuration#macro]] but it's used to
-define list of rules, while macro defines single rule. Example:
+define list of rules, while macro is used to define single rule. Example:
 
 ```
 template my_own_name {  # Define template called "my_own_name"

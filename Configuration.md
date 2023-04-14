@@ -161,7 +161,9 @@ public-localhost {
 }
 ```
 
-All known macros can be listed with `foomuuri list macro` command.
+All
+[[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
+can be listed with `foomuuri list macro` command.
 
 
 ## resolve
