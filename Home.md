@@ -5,6 +5,10 @@ Foomuuri is a multizone bidirectional nftables firewall.
 See [[host firewall|Host-Firewall]] or [[router firewall|Router-Firewall]]
 for example configurations.
 
+[Releases page](https://github.com/FoobarOy/foomuuri/releases/latest)
+contains tarball and precompiled packages. Help is available via
+[discussions](https://github.com/FoobarOy/foomuuri/discussions).
+
 
 ## Features
 
