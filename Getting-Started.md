@@ -6,7 +6,7 @@ The easiest way to install Foomuuri is to use precompiled packages.
 ## Fedora, RHEL9
 
 Precompiled RPM packages are available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
 
 ```
 # Install RPM packages
@@ -35,7 +35,7 @@ journalctl --follow --dmesg
 ## Debian, Ubuntu
 
 Precompiled deb packages are available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
 
 ```
 # Install deb packages
@@ -64,7 +64,7 @@ journalctl --follow --dmesg
 ## Source code
 
 Source code tarball is available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
+[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
 
 Foomuuri depends on `nftables`, `python3-systemd`, `python3-dbus` and
 `python3-gobject` (called `python3-gi` in some distributions). Install
