@@ -188,8 +188,44 @@ localhost-public {
 }
 ```
 
-Lookups are performed every 15 minutes by default, which can be changed using
+Lookups are performed every 15 minutes, which can be changed using
 `systemctl edit foomuuri-resolve.timer`.
+
+
+## iplist
+
+This is similar to `resolve` but set content is read from text files or
+downloaded from URLs. `iplist` can be used to blacklist or whitelist IP
+addresses, or to download IP address country databases (aka geolocation).
+Set name must begin with `@` character.
+
+```
+iplist {
+  # Download Finnish IPv4 and IPv6 addresses from https://github.com/ipverse/rir-ip
+  @fi   https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv4-aggregated.txt
+  @fi   + https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv6-aggregated.txt
+
+  # Read blacklist from text files
+  @blacklist  /etc/foomuuri/blacklist*.txt
+}
+
+public-localhost {
+  # Don't allow blacklisted addresses to IMAP
+  imap saddr @blacklist drop log "public-localhost DROP-blacklist"
+
+  # Allow Finnish users to IMAP with fast 1 per second rate
+  imap saddr @fi saddr_rate "1/second burst 10 packets"
+
+  # Allow everybody to IMAP with slow 1 per minute rate. This includes
+  # over rate limit Finnish users.
+  imap saddr_rate "1/minute"
+
+  # ...rest of the rules...
+}
+```
+
+Lookups are performed every 24 hours, which can be changed using
+`systemctl edit foomuuri-iplist.timer`.
 
 
 ## zone-zone
