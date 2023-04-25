@@ -166,6 +166,43 @@ All
 can be listed with `foomuuri list macro` command.
 
 
+## zone-zone
+
+FromZone-ToZone section defines [[rules|Rule]] for traffic coming from
+FromZone and going to ToZone. Normally you first accept some traffic
+and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
+inside zone-zone section are parsed in listed order.
+
+```
+public-localhost {
+  # Allow some incoming traffic
+  dhcp-client
+  ping
+  ssh
+
+  # Drop everything else
+  drop log
+}
+
+localhost-public {
+  # Allow some outgoing traffic
+  dhcp-server
+  domain
+  https
+  ping
+  ssh
+
+  # Reject everything else
+  reject log
+}
+```
+
+If you have lot of zones there will be lot of zone-zone pairs. See
+[[best practices|Best-Practices#configuration-files]] for recommendations
+how to split them to multiple files. If you don't specify some zone-zone
+section then Foomuuri will automatically add one with `drop log` rule.
+
+
 ## resolve
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
@@ -226,43 +263,6 @@ public-localhost {
 
 Lookups are performed every 24 hours, which can be changed using
 `systemctl edit foomuuri-iplist.timer`.
-
-
-## zone-zone
-
-FromZone-ToZone section defines [[rules|Rule]] for traffic coming from
-FromZone and going to ToZone. Normally you first accept some traffic
-and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
-inside zone-zone section are parsed in listed order.
-
-```
-public-localhost {
-  # Allow some incoming traffic
-  dhcp-client
-  ping
-  ssh
-
-  # Drop everything else
-  drop log
-}
-
-localhost-public {
-  # Allow some outgoing traffic
-  dhcp-server
-  domain
-  https
-  ping
-  ssh
-
-  # Reject everything else
-  reject log
-}
-```
-
-If you have lot of zones there will be lot of zone-zone pairs. See
-[[best practices|Best-Practices#configuration-files]] for recommendations
-how to split them to multiple files. If you don't specify some zone-zone
-section then Foomuuri will automatically add one with `drop log` rule.
 
 
 ## zone-any, any-zone, any-any
