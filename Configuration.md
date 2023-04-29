@@ -226,7 +226,9 @@ localhost-public {
 ```
 
 Lookups are performed every 15 minutes, which can be changed using
-`systemctl edit foomuuri-resolve.timer`.
+`systemctl edit foomuuri-resolve.timer`. Single lookup failure does not
+matter, Foomuuri will cache old results for 24h. These results are also
+saved across reloads and reboots.
 
 
 ## iplist
@@ -262,7 +264,8 @@ public-localhost {
 ```
 
 Lookups are performed every 24 hours, which can be changed using
-`systemctl edit foomuuri-iplist.timer`.
+`systemctl edit foomuuri-iplist.timer`. Like in `resolve`, lookups are
+cached for 10d across lookup failures, reloads and reboots.
 
 
 ## zone-any, any-zone, any-any
