@@ -64,3 +64,9 @@ for example `https`.
 ### vpn
 
 IPsec and similar VPN traffic.
+
+
+## Proxy ARP
+
+See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/2]]
+how to configure proxy ARP with Foomuuri using [[hooks|Configuration#hooks]].
