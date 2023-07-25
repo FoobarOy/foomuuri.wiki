@@ -21,14 +21,14 @@ are:
 
 ```
 foomuuri {
-  log_rate "1/second burst 3 packets"
+  log_rate 1/second burst 3 packets
   log_input yes
   log_output yes
   log_forward yes
   log_rpfilter yes
   log_invalid no
   log_smurfs no
-  log_level "level info"
+  log_level level info
   localhost_zone localhost
   dbus_zone public
   rpfilter yes
