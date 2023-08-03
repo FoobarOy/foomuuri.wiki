@@ -96,6 +96,17 @@ Multiple uid / gid names or numbers can be specified. Negative value(s)
 works too, meaning all but specified value(s).
 
 
+### mark_match
+
+Matches packet's mark. Argument can be:
+
+* Number `42` or `0x2a`
+* Number with mask `0x100/0xff00`, meaning check if `mark and 0xff00` is
+  equal to `0x100`
+* Negative number `-42`, meaning all other marks than `42`
+* Negative number with mask `-0x0000/0xff00` for non-equal check
+
+
 ## Statements
 
 ### accept, drop, reject
@@ -124,6 +135,25 @@ chain. Not normally used.
 
 These statements are used in `snat` and `dnat` [[sections|Configuration#snat]]
 to alter traffic source/destination.
+
+### mark_set
+
+Set packet's mark. Argument can be:
+
+* Number `42` or `0x2a`
+* Number with mask `0x100/0xff00`, meaning set bits `0xff00` to `0x100`. In
+  other words, this keeps lower 8 bits as they are and sets upper 8 bits.
+
+
+### mark_restore, mark_save
+
+Explicitly restore packet mark from conntrack, or save it's current value to
+conntrack.
+
+These statements are usually optional. Foomuuri will automatically restore
+mark from conntrack if `mark_match` is used, and saves it if `mark_set` is
+used.
+
 
 ## Logging
 
