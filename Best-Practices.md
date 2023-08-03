@@ -148,9 +148,9 @@ output {
 
 hook {
   # Setup "ip rule" and "ip route" rules when Foomuuri starts or stops.
-  # See below for example "multiisp" file.
-  post_start /etc/foomuuri/multiisp start
-  post_stop  /etc/foomuuri/multiisp stop
+  # See below for example "multi-isp" file.
+  post_start /etc/foomuuri/multi-isp start
+  post_stop  /etc/foomuuri/multi-isp stop
 }
 
 # foomuuri-monitor config:
@@ -159,15 +159,15 @@ target isp1 {
   # Monitor ISP1 connectivity by pinging 8.8.4.4. Ideally this would be
   # some ISP1's router's IP address.
   command      fping --iface enp1s0 8.8.4.4
-  command_up   /etc/foomuuri/multiisp up 1
-  command_down /etc/foomuuri/multiisp down 1
+  command_up   /etc/foomuuri/multi-isp up 1
+  command_down /etc/foomuuri/multi-isp down 1
 }
 
 target isp2 {
   # Monitor ISP2 connectivity by pinging their router 172.25.31.149.
   command      fping --iface enp2s0 172.25.31.149
-  command_up   /etc/foomuuri/multiisp up 2
-  command_down /etc/foomuuri/multiisp down 2
+  command_up   /etc/foomuuri/multi-isp up 2
+  command_down /etc/foomuuri/multi-isp down 2
 }
 
 # Normal zone-zone rules, copied from router firewall example configuration:
@@ -223,8 +223,8 @@ localhost-internal {
 }
 ```
 
-Example `multiisp` hook script. Remember to mark it as executable,
-`chmod 750 multiisp`.
+Example `multi-isp` hook script. Remember to mark it as executable,
+`chmod 750 multi-isp`.
 
 ```
 #!/bin/sh
