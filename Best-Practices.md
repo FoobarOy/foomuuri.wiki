@@ -82,10 +82,10 @@ only one line changed.
 This example configuration assumes:
 
 * ISP #1 is network interface `enp1s0`, my own IP is 172.23.70.36/24, gateway
-  is 172.23.70.254. Traffic will be marked with value 0x100 and uses ip route
+  is 172.23.70.254. Traffic will be marked with value 0x100 and uses route
   table 1001.
 * ISP #2 is network interface `enp2s0`, my own IP is 172.23.12.31/24, gateway
-  is 172.23.12.254. Traffic will be marked with value 0x200 and uses ip route
+  is 172.23.12.254. Traffic will be marked with value 0x200 and uses route
   table 1002.
 * Zone `internal` network interface is `enp8s0`, with network 10.0.0.0/8.
   Outgoing traffic to `public` zone is masqueraded.
@@ -93,7 +93,7 @@ This example configuration assumes:
 Example `foomuuri.conf` file:
 
 ```
-# Normal basic configuration:
+# Basic configuration:
 
 zone {
   # Define zones with interfaces
@@ -114,22 +114,24 @@ snat {
   saddr 10.0.0.0/8 oifname enp2s0 masquerade
 }
 
-# Multi-ISP magic is here, using marks:
+# Multi-ISP magic is here, using marks to select which ISP to use:
 
 prerouting {
-  # Do nothing if mark is already set
+  # Do nothing if mark is already set (not zero). Existing mark will be used.
   mark_match -0x0000/0xff00 accept
 
-  # For active-active configuration use following line. This routes 60% (0-5)
-  # of the traffic to ISP1 and 40% (6-9) to ISP2
+  # For active-active configuration use following line. It uses random number
+  # generator to mark traffic with 0x100 or 0x200. This routes 60% (0-5)
+  # of the traffic to ISP1 and 40% (6-9) to ISP2.
   nft "meta mark set numgen random mod 10 map { 0-5: 0x100, 6-9: 0x200 }"
 
   # For active-passive configuration uncomment next line and add comment to
-  # above nft-line.
-  #mark_set 0x100/0xff00  # Set ISP1 as default and use ISP2 only as fallback
+  # above nft-line. It simply assigns mark 0x100 (ISP1) to all traffic and
+  # uses ISP2 only as fallback.
+  #mark_set 0x100/0xff00
 
   # Mark incoming traffic from enp1s0 as 0x100 (ISP1) and enp2s0 as
-  # 0x200 (ISP2).
+  # 0x200 (ISP2). This is needed for correctly routing reply packets.
   iifname enp1s0 mark_set 0x100/0xff00
   iifname enp2s0 mark_set 0x200/0xff00
 
@@ -223,7 +225,7 @@ localhost-internal {
 }
 ```
 
-Example `multi-isp` hook script. Remember to mark it as executable,
+Example `multi-isp` hook script. Remember to save it as executable,
 `chmod 750 multi-isp`.
 
 ```
@@ -248,6 +250,8 @@ case "${1}" in
         # Connections with specific source IP must go to correct ISP
         /usr/sbin/ip rule add prio 1001 from 172.23.70.36 table 1001
         /usr/sbin/ip rule add prio 1002 from 172.23.12.31 table 1002
+
+        # Other ISP-specific rules will be added by monitor's up-event.
         ;;
 
     "stop")
@@ -258,7 +262,7 @@ case "${1}" in
         /usr/sbin/ip route add table main default dev enp1s0 via 172.23.70.254 metric 100
         /usr/sbin/ip route add table main default dev enp2s0 via 172.23.12.254 metric 101
 
-        # Delete added route rules
+        # Delete added rules
         /usr/sbin/ip rule del prio 1000
         /usr/sbin/ip rule del prio 1001
         /usr/sbin/ip rule del prio 1002
@@ -273,7 +277,7 @@ case "${1}" in
         ;;
 
     "up")
-        # ISP is up, add route rules
+        # ISP is up, add rules to route traffic to it
         echo "isp${2} up"
         # Use packet mark to select this ISP
         /usr/sbin/ip rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2}
@@ -282,7 +286,7 @@ case "${1}" in
         ;;
 
     "down")
-        # ISP is down, delete route rules
+        # ISP is down, delete it's rules
         echo "isp${2} down"
         /usr/sbin/ip rule del prio 110${2}
         /usr/sbin/ip rule del prio 120${2}
