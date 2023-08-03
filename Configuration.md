@@ -413,6 +413,33 @@ dnat {
 Remember to accept DNAT'ed traffic in zone-zone sections.
 
 
+## prerouting, postrouting, output, forward
+
+These sections are used to specify packet mangle rules. `prerouting` is for
+all incoming packets, `postrouting` is for all outgoing packets,
+`output` is for all locally generated packets and `forward` is for all
+forwarded packets. Mangle rules are processed before normal zone-zone
+filtering rules.
+
+Normally these sections are used to [[set|Rule#mark_set]] packet mark value.
+Example:
+
+```
+prerouting {
+  # Do nothing if mark is already set
+  mark_match -0x0000/0xff00 accept
+
+  # Set default mark 0x100 to packet
+  mark_set 0x100/0xff00
+
+  # Change mark to 0x200 if it's coming from eth2
+  iifname eth2 mark_set 0x200/0xff00
+
+  # Use mark 0x300 for SSH traffic from eth2
+  iifname eth2 ssh mark_set 0x300/0xff00
+}
+```
+
 ## hook
 
 Foomuuri can run external command before/after starting and stopping. This
