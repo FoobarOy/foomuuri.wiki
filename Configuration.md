@@ -467,19 +467,19 @@ to send an email to root is included to doc directory. Another example is
 Minimal configuration is:
 
 ```
-target my-uplink {
+target google {
   command fping 8.8.4.4
 }
 ```
 
-This creates monitor called `my-uplink` and runs `fping` command pinging
+This creates monitor called `google` and runs `fping` command pinging
 IP 8.8.4.4 every second. Foomuuri parses it's output and logs up and down
 events. Multiple targets can be defined.
 
 Better real life example is:
 
 ```
-target my-isp {
+target my-isp-router {
   command      fping --interval 2000 172.25.31.149
   command_up   /etc/foomuuri/monitor.event
   command_down /etc/foomuuri/monitor.event
@@ -518,12 +518,12 @@ grouped to single monitor. Example:
 
 ```
 group my-isp-group {
-  target       my-isp-router my-isp-gw google
+  target       my-isp-router google
   command_up   /etc/foomuuri/monitor.event
   command_down /etc/foomuuri/monitor.event
 }
 ```
 
-This creates monitor called `my-isp-group` which includes three targets.
+This creates monitor called `my-isp-group` which includes two targets.
 Group is considered up if any of the targets is up. It is considered down
 if all of the targets are down.
