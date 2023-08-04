@@ -453,3 +453,77 @@ hook {
   post_stop  /etc/foomuuri/post_stop.sh with arguments
 }
 ```
+
+
+## target
+
+Foomuuri includes simple network connectivity monitor. It can monitor your
+internet connection by pinging some external server. External command can
+be run if network link goes up or down. Example
+[[script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor.event]]
+to send an email to root is included to doc directory. Another example is
+[[multi-ISP|Best-Practices#multi-isp]] configuration and script.
+
+Minimal configuration is:
+
+```
+target my-uplink {
+  command fping 8.8.4.4
+}
+```
+
+This creates monitor called `my-uplink` and runs `fping` command pinging
+IP 8.8.4.4 every second. Foomuuri parses it's output and logs up and down
+events. Multiple targets can be defined.
+
+Better real life example is:
+
+```
+target my-isp {
+  command      fping --interval 2000 172.25.31.149
+  command_up   /etc/foomuuri/monitor.event
+  command_down /etc/foomuuri/monitor.event
+}
+```
+
+This pings IP 172.25.31.149 every two seconds and runs `monitor.event`
+script when link goes up or down. That script sends an email to root.
+See `man fping` or their [[website|https://www.fping.org/]] for description
+of `fping` parameters.
+
+"Up" and "down" are defined with parameters:
+
+```
+target my-isp {
+  history_size     100       # how many results are saved
+  history_up       80        # count of UPs => n     => UP
+  history_down     30        # count of DOWNs >= n   => DOWN
+  consecutive_up   20        # last n were UP        => UP
+  consecutive_down 10        # last n were DOWN      => DOWN
+  ...
+}
+```
+
+Target is considered up if 80 of the last 100 pings were successful (allowing
+failures in between) and last 20 pings were successful (no failures allowed).
+
+Target is considered down if 30 of the last 100 pings were failures or
+last 10 pings were failures.
+
+
+## group
+
+Multiple network connectivity monitor [[targets|Configuration#target]] can be
+grouped to single monitor. Example:
+
+```
+group my-isp-group {
+  target       my-isp-router my-isp-gw google
+  command_up   /etc/foomuuri/monitor.event
+  command_down /etc/foomuuri/monitor.event
+}
+```
+
+This creates monitor called `my-isp-group` which includes three targets.
+Group is considered up if any of the targets is up. It is considered down
+if all of the targets are down.

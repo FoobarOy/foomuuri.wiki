@@ -31,6 +31,8 @@ contains tarball and precompiled packages. Help is available via
 * [[Rate|Rule#rate-limit]] limiting
 * DNS hostname [[lookup|Configuration#resolve]] support with dynamic IP
   address refreshing
+* [[Multi-ISP|Best-Practices#multi-isp]] support with internal network
+  connectivity [[monitor|Configuration#target]]
 * [[Country database|Configuration#iplist]] support aka geolocation
 * [[IPsec|Rule#sipsec-dipsec]] matching support
 * Ability to [[map|Configuration#zonemap]] certain traffic to separate zones
