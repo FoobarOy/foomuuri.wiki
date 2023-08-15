@@ -1,16 +1,16 @@
 # Getting Started
 
-The easiest way to install Foomuuri is to use precompiled packages.
+The easiest way to install Foomuuri is to use packages from your Linux
+distribution.
 
 
-## Fedora, RHEL9
+## Fedora, RHEL9, CentOS Stream
 
-Precompiled RPM packages are available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
+Foomuuri is included to Fedora 38 and to EPEL9.
 
 ```
-# Install RPM packages
-dnf install ./foomuuri-0.*.noarch.rpm ./foomuuri-firewalld-0.*.noarch.rpm
+# Install packages
+dnf install foomuuri foomuuri-firewalld
 
 # Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
@@ -32,14 +32,14 @@ journalctl --follow --dmesg
 ```
 
 
-## Debian, Ubuntu
+## Debian
 
-Precompiled deb packages are available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
+Foomuuri is include to Debian 12 backports (Bookworm) and to Debian Unstable
+(Sid).
 
 ```
-# Install deb packages
-apt install ./foomuuri-0.*.deb ./foomuuri-firewalld-0.*.deb
+# Install packages
+apt install foomuuri foomuuri-firewalld
 
 # Configure Foomuuri and verify it
 $EDITOR /etc/foomuuri/foomuuri.conf
