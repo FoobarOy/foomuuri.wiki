@@ -15,8 +15,8 @@ different sections to multiple configuration files.
 
 ## foomuuri
 
-This section defines common options for Foomuuri. Default values should
-be fine for most use cases and this section can be omitted. Default values
+This section defines common options for Foomuuri. **Default values should**
+**be fine for most use cases and this section can be omitted.** Default values
 are:
 
 ```
