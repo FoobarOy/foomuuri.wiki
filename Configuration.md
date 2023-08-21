@@ -15,9 +15,19 @@ different sections to multiple configuration files.
 
 ## foomuuri
 
-This section defines common options for Foomuuri. **Default values should**
-**be fine for most use cases and this section can be omitted.** Default values
-are:
+This section can be usually omitted as default values should be fine.
+
+This section defines common options for Foomuuri. If really needed, it's
+usually better to override single value, not full section. Example:
+
+```
+foomuuri {
+  # Change rpfilter's value, keep everything else as default
+  rpfilter no
+}
+```
+
+Full list of default values are:
 
 ```
 foomuuri {
