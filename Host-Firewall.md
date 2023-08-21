@@ -29,7 +29,8 @@ localhost-public {
 }
 ```
 
-Above example is the simplest possible firewall. It allows incoming
+Above example is the simplest possible firewall. It is complete configuration
+file - there is nothing else to be added. It allows incoming
 (`public-localhost`) traffic:
 
 * DHCP reply packets to obtain a lease from external DHCP server
@@ -37,7 +38,7 @@ Above example is the simplest possible firewall. It allows incoming
 * SSH
 * Everything else is dropped and logged
 
-All outgoing (`localhost-public`) traffic is accepted. This is usually safe,
+All outgoing (`localhost-public`) traffic is accepted. This is usually safe
 but more specific bidirectional firewall is safer.
 
 Normally NetworkManager assigns network interfaces to zones via D-Bus and
@@ -81,7 +82,7 @@ localhost-public {
 }
 ```
 
-This configuration allows incoming:
+This complete configuration file allows incoming:
 
 * DHCP reply packets
 * Ping packets, except ping-flood
