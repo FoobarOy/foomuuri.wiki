@@ -51,3 +51,4 @@ contains tarball and precompiled packages. Help is available via
 * [[Configuration|Configuration]]
   * [[Rule|Rule]]
 * [[Best Practices|Best-Practices]]
+* [[ChangeLog|https://github.com/FoobarOy/foomuuri/blob/main/CHANGELOG.md]]
