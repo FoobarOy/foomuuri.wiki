@@ -64,11 +64,11 @@ journalctl --follow --dmesg
 ## Source code
 
 Source code tarball is available in
-[[releases page|https://github.com/FoobarOy/foomuuri/releases/latest]].
+[[releases page|https://github.com/FoobarOy/foomuuri/releases]].
 
 Foomuuri depends on `nftables`, `python3-systemd`, `python3-dbus` and
 `python3-gobject` (called `python3-gi` in some distributions). Install
-these dependencies first.
+those dependencies first.
 
 ```
 # Untar source
