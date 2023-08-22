@@ -3,11 +3,6 @@
 Each line in configuration section is a single rule. Single rule contains
 optional matching parts and statement part.
 
-Comments can be written as `# comment`.
-
-Long line can be split to multiple lines by adding `\` to end of line.
-
-
 ## Matchers
 
 ### tcp, udp, icmp, icmpv6, igmp, esp
