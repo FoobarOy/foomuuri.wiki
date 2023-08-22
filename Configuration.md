@@ -13,46 +13,6 @@ See [[best practices|Best-Practices]] for recommendations how to split
 different sections to multiple configuration files.
 
 
-## Comments and macro expansion
-
-Comments can be written as `# comment`.
-
-Long line can be split to multiple lines by adding `\` to end of line.
-
-Multiple words can be combined to single word by writing them in quotes.
-For example `ssh accept log "accept ssh for testing"` will accept SSH
-traffic with log message `accept ssh for testing`.
-
-Macro [[expansion|Configuration#macro]] can be skipped by writing word in
-quotes. For example `"ssh"` is kept as `ssh` and not expanded to `tcp 22`.
-
-Output from external command can be used to generate rules. It can return
-single line, multiple lines or part of line. Syntax is
-`$(shell command to run)`. Command is run with shell so pipes and `;` will
-work. Be careful to run only trusted commands.
-
-Example:
-
-```
-# This is a comment
-
-macro {
-  # Define local_port_range macro by reading correct value from /proc file
-  local_port_range $(shell sed s/\\t/-/ < /proc/sys/net/ipv4/ip_local_port_range)
-}
-
-localhost-public {
-  ssh  # This is a comment
-  smtp \
-    daddr 192.0.2.32  # Allow SMTP to single IP
-}
-
-public-localhost {
-  tcp local_port_range  # Allow TCP to ports 32768-60999 (default range)
-}
-
-```
-
 ## foomuuri
 
 This section can be usually omitted as default values should be fine.
@@ -577,3 +537,44 @@ group my-isp-group {
 This creates monitor called `my-isp-group` which includes two targets.
 Group is considered up if any of the targets is up. It is considered down
 if all of the targets are down.
+
+
+## Miscellaneous
+
+Comments can be written as `# comment`.
+
+Long line can be split to multiple lines by adding `\` to end of line.
+
+Multiple words can be combined to single word by writing them in quotes.
+For example `ssh accept log "accept ssh for testing"` will accept SSH
+traffic with log message `accept ssh for testing`.
+
+Macro [[expansion|Configuration#macro]] can be skipped by writing word in
+quotes. For example `"ssh"` is kept as `ssh` and not expanded to `tcp 22`.
+
+Output from external command can be used to generate rules. It can return
+single line, multiple lines or part of line. Syntax is
+`$(shell command to run)`. Command is run with shell so pipes and `;` will
+work. Be careful to run only trusted commands.
+
+Example:
+
+```
+# This is a comment
+
+macro {
+  # Define local_port_range macro by reading correct value from /proc file
+  local_port_range $(shell sed s/\\t/-/ < /proc/sys/net/ipv4/ip_local_port_range)
+}
+
+localhost-public {
+  ssh  # This is a comment
+  smtp \
+    daddr 192.0.2.32  # Allow SMTP to single IP
+}
+
+public-localhost {
+  tcp local_port_range  # Allow TCP to ports 32768-60999 (default range)
+}
+
+```
