@@ -76,8 +76,8 @@ D-Bus support.
 * `eth0 eth1 eth2` to enable it to specified interfaces `eth0 eth1 eth2`
 * `-eth1 -eth2` to enable it to all other interfaces than `eth1 eth2`
 
-`counter` is to add byte and packet [[counter|Rule#counter]] to all rules.
-Value can be:
+`counter` is to add anonymous byte and packet [[counter|Rule#counter]] to
+all rules. Value can be:
 
 * `yes` to add it to all rules
 * `no` to not add it

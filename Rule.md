@@ -154,9 +154,32 @@ used.
 
 ### counter
 
-This flag adds byte and packet counter to rule. All traffic matching this
-rule will be counted and you can list counter values with `foomuuri list`
-command. Example: `tcp 25 drop counter`
+Add byte and packet counter to rule. All traffic matching this rule will be
+counted. Counter can be named or anonymous. To name a counter add name after
+`counter`, for example `counter my_counter`.
+
+Example:
+
+```
+localhost-public {
+  # Add named counter to count all outgoing traffic
+  counter outgoing_traffic
+
+  # Accept ssh and add anonymous counter for it
+  ssh counter
+
+  # Accept http + https and add named counter
+  http counter web_traffic
+  httpd counter web_traffic
+
+  # Reject SMTP with named counter
+  smtp reject counter smtp_blocked
+}
+```
+
+Named counter values can be listed with `foomuuri list counter`. Anonymous
+counters can be listed with `foomuuri list`.
+
 
 ### log
 
