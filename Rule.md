@@ -170,7 +170,7 @@ localhost-public {
 
   # Accept http + https and add named counter
   http counter web_traffic
-  httpd counter web_traffic
+  https counter web_traffic
 
   # Reject SMTP with named counter
   smtp reject counter smtp_blocked
