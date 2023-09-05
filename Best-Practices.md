@@ -66,6 +66,19 @@ for example `https`.
 IPsec and similar VPN traffic.
 
 
+## GNOME and RHEL9
+
+NetworkManager in RHEL9 supports dynamically [[mapping|Configuration#zone]]
+connections with zones but graphical connection editor GNOME Control Center
+doesn't. There are two alternative ways to edit connections with zone support:
+
+* Use graphical `nm-connection-editor` (recommended)
+* Use command line `nmcli connection modify <connection-name> connection.zone <zone-name>`
+
+This needs to be done only once, all further edits can be done with GNOME
+Control Center.
+
+
 ## Proxy ARP
 
 See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/2]]
