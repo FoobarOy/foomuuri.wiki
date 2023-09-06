@@ -66,12 +66,11 @@ for example `https`.
 IPsec and similar VPN traffic.
 
 
-## GNOME and RHEL9
+## GNOME
 
-NetworkManager in RHEL9 supports dynamically [[mapping|Configuration#zone]]
-connections with firewall zones but graphical connection editor GNOME Control
-Center doesn't. There are two alternative ways to edit connections with zone
-support:
+NetworkManager supports dynamically [[mapping|Configuration#zone]] connections
+with firewall zones but graphical connection editor GNOME Control Center
+doesn't. There are two alternative ways to edit connections with zone support:
 
 * Use graphical `nm-connection-editor` (recommended)
 * Use command line `nmcli connection modify <connection-name> connection.zone <zone-name>`
