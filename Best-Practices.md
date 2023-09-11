@@ -88,7 +88,8 @@ how to configure proxy ARP with Foomuuri using [[hooks|Configuration#hooks]].
 ## Hairpin NAT / NAT Loopback
 
 See [[issues|https://github.com/FoobarOy/foomuuri/issues/8]] how to configure
-hairpin NAT.
+hairpin NAT with Foomuuri using [[snat|Configuration#snat]] and
+[[dnat|Configuration#dnat]].
 
 Usually it's better to do split DNS instead of hairpin NAT. Split DNS has
 locally served zone with local IP addresses and publicly served zone with
