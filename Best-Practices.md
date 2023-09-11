@@ -85,6 +85,22 @@ See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/2]]
 how to configure proxy ARP with Foomuuri using [[hooks|Configuration#hooks]].
 
 
+## Hairpin NAT / NAT Loopback
+
+See [[issues|https://github.com/FoobarOy/foomuuri/issues/8]] how to configure
+hairpin NAT.
+
+Usually it's better to do split DNS instead of hairpin NAT. Split DNS has
+locally served zone with local IP addresses and publicly served zone with
+public IP addresses.
+
+
+## fail2ban
+
+See [[issues|https://github.com/FoobarOy/foomuuri/issues/9]] how to integrate
+with `fail2ban`.
+
+
 ## Multi-ISP
 
 Foomuuri supports multiple ISPs (aka multi-WAN aka multiple simultaneous
