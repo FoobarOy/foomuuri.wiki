@@ -255,6 +255,9 @@ downloaded from URLs. `iplist` can be used to blacklist or whitelist IP
 addresses, or to download IP address country databases (aka geolocation).
 Set name must begin with `@` character.
 
+Set name without file name or URL configures empty set. It's entries can be
+manipulated with `foomuuri iplist add` and `foomuuri iplist del` commands.
+
 ```
 iplist {
   # Download Finnish IPv4 and IPv6 addresses from https://github.com/ipverse/rir-ip
@@ -263,11 +266,17 @@ iplist {
 
   # Read blacklist from text files
   @blacklist  /etc/foomuuri/blacklist*.txt
+
+  # Manipulate this list with "foomuuri iplist add mylist 10.0.0.1" command.
+  @mylist
 }
 
 public-localhost {
   # Don't allow blacklisted addresses to IMAP
   imap saddr @blacklist drop log "public-localhost DROP-blacklist"
+
+  # Allow mylist entries to IMAP without rate
+  imap saddr @mylist
 
   # Allow Finnish users to IMAP with fast 1 per second rate
   imap saddr @fi saddr_rate "1/second burst 10 packets"
