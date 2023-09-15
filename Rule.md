@@ -72,7 +72,7 @@ Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 
 Matches multicast or broadcast traffic. By default Foomuuri will drop all
 multicast and broadcast messages. Rule `broadcast udp 11430` allows broadcast
-messages on UDP port 11430.
+messages on UDP port 11430. Rule `multicast` allows all multicasts.
 
 ### sipsec, dipsec
 
