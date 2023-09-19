@@ -264,6 +264,10 @@ iplist {
   @fi   https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv4-aggregated.txt
   @fi   + https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv6-aggregated.txt
 
+  # Download Finnish Elisa operator IP addresses from https://github.com/ipverse/asn-ip
+  @elisa  https://raw.githubusercontent.com/ipverse/asn-ip/master/as/719/ipv4-aggregated.txt
+  @elisa  + https://raw.githubusercontent.com/ipverse/asn-ip/master/as/719/ipv6-aggregated.txt
+
   # Read blacklist from text files
   @blacklist  /etc/foomuuri/blacklist*.txt
 
