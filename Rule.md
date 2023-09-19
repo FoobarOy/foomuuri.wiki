@@ -199,13 +199,16 @@ additional entry per second.
 
 ### global_rate
 
-Defines rate limit with only rate specification. For example `https global_rate
-"10/second burst 20"` allows https traffic with rate:
+Defines global rate limit without source / destination IP address check. For
+example `https global_rate "10/second burst 20"` allows https traffic with
+rate:
 
-* First 20 connections are allowed without limit.
+* First 20 new connections are allowed without limit.
 * After burst is filled, up to 10 new connections per second are allowed.
 * This rate is "global", meaning that one single source IP can use all allowed
-  slots, or 10 sources can use one slot each.
+  slots, or 20 sources can use one slot each.
+* "Connection" means new connection, not total number of active, old
+  connections.
 
 Rate specification can be:
 
@@ -213,16 +216,34 @@ Rate specification can be:
 * `"7/second burst 30"`
 * `"30/minute"`
 * `"50/minute burst 200"`
+* `"100/hour"`
+* `"100/hour burst 100"`
+
+If burst is not specified, value 5 is assumed for it.
+
+Rate limit can be visualized as leaking water bucket. `burst 10` specifies
+the bucket size as 10 units. `3/minute` specifies how much it leaks, 3 units
+per minute, or 1 unit per every 20 seconds. Every new connection adds one
+unit of water to it. If it fits, rule matches (usually: connection is
+accepted). If the bucket overflows, rule doesn't match.
+
+Some examples:
+
+* `5/minute burst 1` allows one connection (`burst 1`) and new connection
+  every 12 second (`5/minute`).
+* `3/minute burst 5` allows up to 5 connections and new connection every
+  20 second if those 5 connections are used.
 
 ### saddr_rate, daddr_rate
 
-Source / destination specific rate limit is similar to `global_rate`.
+Source / destination IP address specific rate limit is similar to
+`global_rate`.
 
-`saddr_rate` allows limited amount of connections from single source IP,
-but there is no total (global) limit.
+`saddr_rate` allows limited amount of connections from single source IP
+address, but there is no total (global) limit.
 
-`daddr_rate` allows limited amount of connections for single destination IP,
-which can be `localhost` itself or some host in `dmz` zone.
+`daddr_rate` allows limited amount of connections for single destination IP
+address, which is usually some host in `dmz` zone.
 
 Both `saddr_rate` and `daddr_rate` can be specified for single rule. For
 example `https saddr_rate "10/second" daddr_rate "1000/second"` specifies:
@@ -232,8 +253,8 @@ example `https saddr_rate "10/second" daddr_rate "1000/second"` specifies:
 
 ### saddr_rate_mask, daddr_rate_mask
 
-Normally full IPv4 or IPv6 are considered when counting `saddr_rate` or
-`daddr_rate`. This can be changed with netmask: `ping saddr_rate "5/second
+Normally full IPv4 or IPv6 addresses are considered when counting `saddr_rate`
+or `daddr_rate`. This can be changed with netmask: `ping saddr_rate "5/second
 burst 20" saddr_rate_mask 24 56` uses <IPv4-address>/24 and
 <IPv6-address>/56 instead of full IP address when counting limits.
 
