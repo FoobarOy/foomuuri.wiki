@@ -31,7 +31,7 @@ Full list of default values are:
 
 ```
 foomuuri {
-  log_rate "1/second burst 3 packets"
+  log_rate "1/second burst 3"
   log_input yes
   log_output yes
   log_forward yes
@@ -60,7 +60,7 @@ Value can be:
 
 * `yes` to log it with `log_rate`
 * `no` to not log
-* `"3/second burst 10 packets"` to log it with specific rate
+* `"3/second burst 10"` to log it with specific rate
 
 `log_level` is the syslog logging level.
 
@@ -279,11 +279,11 @@ public-localhost {
   imap saddr @mylist
 
   # Allow Finnish users to IMAP with fast 1 per second rate
-  imap saddr @fi saddr_rate "1/second burst 10 packets"
+  imap saddr @fi saddr_rate "1/second burst 10"
 
   # Allow everybody to IMAP with slow 1 per minute rate. This includes
   # over rate limit Finnish users.
-  imap saddr_rate "1/minute"
+  imap saddr_rate "1/minute burst 1"
 
   # ...rest of the rules...
 }

@@ -63,7 +63,7 @@ zone {
 
 public-localhost {
   dhcp-client
-  ping saddr_rate "5/second burst 20 packets"
+  ping saddr_rate "5/second burst 20"
   ssh saddr_rate "5/minute"
   drop log
 }
@@ -113,7 +113,7 @@ zone {
 
 public-localhost {
   dhcp-client
-  ping saddr_rate "5/second burst 20 packets"
+  ping saddr_rate "5/second burst 20"
   ssh saddr_rate "5/minute"
   drop log
 }

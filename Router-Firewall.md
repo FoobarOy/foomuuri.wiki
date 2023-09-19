@@ -26,7 +26,7 @@ snat {
 
 public-localhost {
   # Allow only ping and SSH to localhost.
-  ping saddr_rate "5/second burst 20 packets"
+  ping saddr_rate "5/second burst 20"
   ssh saddr_rate "5/minute"
   # If localhost gets it's public IP with DHCP, add "dhcp-client" here.
   drop log
@@ -140,9 +140,9 @@ dnat {
 macro {
   # Define rate limits as macros as same limits are used in public-localhost
   # and in public-dmz.
-  http_rate saddr_rate "100/second burst 400 packets" saddr_rate_name http_limit
-  mail_rate saddr_rate "1/second burst 10 packets"
-  ping_rate saddr_rate "5/second burst 20 packets"
+  http_rate saddr_rate "100/second burst 400" saddr_rate_name http_limit
+  mail_rate saddr_rate "1/second burst 10"
+  ping_rate saddr_rate "5/second burst 20"
   ssh_rate  saddr_rate "5/minute"
 }
 

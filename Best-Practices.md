@@ -205,7 +205,7 @@ target isp2 {
 # Normal zone-zone rules, copied from router firewall example configuration:
 
 public-localhost {
-  ping saddr_rate "5/second burst 20 packets"
+  ping saddr_rate "5/second burst 20"
   ssh saddr_rate "5/minute"
   drop log
 }

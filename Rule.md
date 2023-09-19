@@ -200,7 +200,7 @@ additional entry per second.
 ### global_rate
 
 Defines rate limit with only rate specification. For example `https global_rate
-"10/second burst 20 packets"` allows https traffic with rate:
+"10/second burst 20"` allows https traffic with rate:
 
 * First 20 connections are allowed without limit.
 * After burst is filled, up to 10 new connections per second are allowed.
@@ -210,9 +210,9 @@ Defines rate limit with only rate specification. For example `https global_rate
 Rate specification can be:
 
 * `"5/second"`
-* `"7/second burst 30 packets"`
+* `"7/second burst 30"`
 * `"30/minute"`
-* `"50/minute burst 200 packets"`
+* `"50/minute burst 200"`
 
 ### saddr_rate, daddr_rate
 
@@ -234,7 +234,7 @@ example `https saddr_rate "10/second" daddr_rate "1000/second"` specifies:
 
 Normally full IPv4 or IPv6 are considered when counting `saddr_rate` or
 `daddr_rate`. This can be changed with netmask: `ping saddr_rate "5/second
-burst 20 packets" saddr_rate_mask 24 56` uses <IPv4-address>/24 and
+burst 20" saddr_rate_mask 24 56` uses <IPv4-address>/24 and
 <IPv6-address>/56 instead of full IP address when counting limits.
 
 ### saddr_rate_name, daddr_rate_name
@@ -243,8 +243,8 @@ If you want to share same rate limit with two different rules you must
 specify a name for it. For example:
 
 ```
-  http  saddr_rate "30/second burst 50 packets" saddr_rate_name http_limit
-  https saddr_rate "30/second burst 50 packets" saddr_rate_name http_limit
+  http  saddr_rate "30/second burst 50" saddr_rate_name http_limit
+  https saddr_rate "30/second burst 50" saddr_rate_name http_limit
 ```
 
 This counts both http and https traffic as single, allowing total of 30
