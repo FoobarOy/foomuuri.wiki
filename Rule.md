@@ -208,7 +208,7 @@ rate:
 * This rate is "global", meaning that one single source IP can use all allowed
   slots, or 20 sources can use one slot each.
 * Here "connection" means new connection, not total number of established,
-  old connections (see `ct count` below).
+  active connections (see `ct count` below).
 
 Rate specification can be:
 
@@ -223,8 +223,10 @@ Rate specification can be:
 
 There are two types of rates:
 
-* Conntrack rates counting established, old connections (`ct count`).
-* New connection rates (`count/time burst count`).
+* Conntrack rates (`ct count`) counting total number of established, active
+  connections.
+* New connection rates (`count/time burst count`), ignoring if some of
+  them have already been closed.
 
 Rate `ct count 5` matches if there are up to 5 established connections,
 including current one. So rule `ssh global_rate "ct count 2"` allows two
