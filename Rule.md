@@ -207,11 +207,13 @@ rate:
 * After burst is filled, up to 10 new connections per second are allowed.
 * This rate is "global", meaning that one single source IP can use all allowed
   slots, or 20 sources can use one slot each.
-* "Connection" means new connection, not total number of active, old
-  connections.
+* Here "connection" means new connection, not total number of established,
+  old connections (see `ct count` below).
 
 Rate specification can be:
 
+* `"ct count 5"`
+* `"ct count over 6"`
 * `"5/second"`
 * `"7/second burst 30"`
 * `"30/minute"`
@@ -219,19 +221,32 @@ Rate specification can be:
 * `"100/hour"`
 * `"100/hour burst 100"`
 
-If burst is not specified, value 5 is assumed for it.
+There are two types of rates:
 
-Rate limit can be visualized as leaking water bucket. `burst 10` specifies
-the bucket size as 10 units. `3/minute` specifies how much it leaks, 3 units
-per minute, or 1 unit per every 20 seconds. Every new connection adds one
-unit of water to it. If it fits, rule matches (usually: connection is
-accepted). If the bucket overflows, rule doesn't match.
+* Conntrack rates counting established, old connections (`ct count`).
+* New connection rates (`count/time burst count`).
+
+Rate `ct count 5` matches if there are up to 5 established connections,
+including current one. So rule `ssh global_rate "ct count 2"` allows two
+SSH connections (one old + current).
+
+Rate `ct count over 6` matches if there are more than 6 established
+connections. This is usually used with `drop` statement: `ssh global_rate
+"ct count over 6" drop`.
+
+New connection rate limit can be visualized as leaking water bucket.
+`burst 10` specifies the bucket size as 10 units. `3/minute` specifies how
+much it leaks, 3 units per minute, or 1 unit per every 20 seconds. Every new
+connection adds one unit of water to it. If it fits, rule matches (usually:
+connection is accepted). If the bucket overflows, rule doesn't match.
+
+If burst is not specified, value 5 is assumed for it.
 
 Some examples:
 
-* `5/minute burst 1` allows one connection (`burst 1`) and new connection
+* `5/minute burst 1` allows one new connection (`burst 1`) and new connection
   every 12 second (`5/minute`).
-* `3/minute burst 5` allows up to 5 connections and new connection every
+* `3/minute burst 5` allows up to 5 new connections and new connection every
   20 second if those 5 connections are used.
 
 ### saddr_rate, daddr_rate
