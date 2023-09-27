@@ -206,12 +206,13 @@ target isp2 {
 
 public-localhost {
   ping saddr_rate "5/second burst 20"
-  ssh saddr_rate "5/minute"
+  ssh saddr_rate "5/minute burst 5"
   drop log
 }
 
 internal-localhost {
   dhcp-server
+  dhcpv6-server
   domain
   domain-s
   ntp
@@ -249,6 +250,8 @@ public-internal {
 }
 
 localhost-internal {
+  dhcp-client
+  dhcpv6-client
   ping
   ssh
   reject log

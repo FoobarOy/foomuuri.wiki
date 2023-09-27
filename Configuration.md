@@ -155,7 +155,7 @@ macro {
   googlemeet  udp 3478 19302-19309; https
 
   # Define rate limit as macro
-  ssh_rate    saddr_rate "5/minute"
+  ssh_rate    saddr_rate "5/minute burst 5"
 
   # Macro can be split to two lines with + (append) or \ (continue in next line)
   good_hosts  10.0.0.1 fd00:f00::1

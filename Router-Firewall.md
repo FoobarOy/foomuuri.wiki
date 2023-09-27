@@ -27,15 +27,16 @@ snat {
 public-localhost {
   # Allow only ping and SSH to localhost.
   ping saddr_rate "5/second burst 20"
-  ssh saddr_rate "5/minute"
+  ssh saddr_rate "5/minute burst 5"
   # If localhost gets it's public IP with DHCP, add "dhcp-client" here.
   drop log
 }
 
 internal-localhost {
-  # localhost runs DHCP server and DNS resolver for internal network,
-  # plus basic SSH etc. rules.
+  # localhost runs DHCP (IPv4 and IPv6) server and DNS resolver for internal
+  # network, plus basic SSH etc. rules.
   dhcp-server
+  dhcpv6-server
   domain
   domain-s
   ntp
@@ -60,7 +61,8 @@ localhost-public {
   # Basic services from localhost to internet: DNS queries, HTTPS, SSH, etc.
   # Allow also SMTP so that localhost can send email.
   template outgoing_services
-  # If localhost gets it's public IP with DHCP, add "dhcp-server" here.
+  # If localhost gets it's public IP with DHCP, add "dhcp-server" here and
+  # "dhcp-client" to public-localhost.
   reject log
 }
 
@@ -81,6 +83,9 @@ public-internal {
 }
 
 localhost-internal {
+  # DHCP server reply packets
+  dhcp-client
+  dhcpv6-client
   # Very limited access from localhost to internal network.
   ping
   ssh
@@ -143,13 +148,14 @@ macro {
   http_rate saddr_rate "100/second burst 400" saddr_rate_name http_limit
   mail_rate saddr_rate "1/second burst 10"
   ping_rate saddr_rate "5/second burst 20"
-  ssh_rate  saddr_rate "5/minute"
+  ssh_rate  saddr_rate "5/minute burst 5"
 }
 
 template localhost_services {
   # Shared list of services running on localhost. It runs DHCP server and DNS
   # resolver for internal and dmz networks, plus basic SSH etc. rules.
   dhcp-server
+  dhcpv6-server
   domain
   domain-s
   ntp
@@ -214,6 +220,9 @@ public-internal {
 }
 
 localhost-internal {
+  # DHCP server reply packets
+  dhcp-client
+  dhcpv6-client
   # Very limited access from localhost to internal network.
   ping
   ssh
@@ -235,6 +244,9 @@ template dmz_services {
 }
 
 localhost-dmz {
+  # DHCP server reply packets
+  dhcp-client
+  dhcpv6-client
   # localhost can access dmz server services.
   template dmz_services
   reject log

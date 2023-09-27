@@ -19,6 +19,7 @@ zone {
 
 public-localhost {
   dhcp-client
+  dhcpv6-client
   ping
   ssh
   drop log
@@ -33,7 +34,8 @@ Above example is the simplest possible firewall. It is complete configuration
 file - there is nothing else to be added. It allows incoming
 (`public-localhost`) traffic:
 
-* DHCP reply packets to obtain a lease from external DHCP server
+* DHCP reply packets to obtain a lease from external DHCP server (IPv4 and
+  IPv6)
 * Ping packets (no ping-flood protection)
 * SSH
 * Everything else is dropped and logged
@@ -63,13 +65,15 @@ zone {
 
 public-localhost {
   dhcp-client
+  dhcpv6-client
   ping saddr_rate "5/second burst 20"
-  ssh saddr_rate "5/minute"
+  ssh saddr_rate "5/minute burst 5"
   drop log
 }
 
 localhost-public {
   dhcp-server
+  dhcpv6-server
   domain
   http
   https
@@ -113,13 +117,15 @@ zone {
 
 public-localhost {
   dhcp-client
+  dhcpv6-client
   ping saddr_rate "5/second burst 20"
-  ssh saddr_rate "5/minute"
+  ssh saddr_rate "5/minute burst 5"
   drop log
 }
 
 home-localhost {
   dhcp-client
+  dhcpv6-client
   lsdp
   mdns
   ping
@@ -130,6 +136,7 @@ home-localhost {
 
 template outgoing_services {
   dhcp-server
+  dhcpv6-server
   domain
   http
   https
