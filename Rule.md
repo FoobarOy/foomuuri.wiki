@@ -132,7 +132,7 @@ chain. Not normally used.
 ### masquerade, snat to, dnat to
 
 These statements are used in `snat` and `dnat` [[sections|Configuration#snat]]
-to alter traffic source/destination.
+to mangle traffic source or destination IP address.
 
 ### mark_set
 
