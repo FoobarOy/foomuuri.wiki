@@ -399,7 +399,19 @@ localhost-vpn {
 
 Above example, splitting traffic to IPsec and non-IPsec zones is the most
 common use case. You could also use `daddr` and `saddr` to map some
-IP addresses to own zones.
+IP addresses to own zones, or `uid` and `gid` to map outgoing traffic from
+some local user to own zone:
+
+```
+zonemap {
+  # Map IP address 10.2.3.0/24 from internal to dmz
+  saddr 10.2.3.0/24 szone internal new_szone dmz
+  daddr 10.2.3.0/24 dzone internal new_dzone dmz
+
+  # Map outgoing traffic from user myservice to myzone
+  uid myservice szone localhost new_szone myzone
+}
+```
 
 
 ## snat
