@@ -220,8 +220,11 @@ how to split them to multiple files. If you don't specify some zone-zone
 section then Foomuuri will automatically add one with `drop log` rule.
 
 Zone-zone section `localhost-localhost` (aka loopback) is special case. It
-defaults to `accept` if not specified. Normal use case for
-`localhost-localhost` is to deny some traffic and then accept everything else.
+defaults to `accept` if not specified. Usually there is no need to add
+`localhost-localhost` section.
+
+Normal use case for `localhost-localhost` is to deny some traffic and then
+accept everything else.
 
 ```
 localhost-localhost {
