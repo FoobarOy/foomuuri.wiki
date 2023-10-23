@@ -190,9 +190,61 @@ Write log entry (journal / syslog) when traffic matches this rule. Optional
 log text can be added. Default text is "zone-zone statement", for example
 "localhost-public REJECT".
 
+```
+public-localhost {
+  # Drop and log incoming http with custom text
+  http drop log "incoming-http dropped"
+  ...
+  # Use default log text "public-localhost DROP"
+  drop log
+}
+```
+
 Foomuuri will limit logging to [[log_rate|Configuration#foomuuri]] rate.
 Default value is to log first three entries per source IP and then one
 additional entry per second.
+
+
+### log_level
+
+This overrides global `foomuuri { log_level ... }` logging level for this
+single rule.
+
+Possible values are:
+
+* `level emerg`
+* `level alert`
+* `level crit`
+* `level err`
+* `level warn`
+* `level notice`
+* `level info`
+* `level debug`
+
+Optionally flags can be appended:
+
+* `flags tcp sequence,options` enables logging of TCP sequence and options
+* `flags ip options` enables IP options
+* `flags skuid` enables socket UID
+* `flags ether` enables ethernet link layer address
+* `flags all` enables all flags
+
+To use nflog infrastructure instead of syslog specify value `group 0` (or any
+other number) instead of `level x`. Nflog options can be appended:
+
+* `snaplen 256` specifies length of packet payload to include
+* `queue-threshold 20` will queue packets inside the kernel before sending
+  them to userspace
+
+Example:
+
+```
+public-localhost {
+  # Drop and log incoming http requests with critical level, all flags
+  http drop log log_level "level crit flags all"
+  ...
+}
+```
 
 
 ## Rate limit

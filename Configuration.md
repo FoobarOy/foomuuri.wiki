@@ -62,7 +62,8 @@ Value can be:
 * `no` to not log
 * `"3/second burst 10"` to log it with specific rate
 
-`log_level` is the syslog logging level.
+`log_level` is the syslog level of logging. For possible values see
+rule specific [[version|Rule#log_level]].
 
 `localhost_zone` is the name of zone used for the computer running Foomuuri,
 similar to "localhost" in hostnames. See [[zone|Configuration#zone]] and
