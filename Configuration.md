@@ -214,10 +214,27 @@ localhost-public {
 }
 ```
 
-If you have lot of zones there will be lot of zone-zone pairs. See
+If you have a lot of zones there will be a lot of zone-zone pairs. See
 [[best practices|Best-Practices#configuration-files]] for recommendations
 how to split them to multiple files. If you don't specify some zone-zone
 section then Foomuuri will automatically add one with `drop log` rule.
+
+Zone-zone section `localhost-localhost` (aka loopback) is special case. It
+defaults to `accept` if not specified. Normal use case for
+`localhost-localhost` is to deny some traffic and then accept everything else.
+
+```
+localhost-localhost {
+  # Don't allow user "untrusted" to connect local services
+  uid untrusted drop log
+
+  # Don't allow local http traffic
+  http reject log
+
+  # Accept everything else
+  accept
+}
+```
 
 
 ## resolve
