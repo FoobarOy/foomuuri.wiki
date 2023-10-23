@@ -65,7 +65,8 @@ Value can be:
 `log_level` is the syslog logging level.
 
 `localhost_zone` is the name of zone used for the computer running Foomuuri,
-similar to "localhost" in hostnames.
+similar to "localhost" in hostnames. See [[zone|Configuration#zone]] and
+[[zone-zone|Configuration#zone-zone]] sections for more information.
 
 `dbus_zone` is the name of your outgoing internet zone. This is used in
 D-Bus support.
@@ -134,7 +135,7 @@ network configuration.
 
 ```
 zone {
-  localhost            # There can be no interface in localhost
+  localhost            # Localhost must be left empty
   public    eth0       # eth0 is attached to public
   dmz       eth1 eth2  # eth1 and eth2 are in dmz
 }
@@ -219,9 +220,9 @@ If you have a lot of zones there will be a lot of zone-zone pairs. See
 how to split them to multiple files. If you don't specify some zone-zone
 section then Foomuuri will automatically add one with `drop log` rule.
 
-Zone-zone section `localhost-localhost` (aka loopback) is special case. It
-defaults to `accept` if not specified. Usually there is no need to add
-`localhost-localhost` section.
+Zone-zone section `localhost-localhost` (aka loopback traffic, aka `127.0.0.1`
+and `::1`) is special case. It defaults to `accept` if not specified. Usually
+there is no need to add `localhost-localhost` section.
 
 Normal use case for `localhost-localhost` is to deny some traffic and then
 accept everything else.
@@ -238,6 +239,9 @@ localhost-localhost {
   accept
 }
 ```
+
+Please note that also loopback traffic from your public IP to your public IP
+belongs to `localhost-localhost`, not `public-public`.
 
 
 ## resolve
