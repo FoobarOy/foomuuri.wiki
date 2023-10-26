@@ -456,7 +456,8 @@ snat {
 }
 ```
 
-Remember to accept SNAT'ed traffic in zone-zone sections.
+Remember to accept SNAT'ed traffic in zone-zone sections. See `dnat` below
+for more examples.
 
 
 ## dnat
@@ -468,6 +469,16 @@ Example:
 dnat {
   # http traffic to 10.0.0.1 is DNAT'ed to 10.0.0.2 port 8080
   daddr 10.0.0.1 http dnat to 10.0.0.2:8080
+
+  # http traffic to fd00:f00::1 is DNAT'ed to fd00:f00::2 port 8080
+  daddr fd00:f00::1 http dnat to [fd00:f00::2]:8080
+
+  # http traffic to 10.0.0.6 is DNAT'ed to 10.0.0.7, port doesn't change
+  daddr 10.0.0.6 http dnat to 10.0.0.7
+
+  # All smtp traffic from eth2 is DNAT'ed to 10.0.0.8 or fd00:f00::8,
+  # port doesn't change
+  iifname eth2 smtp dnat to 10.0.0.8 fd00:f00::8
 
   # All traffic from eth1 inteface is DNAT'ed to 10.0.0.3
   iifname eth1 dnat to 10.0.0.3
