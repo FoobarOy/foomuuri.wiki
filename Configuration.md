@@ -456,8 +456,8 @@ snat {
 }
 ```
 
-Remember to accept SNAT'ed traffic in zone-zone sections. See `dnat` below
-for more examples.
+Remember to accept SNAT'ed traffic in zone-zone sections.
+See [[dnat|Configuration#dnat]] below for more examples.
 
 
 ## dnat
