@@ -221,9 +221,10 @@ If you have a lot of zones there will be a lot of zone-zone pairs. See
 how to split them to multiple files. If you don't specify some zone-zone
 section then Foomuuri will automatically add one with `drop log` rule.
 
-Zone-zone section `localhost-localhost` (aka loopback traffic, aka `127.0.0.1`
-and `::1`) is special case. It defaults to `accept` if not specified. Usually
-there is no need to add `localhost-localhost` section.
+Zone-zone section `localhost-localhost` [new in version 0.22] (aka loopback
+traffic, aka `127.0.0.1` and `::1`) is special case. It defaults to `accept`
+if not specified. Usually there is no need to add `localhost-localhost`
+section.
 
 Normal use case for `localhost-localhost` is to deny some traffic and then
 accept everything else.
@@ -241,7 +242,7 @@ localhost-localhost {
 }
 ```
 
-Please note that also loopback traffic from your public IP to your public IP
+Please note that loopback traffic from your public IP to your public IP
 belongs to `localhost-localhost`, not `public-public`.
 
 
@@ -267,9 +268,9 @@ localhost-public {
 }
 ```
 
-Lookups are performed every 15 minutes, which can be changed using
+Lookups are refreshed every 15 minutes. This interval can be changed using
 `systemctl edit foomuuri-resolve.timer`. Single lookup failure does not
-matter, Foomuuri will cache old results for 24h. These results are also
+matter, Foomuuri will cache results for 24 hours. These results are also
 saved for reloads and reboots.
 
 
@@ -318,9 +319,27 @@ public-localhost {
 }
 ```
 
-Lookups are performed every 24 hours, which can be changed using
-`systemctl edit foomuuri-iplist.timer`. Like in `resolve`, lookups are
-cached for 10d for lookup failures, reloads and reboots.
+Lookups are refreshed every 24 hours. Like in `resolve`, lookups are
+cached for 10 days for lookup failures, reloads and reboots.
+
+Refresh interval can be configured [new in version 0.22] globally or
+per-iplist with `refresh` option:
+
+```
+iplist {
+  # Set global refresh interval
+  refresh 4h15m
+
+  # Use global refresh interval
+  @blacklist  /etc/foomuuri/blacklist*.txt
+
+  # Use per-iplist refresh interval
+  @whitelist  /etc/foomuuri/whitelist*.txt refresh=1h15m
+}
+```
+
+Interval is rounded to 15 minutes. This can be configured with
+`systemctl edit foomuuri-iplist.timer` command.
 
 
 ## zone-any, any-zone, any-any
@@ -471,6 +490,7 @@ dnat {
   daddr 10.0.0.1 http dnat to 10.0.0.2:8080
 
   # http traffic to fd00:f00::1 is DNAT'ed to fd00:f00::2 port 8080
+  # [new in version 0.22]
   daddr fd00:f00::1 http dnat to [fd00:f00::2]:8080
 
   # http traffic to 10.0.0.6 is DNAT'ed to 10.0.0.7, port doesn't change

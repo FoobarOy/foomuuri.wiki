@@ -208,7 +208,7 @@ additional entry per second.
 ### log_level
 
 This overrides global `foomuuri { log_level ... }` logging level for this
-single rule.
+single rule [new in version 0.22].
 
 Possible values are:
 
