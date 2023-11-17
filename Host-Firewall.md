@@ -155,10 +155,10 @@ localhost-public {
 localhost-home {
   template outgoing_services
   googlemeet
-  igmp
   ipp
   mdns
   ssdp
+  protocol "igmp"
   reject log
 }
 ```

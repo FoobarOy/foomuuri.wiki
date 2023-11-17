@@ -5,10 +5,12 @@ optional matching parts and statement part.
 
 ## Matchers
 
-### tcp, udp, icmp, icmpv6, igmp, esp
+### tcp, udp, icmp, icmpv6
 
-Matches TCP / UDP / etc. traffic. This matcher must be followed by port
-number, for example `tcp 443` matches TCP traffic on port 443 (https).
+Matches TCP / UDP / ICMP / ICMPv6 traffic. This matcher is usually followed by
+port number, for example `tcp 443` matches TCP traffic to port 443 (https).
+Without port number all traffic is matched. See [[protocol|Rule#protocol]]
+how to match other protocols.
 
 Instead of using `tcp 443` it's recommended to use pre-defined `https`
 macro. All
@@ -73,6 +75,14 @@ Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 Matches multicast or broadcast traffic. By default Foomuuri will drop all
 multicast and broadcast messages. Rule `broadcast udp 11430` allows broadcast
 messages on UDP port 11430. Rule `multicast` allows all multicasts.
+
+### protocol
+
+Matches specific protocol traffic. For example `protocol gre` will match
+all GRE traffic and `protocol sctp 22` will match SCTP traffic to port 22.
+
+For TCP, UDP, ICMP and ICMPv6 protocols it is recommended to use
+[[shortcut|Rule#tcp-udp-icmp-icmpv6]] matchers.
 
 ### sipsec, dipsec
 
