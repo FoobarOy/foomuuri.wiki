@@ -28,7 +28,7 @@ public-localhost {
   # Allow only ping and SSH to localhost.
   ping saddr_rate "5/second burst 20"
   ssh saddr_rate "5/minute burst 5"
-  # If localhost gets it's public IP with DHCP, add "dhcp-client" here.
+  # If localhost gets its public IP with DHCP, add "dhcp-client" here.
   drop log
 }
 
@@ -61,7 +61,7 @@ localhost-public {
   # Basic services from localhost to internet: DNS queries, HTTPS, SSH, etc.
   # Allow also SMTP so that localhost can send email.
   template outgoing_services
-  # If localhost gets it's public IP with DHCP, add "dhcp-server" here and
+  # If localhost gets its public IP with DHCP, add "dhcp-server" here and
   # "dhcp-client" to public-localhost.
   reject log
 }

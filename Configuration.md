@@ -17,7 +17,7 @@ different sections to multiple configuration files.
 
 This section can be usually omitted as default values should be fine.
 
-This section defines common options for Foomuuri. If really needed, it's
+This section defines common options for Foomuuri. If really needed, it is
 usually better to override single value, not full section. Example:
 
 ```
@@ -145,7 +145,7 @@ zone {
 
 ## macro
 
-Instead of writing rule `tcp 443` it's easier and more readable to use rule
+Instead of writing rule `tcp 443` it is easier and more readable to use rule
 `https`. These alias names are called macros. Macro can be used in any part
 of rule you want to, defining rule fully or partially.
 
@@ -254,7 +254,7 @@ name must begin with `@` character.
 
 ```
 resolve {
-  # Resolve foobar.fi and store it's IP addresses to @foobar_fi set
+  # Resolve foobar.fi and store its IP addresses to @foobar_fi set
   @foobar_fi  foobar.fi
 
   # Resolve multiple hostnames to set @fooweb
@@ -281,7 +281,7 @@ downloaded from URLs. `iplist` can be used to blacklist or whitelist IP
 addresses, or to download IP address country databases (aka geolocation).
 Set name must begin with `@` character.
 
-Set name without file name or URL configures empty set. It's entries can be
+Set name without file name or URL configures empty set. Its entries can be
 manipulated with `foomuuri iplist add` and `foomuuri iplist del` commands.
 
 ```
@@ -352,7 +352,7 @@ Example:
 ```
 localhost-any {
   # Allow ping and SSH for all traffic from localhost, no matter where
-  # it's going. Normally reject/drop statement is added to specific
+  # it is going. Normally reject/drop statement is added to specific
   # localhost-zone section, not to localhost-any.
   ping
   ssh
@@ -374,7 +374,7 @@ localhost-internal {
 
 ## template
 
-Template is similar to [[macro|Configuration#macro]] but it's used to
+Template is similar to [[macro|Configuration#macro]] but it is used to
 define list of rules, while macro defines single rule. Example:
 
 ```
@@ -530,7 +530,7 @@ prerouting {
   # Set default mark 0x100 to packet
   mark_set 0x100/0xff00
 
-  # Change mark to 0x200 if it's coming from eth2
+  # Change mark to 0x200 if it is coming from eth2
   iifname eth2 mark_set 0x200/0xff00
 
   # Use mark 0x300 for SSH traffic from eth2
@@ -571,7 +571,7 @@ target google {
 ```
 
 This creates monitor called `google` and runs `fping` command pinging
-IP 8.8.4.4 every second. Foomuuri parses it's output and logs up and down
+IP 8.8.4.4 every second. Foomuuri parses its output and logs up and down
 events. Multiple targets can be defined.
 
 Better real life example is:

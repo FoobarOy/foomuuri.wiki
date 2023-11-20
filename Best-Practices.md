@@ -91,7 +91,7 @@ See [[issues|https://github.com/FoobarOy/foomuuri/issues/8]] how to configure
 hairpin NAT with Foomuuri using [[snat|Configuration#snat]] and
 [[dnat|Configuration#dnat]].
 
-Usually it's better to do split DNS instead of hairpin NAT. Split DNS has
+Usually it is better to do split DNS instead of hairpin NAT. Split DNS has
 locally served zone with local IP addresses and publicly served zone with
 public IP addresses.
 
@@ -319,7 +319,7 @@ case "${1}" in
         ;;
 
     "down")
-        # ISP is down, delete it's rules
+        # ISP is down, delete its rules
         echo "isp${2} down"
         /usr/sbin/ip rule del prio 110${2}
         /usr/sbin/ip rule del prio 120${2}

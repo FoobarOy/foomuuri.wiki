@@ -8,11 +8,11 @@ optional matching parts and statement part.
 ### tcp, udp, icmp, icmpv6
 
 Matches TCP / UDP / ICMP / ICMPv6 traffic. This matcher is usually followed by
-port number, for example `tcp 443` matches TCP traffic to port 443 (https).
+port number. For example `tcp 443` matches TCP traffic to port 443 (https).
 Without port number all traffic is matched. See [[protocol|Rule#protocol]]
 how to match other protocols.
 
-Instead of using `tcp 443` it's recommended to use pre-defined `https`
+Instead of using `tcp 443` it is recommended to use pre-defined `https`
 macro. All
 [[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
 can be listed with `foomuuri list macro` command.
@@ -131,7 +131,7 @@ There is no default final statement for zone-zone section. You should always
   statement is `reject`.
 
 If you don't add final statement in zone-zone then traffic will be dropped
-in nftables input chain with generic log message. It's better to drop/reject
+in nftables input chain with generic log message. It is better to drop/reject
 it in zone-zone with zone-specific log message.
 
 ### return
@@ -155,7 +155,7 @@ Set packet's mark. Argument can be:
 
 ### mark_restore, mark_save
 
-Explicitly restore packet mark from conntrack, or save it's current value to
+Explicitly restore packet mark from conntrack, or save its current value to
 conntrack.
 
 These statements are usually optional. Foomuuri will automatically restore
@@ -365,7 +365,7 @@ source or destination.
 
 These can be specified in [[zonemap|Configuration#zonemap]] section to match
 original source or destination zone, and to change it to a new zone. These
-are used to branch out some specific traffic to it's own zone, for example
+are used to branch out some specific traffic to its own zone, for example
 to split `vpn` and `public` (non-VPN) traffic.
 
 ### helper
@@ -393,7 +393,7 @@ localhost-vpn {
 
 ### template
 
-Template is similar to [[macro|Configuration#macro]] but it's used to
+Template is similar to [[macro|Configuration#macro]] but it is used to
 define list of rules, while macro is used to define single rule. Example:
 
 ```
@@ -425,4 +425,4 @@ macro can be written as:
 ```
 
 See [[nftables web page|https://wiki.nftables.org/]] for more information
-about it's syntax.
+about its syntax.
