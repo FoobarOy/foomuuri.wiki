@@ -78,8 +78,9 @@ messages on UDP port 11430. Rule `multicast` allows all multicasts.
 
 ### protocol
 
-Matches specific protocol traffic. For example `protocol gre` will match
-all GRE traffic and `protocol sctp 22` will match SCTP traffic to port 22.
+Matches specific protocol traffic [new in version 0.22]. For example
+`protocol gre` will match all GRE traffic and `protocol sctp 22` will
+match SCTP traffic to port 22.
 
 For TCP, UDP, ICMP and ICMPv6 protocols it is recommended to use
 [[shortcut|Rule#tcp-udp-icmp-icmpv6]] matchers.
