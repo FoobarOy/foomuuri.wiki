@@ -102,6 +102,12 @@ See [[issues|https://github.com/FoobarOy/foomuuri/issues/9]] how to integrate
 with `fail2ban`.
 
 
+## QEMU/libvirt and vnet interfaces
+
+See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/15]] how
+to silently drop `OUTPUT REJECT IN= OUT=vnetXX` log entries.
+
+
 ## Multi-ISP
 
 Foomuuri supports multiple ISPs (aka multi-WAN aka multiple simultaneous
