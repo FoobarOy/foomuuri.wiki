@@ -538,6 +538,22 @@ prerouting {
 }
 ```
 
+
+## invalid, rpfilter, smurfs
+
+Packets entering `invalid`, `rpfilter` or `smurfs` chains will be dropped.
+These sections can be used to specify more rules to them [new in version 0.23].
+For example load balanced IPVS traffic might enter to `invalid` chain and must
+be accepted:
+
+```
+invalid {
+  # Accept HTTPS IPVS traffic
+  https
+}
+```
+
+
 ## hook
 
 Foomuuri can run external command before/after starting and stopping. This
