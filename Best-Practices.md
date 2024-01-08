@@ -108,6 +108,12 @@ See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/15]] how
 to silently drop `OUTPUT REJECT IN= OUT=vnetXX` log entries.
 
 
+## Don't route private networks to public internet
+
+See [[issues|https://github.com/FoobarOy/foomuuri/issues/24] how to block
+routing 10.0.0.0/8 and similar private networks to public internet.
+
+
 ## Multi-ISP
 
 Foomuuri supports multiple ISPs (aka multi-WAN aka multiple simultaneous
