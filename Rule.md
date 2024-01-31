@@ -72,9 +72,52 @@ Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 
 ### multicast, broadcast
 
-Matches multicast or broadcast traffic. By default Foomuuri will drop all
-multicast and broadcast messages. Rule `broadcast udp 11430` allows broadcast
-messages on UDP port 11430. Rule `multicast` allows all multicasts.
+Matches incoming multicast or broadcast traffic. By default Foomuuri will drop
+all multicast and broadcast messages. Rule `broadcast udp 11430` allows
+incoming broadcast messages on UDP port 11430. Rule `multicast` allows all
+incoming multicasts.
+
+Example:
+
+```
+public-localhost {
+  # Allow all incoming multicasts
+  multicast
+  ...
+}
+
+localhost-public {
+  # Allow some outgoing multicast addresses
+  daddr 224.0.0.0/8 239.0.0.0/8 ff00::/8
+  ...
+}
+```
+
+It is much better to accept specific multicast/broadcast only, not everything.
+For example macro `ssdp` is defined as:
+
+```
+macro {
+  ssdp            udp 1900 daddr 239.255.255.250 ff02::c ; \
+                  multicast udp 1900 daddr 239.255.255.250 ff02::c ; \
+				  udp sport 1900
+}
+
+public-localhost {
+  # Allow incoming ssdp
+  ssdp
+  ...
+}
+
+localhost-public {
+  # Allow outgoing ssdp
+  ssdp
+  ...
+}
+```
+
+Above macro allows outgoing traffic to specific multicast addresses and UDP
+port 1900, incoming multicast to same port, and finally unicast to same port.
 
 ### protocol
 
