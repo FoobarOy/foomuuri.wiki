@@ -129,7 +129,7 @@ home-localhost {
   lsdp
   mdns
   ping
-  ssdb
+  ssdp
   ssh
   drop log
 }
