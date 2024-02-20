@@ -158,7 +158,6 @@ localhost-home {
   ipp
   mdns
   ssdp
-  protocol "igmp"
   reject log
 }
 ```
