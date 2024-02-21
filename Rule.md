@@ -3,7 +3,9 @@
 Each line in configuration section is a single rule. Single rule contains
 optional matching parts and statement part.
 
+
 ## Matchers
+
 
 ### tcp, udp, icmp, icmpv6
 
@@ -16,6 +18,7 @@ Instead of using `tcp 443` it is recommended to use pre-defined `https`
 macro. All
 [[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
 can be listed with `foomuuri list macro` command.
+
 
 ### sport, dport
 
@@ -30,6 +33,7 @@ Port number can be:
 * Range and number `80 443 8880-9000`
 * Negative number `-443`, matching all but 443
 * Multiple negative numbers `-80 -443`, matching all but 80 or 443
+
 
 ### saddr, daddr
 
@@ -55,6 +59,7 @@ This matcher is usually combined with `tcp port` matcher to allow traffic
 from specific source IP only, `tcp 443 saddr 10.0.0.1`, or to specific
 destination IP.
 
+
 ### iifname, oifname
 
 Matches incoming / outgoing interface name. This is used mostly on `snat`,
@@ -65,17 +70,20 @@ from 10.0.0.0/8, going to eth0, and masquerades it.
 Multiple interface names can be specified. Negative interface name(s) works
 too, meaning all but specified name(s).
 
+
 ### ipv4, ipv6
 
 Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 `ipv4` or `ipv6` matcher to rule will limit it to IPv4 or IPv6 only.
 
+
 ### multicast, broadcast
 
 Matches incoming multicast or broadcast traffic. By default Foomuuri will drop
-all multicast and broadcast messages. Rule `broadcast udp 11430` allows
-incoming broadcast messages on UDP port 11430. Rule `multicast` allows all
-incoming multicasts.
+all incoming multicast and broadcast messages. Rule `broadcast udp 11430`
+allows incoming broadcast messages to UDP port 11430. Rule `multicast` allows
+all incoming multicasts. Please note that outgoing multicast traffic must be
+allowed with `daddr <multicast-ip-netmask>` rule.
 
 Example:
 
@@ -119,6 +127,7 @@ localhost-public {
 Above macro allows outgoing traffic to specific multicast addresses and UDP
 port 1900, incoming multicast to same port, and finally unicast to same port.
 
+
 ### protocol
 
 Matches specific protocol traffic [new in version 0.22]. For example
@@ -127,6 +136,7 @@ match SCTP traffic to port 22.
 
 For TCP, UDP, ICMP and ICMPv6 protocols it is recommended to use
 [[shortcut|Rule#tcp-udp-icmp-icmpv6]] matchers.
+
 
 ### sipsec, dipsec
 
@@ -137,6 +147,7 @@ traffic to `vpn` and `public` zones.
 Negative matchers `-sipsec` and `-dipsec` can also be used. They match
 non-IPsec traffic. These are useful in `snat` and `dnat`
 [[sections|Configuration#snat]].
+
 
 ### uid, gid
 
@@ -161,6 +172,7 @@ Matches packet's mark. Argument can be:
 
 ## Statements
 
+
 ### accept, drop, reject
 
 Accepts, drops or rejects traffic. Default statement for single rule is to
@@ -178,15 +190,18 @@ If you don't add final statement in zone-zone then traffic will be dropped
 in nftables input chain with generic log message. It is better to drop/reject
 it in zone-zone with zone-specific log message.
 
+
 ### return
 
 This is a special statement to return from current nftables chain to caller
 chain. Not normally used.
 
+
 ### masquerade, snat to, dnat to
 
 These statements are used in `snat` and `dnat` [[sections|Configuration#snat]]
 to mangle traffic source or destination IP address.
+
 
 ### mark_set
 
@@ -208,6 +223,7 @@ used.
 
 
 ## Logging
+
 
 ### counter
 
@@ -303,6 +319,7 @@ public-localhost {
 
 ## Rate limit
 
+
 ### global_rate
 
 Defines global rate limit without source / destination IP address check. For
@@ -357,6 +374,7 @@ Some examples:
 * `3/minute burst 5` allows up to 5 new connections and new connection every
   20 second if those 5 connections are used.
 
+
 ### saddr_rate, daddr_rate
 
 Source / destination IP address specific rate limit is similar to
@@ -374,12 +392,14 @@ example `https saddr_rate "10/second" daddr_rate "1000/second"` specifies:
 * Single IP can open 10 new connections per second.
 * Total of 1000 connection per second from all IPs are allowed.
 
+
 ### saddr_rate_mask, daddr_rate_mask
 
 Normally full IPv4 or IPv6 addresses are considered when counting `saddr_rate`
 or `daddr_rate`. This can be changed with netmask: `ping saddr_rate "5/second
 burst 20" saddr_rate_mask 24 56` uses <IPv4-address>/24 and
 <IPv6-address>/56 instead of full IP address when counting limits.
+
 
 ### saddr_rate_name, daddr_rate_name
 
@@ -395,6 +415,7 @@ This counts both http and https traffic as single, allowing total of 30
 connections per IP per second. Without name it would allow 30 + 30
 connections per IP per second.
 
+
 ### saddr_daddr_rate, saddr_daddr_rate_mask, saddr_daddr_rate_name
 
 This is special form of `saddr_rate + daddr_rate`, usable when you have
@@ -405,12 +426,14 @@ source or destination.
 
 ## Other
 
+
 ### szone, dzone, new_szone, new_dzone
 
 These can be specified in [[zonemap|Configuration#zonemap]] section to match
 original source or destination zone, and to change it to a new zone. These
 are used to branch out some specific traffic to its own zone, for example
 to split `vpn` and `public` (non-VPN) traffic.
+
 
 ### helper
 
@@ -421,6 +444,7 @@ appending `helper kernelname-port` after matcher. For example
 
 Linux has following helpers: `amanda, ftp, h323, irc, netbios_ns, pptp,
 sane, sip, snmp, tftp`
+
 
 ### mss
 
@@ -434,6 +458,7 @@ localhost-vpn {
   reject log
 }
 ```
+
 
 ### template
 
@@ -456,6 +481,7 @@ localhost-public {
 
 See [[host firewall|Host-Firewall#example-configuration-for-multi-zone]]
 for another example.
+
 
 ### nft
 
