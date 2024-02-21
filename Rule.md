@@ -115,8 +115,7 @@ For example macro `ssdp` is defined as:
 
 ```
 macro {
-  ssdp            multicast udp 1900 daddr 239.255.255.250 ff02::c ; \
-				  udp sport 1900
+  ssdp    multicast udp 1900 daddr 239.255.255.250 ff02::c; udp sport 1900
 }
 
 public-localhost {
