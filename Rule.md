@@ -79,11 +79,19 @@ Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 
 ### multicast, broadcast
 
-Matches incoming multicast or broadcast traffic. By default Foomuuri will drop
-all incoming multicast and broadcast messages. Rule `broadcast udp 11430`
-allows incoming broadcast messages to UDP port 11430. Rule `multicast` allows
-all incoming multicasts. Please note that outgoing multicast traffic must be
-allowed with `daddr <multicast-ip-netmask>` rule.
+Matches multicast or broadcast traffic. Foomuuri will silently drop all
+incoming multicast and broadcast traffic unless explicitly accepted by rule.
+
+Linux kernel can match multicast/broadcast for only incoming (input or forward)
+traffic. Therefore Foomuuri generates outgoing (output) nft rule without
+multicast/broadcast matcher even if one was specified in the rule. This makes
+it easy to use same rule or macro for all traffic, no matter if it's incoming
+or outgoing.
+
+Rule `broadcast udp 11430` allows incoming broadcast messages to UDP port
+11430, or all outgoing traffic to UDP port 11430. Rule `multicast` allows all
+incoming multicasts, nothing for outgoing. It is highly recommended to always
+specify `daddr` for multicast rules.
 
 Example:
 
@@ -95,8 +103,9 @@ public-localhost {
 }
 
 localhost-public {
-  # Allow some outgoing multicast addresses
-  daddr 224.0.0.0/8 239.0.0.0/8 ff00::/8
+  # Allow some outgoing multicast addresses. This rule can also be written
+  # without "multicast" matcher as it will be omitted.
+  multicast daddr 224.0.0.0/8 239.0.0.0/8 ff00::/8
   ...
 }
 ```
@@ -106,8 +115,7 @@ For example macro `ssdp` is defined as:
 
 ```
 macro {
-  ssdp            udp 1900 daddr 239.255.255.250 ff02::c ; \
-                  multicast udp 1900 daddr 239.255.255.250 ff02::c ; \
+  ssdp            multicast udp 1900 daddr 239.255.255.250 ff02::c ; \
 				  udp sport 1900
 }
 
@@ -124,8 +132,9 @@ localhost-public {
 }
 ```
 
-Above macro allows outgoing traffic to specific multicast addresses and UDP
-port 1900, incoming multicast to same port, and finally unicast to same port.
+Above macro allows incoming traffic to specific multicast addresses and UDP
+port 1900, outgoing traffic to same addresses and port, and finally unicast
+from same port.
 
 
 ### protocol
