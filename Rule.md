@@ -82,11 +82,10 @@ Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
 Matches multicast or broadcast traffic. Foomuuri will silently drop all
 incoming multicast and broadcast traffic unless explicitly accepted by rule.
 
-Linux kernel can match multicast/broadcast for only incoming (input or forward)
-traffic. Therefore Foomuuri generates outgoing (output) nft rule without
-multicast/broadcast matcher even if one was specified in the rule. This makes
-it easy to use same rule or macro for all traffic, no matter if it's incoming
-or outgoing.
+Linux kernel can match multicast/broadcast only in incoming traffic.
+Therefore Foomuuri generates outgoing nft rule without multicast/broadcast
+matcher even if one was specified in the rule. This makes it easy to use same
+rule or macro for all traffic, no matter if it's incoming or outgoing.
 
 Rule `broadcast udp 11430` allows incoming broadcast messages to UDP port
 11430, or all outgoing traffic to UDP port 11430. Rule `multicast` allows all
