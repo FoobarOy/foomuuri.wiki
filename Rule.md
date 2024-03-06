@@ -501,5 +501,12 @@ macro can be written as:
   nft "udp dport 443 accept"
 ```
 
+`nft` can also be used as part of rule:
+
+```
+  # Jump to my-custom-chain for UDP traffic to ports 1000-2000
+  udp dport 1000-2000 nft "jump my-custom-chain"
+```
+
 See [[nftables web page|https://wiki.nftables.org/]] for more information
-about its syntax.
+about nftables syntax.

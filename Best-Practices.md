@@ -102,6 +102,12 @@ See [[issues|https://github.com/FoobarOy/foomuuri/issues/9]] how to integrate
 with `fail2ban`.
 
 
+## Custom nftables chains
+
+See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/31]]
+how to define custom nftables chains and how to jump to them.
+
+
 ## QEMU/libvirt and vnet interfaces
 
 See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/15]] how
