@@ -54,6 +54,8 @@ Address can be
   addresses.
 * Negative IPv6 address with suffix netmask `-::10:0:0:f00/-64`
 * Multiple negative addresses `-10.0.0.1 -fd00:f00::1`
+* Resolve or iplist set name `@listname`
+* Negative resolve or iplist set name `-@listname`
 
 This matcher is usually combined with `tcp port` matcher to allow traffic
 from specific source IP only, `tcp 443 saddr 10.0.0.1`, or to specific
