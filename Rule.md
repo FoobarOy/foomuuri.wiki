@@ -200,6 +200,13 @@ in nftables input chain with generic log message. It is better to drop/reject
 it in zone-zone with zone-specific log message.
 
 
+### continue
+
+Continues to next rule [new in version 0.24]. This is used mostly to debug
+rules. For example rule `saddr 192.168.1.1 counter log continue` counts and
+logs traffic from 192.168.1.1 and continues to next rule.
+
+
 ### return
 
 This is a special statement to return from current nftables chain to caller
