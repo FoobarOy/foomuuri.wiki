@@ -62,6 +62,29 @@ from specific source IP only, `tcp 443 saddr 10.0.0.1`, or to specific
 destination IP.
 
 
+### mac_saddr, mac_daddr
+
+Matches source / destination MAC address for incoming traffic
+[new in version 0.24]. This doesn't work for outgoing traffic.
+
+Address can be:
+
+* Single MAC address `01:23:45:67:89:ab`
+* Multiple MAC addresses `01:23:45:67:89:ab 01:23:45:67:89:cc`
+* Negative MAC address `-01:23:45:67:89:ab`, meaning all other addresses.
+* Multiple negative MAC addresses `-01:23:45:67:89:ab -01:23:45:67:89:cc`
+
+Example:
+
+```
+internal-localhost {
+  # drop spoofed traffic from 10.0.0.3
+  saddr 10.0.0.3 mac_saddr -12:00:27:00:00:ce drop log "MAC-SPOOF"
+  ...
+}
+```
+
+
 ### iifname, oifname
 
 Matches incoming / outgoing interface name. This is used mostly on `snat`,
@@ -203,8 +226,8 @@ it in zone-zone with zone-specific log message.
 ### continue
 
 Continues to next rule [new in version 0.24]. This is used mostly to debug
-rules. For example rule `saddr 192.168.1.1 counter log continue` counts and
-logs traffic from 192.168.1.1 and continues to next rule.
+rules. For example rule `saddr 10.0.0.4 counter log continue` counts and
+logs traffic from 10.0.0.4 and continues to next rule.
 
 
 ### return
