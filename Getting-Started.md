@@ -6,7 +6,7 @@ distribution.
 
 ## Fedora, RHEL9, CentOS Stream
 
-Foomuuri is included to Fedora 38 and to EPEL9.
+Foomuuri is included to Fedora 38 (and newer) and to EPEL9.
 
 ```
 # Install packages
