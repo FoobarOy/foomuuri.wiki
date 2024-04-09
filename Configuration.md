@@ -190,7 +190,8 @@ can be listed with `foomuuri list macro` command.
 FromZone-ToZone section defines [[rules|Rule]] for traffic coming from
 FromZone and going to ToZone. Normally you first accept some traffic
 and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
-inside zone-zone section are parsed in listed order.
+inside zone-zone section are (mostly, see below) processed in listed
+order. Example:
 
 ```
 public-localhost {
@@ -244,6 +245,14 @@ localhost-localhost {
 
 Please note that loopback traffic from your public IP to your public IP
 belongs to `localhost-localhost`, not `public-public`.
+
+"Mostly": Rules inside zone-zone section are automatically sorted and
+processed in following block order:
+
+1. ICMP rules in listed order
+2. Previously accepted established and related traffic is accepted again by conntrack
+3. Incoming multicast and broadcast rules in listed order
+4. Everything else in listed order
 
 
 ## resolve
