@@ -581,10 +581,10 @@ hook {
 ## target
 
 Foomuuri includes simple network connectivity monitor. It can monitor your
-internet connection by pinging some external server. External command can
+internet connection by pinging some external server. Command can
 be run if network link goes up or down. Example
 [[script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor.event]]
-to send an email to root is included to doc directory. Another example is
+to send an email to root is included in doc directory. Another example is
 [[multi-ISP|Best-Practices#multi-isp]] configuration and script.
 
 Minimal configuration is:
@@ -617,7 +617,7 @@ of `fping` parameters.
 "Up" and "down" are defined with parameters:
 
 ```
-target my-isp {
+target my-isp-router {
   history_size     100       # how many results are saved
   history_up       80        # count of UPs => n     => UP
   history_down     30        # count of DOWNs >= n   => DOWN
@@ -632,6 +632,10 @@ failures in between) and last 20 pings were successful (no failures allowed).
 
 Target is considered down if 30 of the last 100 pings were failures or
 last 10 pings were failures.
+
+`curl` and other programs can also be used instead of `fping`. See example
+[[shell script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor-example-command.sh]]
+how to use them.
 
 
 ## group
