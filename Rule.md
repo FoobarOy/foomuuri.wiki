@@ -172,9 +172,20 @@ For TCP, UDP, ICMP and ICMPv6 protocols it is recommended to use
 
 ### sipsec, dipsec
 
-Matches incoming / outgoing IPsec traffic. This matcher can be used for
-example in `zonemap` to [[split|Configuration#zonemap]] IPsec and non-IPsec
-traffic to `vpn` and `public` zones.
+Matches incoming / outgoing IPsec traffic. These are useful if you want to
+allow traffic from/to IPsec without creating a new `vpn` zone for them.
+Example:
+
+```
+public-localhost {
+  ssh              # Allow SSH with and without IPsec
+  tcp 1234 sipsec  # Allow TCP 1234 with IPsec only
+  ...
+}
+```
+
+To split IPsec and non-IPsec traffic to `vpn` and `public` zones you can
+use these matchers in `zonemap` [[section|Configuration#zonemap]].
 
 Negative matchers `-sipsec` and `-dipsec` can also be used. They match
 non-IPsec traffic. These are useful in `snat` and `dnat`
