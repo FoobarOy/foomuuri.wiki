@@ -185,7 +185,8 @@ public-localhost {
 ```
 
 To split IPsec and non-IPsec traffic to `vpn` and `public` zones you can
-use these matchers in `zonemap` [[section|Configuration#zonemap]].
+use these matchers in `zonemap` [[section|Configuration#zonemap]]. Usually
+it is not necessary to create separate zone for that.
 
 Negative matchers `-sipsec` and `-dipsec` can also be used. They match
 non-IPsec traffic. These are useful in `snat` and `dnat`
