@@ -537,9 +537,9 @@ localhost-vpn {
 ### conntrack, -conntrack
 
 Rules are processed after conntrack check (flag `conntrack`, default value).
-Flag `-conntrack` can be added to process rule before conntrack. Conntrack will
-accept established and related traffic so normal rule will see only new
-traffic.
+Flag `-conntrack` [new in version 0.25] can be added to process rule before
+conntrack. Conntrack will accept established and related traffic so normal
+rule will see only new traffic.
 
 This can be used to count all traffic instead of new connections only, or
 to accept traffic without adding it to conntrack. For example high load
