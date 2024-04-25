@@ -98,7 +98,7 @@ too, meaning all but specified name(s).
 
 ### ipv4, ipv6
 
-Normally single rule will apply to both IPv4 and IPv6 traffic. Adding
+Single rule will apply to both IPv4 and IPv6 traffic. Adding
 `ipv4` or `ipv6` matcher to rule will limit it to IPv4 or IPv6 only.
 
 
@@ -287,7 +287,7 @@ Example:
 ```
 localhost-public {
   # Add named counter to count all outgoing traffic
-  counter outgoing_traffic
+  counter outgoing_traffic continue -conntrack
 
   # Accept ssh and add anonymous counter for it
   ssh counter
@@ -478,6 +478,29 @@ source or destination.
 ## Other
 
 
+### template
+
+Template is similar to [[macro|Configuration#macro]] but it is used to
+define list of rules, while macro is used to define single rule. Example:
+
+```
+template my_own_name {  # Define template called "my_own_name"
+  domain
+  https
+  ssh
+}
+
+localhost-public {
+  template my_own_name  # Include template's content here
+  ping
+  reject log
+}
+```
+
+See [[host firewall|Host-Firewall#example-configuration-for-multi-zone]]
+for another example.
+
+
 ### szone, dzone, new_szone, new_dzone
 
 These can be specified in [[zonemap|Configuration#zonemap]] section to match
@@ -511,27 +534,35 @@ localhost-vpn {
 ```
 
 
-### template
+### conntrack, -conntrack
 
-Template is similar to [[macro|Configuration#macro]] but it is used to
-define list of rules, while macro is used to define single rule. Example:
+Rules are processed after conntrack check (flag `conntrack`, default value).
+Flag `-conntrack` can be added to process rule before conntrack. Conntrack will
+accept established and related traffic so normal rule will see only new
+traffic.
+
+This can be used to count all traffic instead of new connections only, or
+to accept traffic without adding it to conntrack. For example high load
+DNS server might accept DNS traffic without conntrack.
+
+Example:
 
 ```
-template my_own_name {  # Define template called "my_own_name"
-  domain
-  https
-  ssh
+public-localhost {
+  # Count all incoming traffic
+  counter incoming_traffic continue -conntrack
+
+  # Count incoming HTTP(S) traffic in web server
+  tcp dport 80 443 counter web_traffic_in continue -conntrack
+  ...
 }
 
 localhost-public {
-  template my_own_name  # Include template's content here
-  ping
-  reject log
+  # Count outgoing HTTP(S) traffic in web server
+  tcp sport 80 443 counter web_traffic_out continue -conntrack
+  ...
 }
 ```
-
-See [[host firewall|Host-Firewall#example-configuration-for-multi-zone]]
-for another example.
 
 
 ### nft
