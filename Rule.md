@@ -214,6 +214,36 @@ Matches packet's mark. Argument can be:
 * Negative number with mask `-0x0000/0xff00` for non-equal check
 
 
+### time
+
+Matches current time, date and day of the week [new in version 0.25].
+Argument can be:
+
+* Time `hh:mm` or `hh:mm:ss`
+* Time interval `hh:mm-hh:mm`
+* Date `yyyy-mm-dd`
+* Day of the week: `Monday`, `Tuesday`, `Wednesday`, `Thursday`,
+ `Friday`, `Saturday`, `Sunday`
+* Compare function: `==` (equal, the default), `!=` (not equal), `<`, `>`,
+  `<=`, `>=`
+* Combination of above
+
+Example:
+
+```
+public-localhost {
+  # Allow until year 2025
+  tcp 1234 time "< 2025-01-01"
+
+  # Kids, go to bed! Reject traffic at night time.
+  saddr @kids time "23:00-07:00" reject
+
+  # Strange combination: Allow traffic on Mondays at 16-22, until year 2025
+  tcp 5001 time "Monday 16:00-22:00 < 2025-01-01"
+}
+```
+
+
 ## Statements
 
 
