@@ -61,6 +61,37 @@ journalctl --follow --dmesg
 ```
 
 
+## Arch Linux
+
+Foomuuri is included to Arch User Repository (AUR).
+
+```
+# Build and install packages
+git clone https://aur.archlinux.org/foomuuri.git
+cd foomuuri
+makepkg
+pacman -U foomuuri-*-x86_64.pkg.tar.zst
+
+# Configure Foomuuri and verify it
+$EDITOR /etc/foomuuri/foomuuri.conf
+foomuuri check
+
+# Disable and stop current firewall, for example:
+systemctl disable firewalld.service
+systemctl disable shorewall.service
+systemctl disable shorewall6.service
+systemctl disable shorewall-init.service
+nft flush ruleset
+
+# Enable and start Foomuuri
+systemctl enable foomuuri.service
+systemctl start foomuuri.service
+
+# Check journal log for Foomuuri logging
+journalctl --follow --dmesg
+```
+
+
 ## Source code
 
 Source code tarball is available in
