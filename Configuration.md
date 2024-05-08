@@ -328,6 +328,27 @@ public-localhost {
 }
 ```
 
+Anather example how to create a macro to allow access to Valve Steam:
+
+```
+iplist {
+  # Create iplist from Valve's IP addresses
+  @valve_as	 https://raw.githubusercontent.com/ipverse/asn-ip/master/as/32590/ipv4-aggregated.txt
+  @valve_as	 + https://raw.githubusercontent.com/ipverse/asn-ip/master/as/32590/ipv6-aggregated.txt
+}
+
+macro {
+  # Create macro to open access to Valve iplist
+  valve-steam	udp 3478 4379-4380 27000-27100 daddr @valve_as;
+  valve-steam	+ tcp 27015-27050 daddr @valve_as
+}
+
+localhost-public {
+  # Allow outgoing traffic to Valve Steam
+  valve-steam
+}
+```
+
 Lookups are refreshed every 24 hours. Like in `resolve`, lookups are
 cached for 10 days for lookup failures, reloads and reboots.
 
