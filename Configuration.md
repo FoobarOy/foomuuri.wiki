@@ -328,7 +328,7 @@ public-localhost {
 }
 ```
 
-Anather example how to create a macro to allow access to Valve Steam:
+Another example how to create a macro to allow access to Valve Steam:
 
 ```
 iplist {
@@ -338,7 +338,7 @@ iplist {
 }
 
 macro {
-  # Create macro to open access to Valve iplist
+  # Create macro to allow outgoing traffic to Valve iplist
   valve-steam	udp 3478 4379-4380 27000-27100 daddr @valve_as;
   valve-steam	+ tcp 27015-27050 daddr @valve_as
 }
