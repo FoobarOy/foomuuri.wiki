@@ -216,7 +216,7 @@ Matches packet's mark. Argument can be:
 
 ### time
 
-Matches current time, date and day of the week [new in version 0.25].
+Matches current time, date and day of the week [new in version 0.24].
 Argument can be:
 
 * Time `hh:mm` or `hh:mm:ss`
@@ -567,7 +567,7 @@ localhost-vpn {
 ### conntrack, -conntrack
 
 Rules are processed after conntrack check (flag `conntrack`, default value).
-Flag `-conntrack` [new in version 0.25] can be added to process rule before
+Flag `-conntrack` [new in version 0.24] can be added to process rule before
 conntrack. Conntrack will accept established and related traffic so normal
 rule will see only new traffic.
 
