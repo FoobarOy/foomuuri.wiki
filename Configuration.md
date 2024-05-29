@@ -401,6 +401,21 @@ localhost-internal {
 }
 ```
 
+Matcher `szone -public` can be used in rule to skip adding it to
+`public-localhost` [new in version 0.24]. Example:
+
+```
+any-localhost {
+  ssh                  # allow ssh from anywhere
+  https szone -public  # allow https from anywhere except from public
+}
+
+localhost-any {
+  ssh                  # allow ssh to anywhere
+  vnc dzone -public    # allow vnc to anywhere except to public
+}
+```
+
 
 ## template
 
