@@ -222,6 +222,23 @@ Valid arguments are: expected, seen-reply, assured, confirmed, snat, dnat,
 dying.
 
 
+### cgroup
+
+Matches cgroup id or cgroupv2 name. Argument can be:
+
+* Single number `1234`
+* Multiple numbers `1234 1244`
+* Range `4000-5000`
+* Range and number `1234 1244 4000-5000`
+* Negative number `-1234`, matching all but 1234
+* Multiple negative numbers `-1234 -1244`, matching all but 1234 or 1244
+* cgroupv2 name `user.slice` or `system.slice/sshd.service`
+
+**Warning:** cgroupv2 must exist before starting Foomuuri. As Foomuuri starts
+very early on boot using this feature incorrectly can easily break your
+firewall startup.
+
+
 ### time
 
 Matches current time, date and day of the week [new in version 0.24].
