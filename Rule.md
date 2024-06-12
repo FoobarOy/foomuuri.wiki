@@ -214,6 +214,14 @@ Matches packet's mark. Argument can be:
 * Negative number with mask `-0x0000/0xff00` for non-equal check
 
 
+### ct_status
+
+Matches packet's conntrack status, mostly used with
+[[SNAT or DNAT|Configuration#dnat]] [new in version 0.24].
+Valid arguments are: expected, seen-reply, assured, confirmed, snat, dnat,
+dying.
+
+
 ### time
 
 Matches current time, date and day of the week [new in version 0.24].

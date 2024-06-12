@@ -520,7 +520,7 @@ snat {
 }
 ```
 
-Remember to accept SNAT'ed traffic in zone-zone sections.
+Remember to accept SNAT'ed traffic in zone-zone section.
 See [[dnat|Configuration#dnat]] below for more examples.
 
 
@@ -553,7 +553,18 @@ dnat {
 }
 ```
 
-Remember to accept DNAT'ed traffic in zone-zone sections.
+Remember to accept DNAT'ed traffic in zone-zone section. This can be done
+with specific rule or with `ct_status` matcher. Example:
+
+```
+public-internal {
+  # Specific rule to accept https
+  https daddr 10.0.0.9
+
+  # Generic rule to accept all DNAT'ed traffic
+  ct_status dnat
+}
+```
 
 
 ## prerouting, postrouting, output, forward
