@@ -235,8 +235,8 @@ Matches cgroup id or cgroupv2 name. Argument can be:
 * cgroupv2 name `user.slice` or `system.slice/sshd.service`
 
 **Warning:** cgroupv2 must exist before starting Foomuuri. As Foomuuri starts
-very early on boot using this feature incorrectly can easily break your
-firewall startup.
+very early on boot using this feature incorrectly can break your firewall
+startup.
 
 
 ### time
