@@ -285,10 +285,15 @@ saved for reloads and reboots.
 
 ## iplist
 
-This is similar to `resolve` but set content is read from text files or
-downloaded from URLs. `iplist` can be used to blacklist or whitelist IP
-addresses, or to download IP address country databases (aka geolocation).
-Set name must begin with `@` character.
+This is similar to `resolve` but set content can be specified as:
+
+* Filename containing one IP address per line, with or without mask
+* URL for file, as above
+* IPv4 or IPv6 address, with or without mask [new in version 0.25]
+
+`iplist` can be used to blacklist or whitelist IP addresses, or to
+download IP address country databases (aka geolocation). Set name must
+begin with `@` character.
 
 Set name without file name or URL configures empty set. Its entries can be
 manipulated with `foomuuri iplist add` and `foomuuri iplist del` commands.
@@ -305,6 +310,9 @@ iplist {
 
   # Read blacklist from text files
   @blacklist  /etc/foomuuri/blacklist*.txt
+
+  # Read content from file and add some extra IPs to it
+  @whitelist  /etc/foomuuri/whitelist*.txt 10.0.0.0/8 192.0.2.32
 
   # Manipulate this list with "foomuuri iplist add mylist 10.0.0.1" command.
   @mylist
