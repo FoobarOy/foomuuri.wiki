@@ -189,9 +189,9 @@ can be listed with `foomuuri list macro` command.
 
 FromZone-ToZone section defines [[rules|Rule]] for traffic coming from
 FromZone and going to ToZone. Normally you first accept some traffic
-and then [[reject or drop|Rule#accept-drop-reject]] everything else. Rules
-inside zone-zone section are (mostly, see below) processed in listed
-order. Example:
+and then [[reject or drop|Rule#accept-drop-reject]] everything else as final
+rule. Rules inside zone-zone section are (mostly, see below) processed in
+listed order. Example:
 
 ```
 public-localhost {
@@ -217,15 +217,13 @@ localhost-public {
 }
 ```
 
-If you have a lot of zones there will be a lot of zone-zone pairs. See
-[[best practices|Best-Practices#configuration-files]] for recommendations
-how to split them to multiple files. If you don't specify some zone-zone
-section then Foomuuri will automatically add one with `drop log` rule.
+Foomuuri will automatically add final `drop log` (or `reject log` for
+`localhost-something`) rule to zone-zone section if not specified. It is
+always better to add explicit final rule to configuration.
 
 Zone-zone section `localhost-localhost` [new in version 0.22] (aka loopback
-traffic, aka `127.0.0.1` and `::1`) is special case. It defaults to `accept`
-if not specified. Usually there is no need to add `localhost-localhost`
-section.
+traffic, aka `127.0.0.1` and `::1`) is special case. It's final rule is
+`accept`. Usually there is no need to add `localhost-localhost`section.
 
 Normal use case for `localhost-localhost` is to deny some traffic and then
 accept everything else.
@@ -245,6 +243,10 @@ localhost-localhost {
 
 Please note that loopback traffic from your public IP to your public IP
 belongs to `localhost-localhost`, not `public-public`.
+
+If you have a lot of zones there will be a lot of zone-zone pairs. See
+[[best practices|Best-Practices#configuration-files]] for recommendations
+how to split them to multiple files.
 
 "Mostly": Rules inside zone-zone section are automatically sorted and
 processed in following block order:

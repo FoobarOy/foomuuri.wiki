@@ -172,4 +172,4 @@ zones:
   zone when you're in a safe place, like at your home or office.
 
 This example also shows you how to use `template` to avoid listing
-same basic services in `localhost-pubilc` and in `localhost-home`.
+same basic services in `localhost-public` and in `localhost-home`.

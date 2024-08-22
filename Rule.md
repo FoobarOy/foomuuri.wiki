@@ -275,19 +275,15 @@ public-localhost {
 ### accept, drop, reject
 
 Accepts, drops or rejects traffic. Default statement for single rule is to
-accept traffic: `tcp 443` is equal to `tcp 443 accept`.
+accept matched traffic: `tcp 443` is equal to `tcp 443 accept`.
 
-There is no default final statement for zone-zone section. You should always
-[[include one|Host-Firewall]] as last rule:
+You should always add explicit final statement as last rule to every
+[[zone-zone|Configuration#zone-zone]] section in your configuration.
 
 * For incoming traffic from internet to localhost/intranet the recommended
-  statement is `drop`.
+  statement is `drop log`.
 * For outgoing traffic from localhost/intranet to internet the recommended
-  statement is `reject`.
-
-If you don't add final statement in zone-zone then traffic will be dropped
-in nftables input chain with generic log message. It is better to drop/reject
-it in zone-zone with zone-specific log message.
+  statement is `reject log`.
 
 
 ### continue
