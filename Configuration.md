@@ -261,7 +261,8 @@ processed in following block order:
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 lookups for hostnames and store their IPv4 and IPv6 addresses to set. Set
-name must begin with `@` character.
+name must begin with `@` character. Static IPv4 or IPv6 address with or
+without mask can also be used [new in version 0.25].
 
 ```
 resolve {
@@ -271,6 +272,10 @@ resolve {
   # Resolve multiple hostnames to set @fooweb
   @fooweb     foo-web.foobar.fi bar-web.foobar.fi
   @fooweb     + baz-web.foobar.fi
+
+  # Mixing hostnames and IP addresses
+  @one_ip     10.0.0.1
+  @mixed      foobar.fi 192.0.2.0/24
 }
 
 localhost-public {
