@@ -302,7 +302,7 @@ This is similar to `resolve` but set content can be specified as:
 download IP address country databases (aka geolocation). Set name must
 begin with `@` character.
 
-Set name without file name or URL configures empty set. Its entries can be
+Set name without filename or URL configures an empty set. Its entries can be
 manipulated with `foomuuri iplist add` and `foomuuri iplist del` commands.
 
 ```
