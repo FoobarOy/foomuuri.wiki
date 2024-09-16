@@ -324,6 +324,22 @@ mark from conntrack if `mark_match` is used, and saves it if `mark_set` is
 used.
 
 
+### queue
+
+Forward packet to userspace for example for IPS/IDS inspection
+[new in version 0.25]. Optional flags and target can be specified. Example:
+
+```
+forward {
+   # Forward all packets to userspace for IPS inspection
+   queue flags fanout,bypass to 3-5
+
+   # Forward matching packets only
+   iifname eth0 oifname eth1 queue
+}
+```
+
+
 ## Logging
 
 
