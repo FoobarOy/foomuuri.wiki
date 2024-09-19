@@ -502,9 +502,9 @@ localhost-vpn {
 ```
 
 Above example, splitting traffic to IPsec and non-IPsec zones is the most
-common use case. You could also use `daddr` and `saddr` to map some
-IP addresses to own zones, or `uid` and `gid` to map outgoing traffic from
-some local user to own zone:
+common use case. You can use any matcher, for example `daddr` or `saddr` to
+map some IP addresses to own zones, or `uid` or `gid` to map outgoing
+traffic from some local user to own zone:
 
 ```
 zonemap {
@@ -514,6 +514,10 @@ zonemap {
 
   # Map outgoing traffic from user myservice to myzone
   uid myservice szone localhost new_szone myzone
+
+  # Map all outgoing IPsec traffic to xxx-vpn, no matter what the original
+  # dzone was
+  dipsec new_dzone vpn
 }
 ```
 
