@@ -130,7 +130,7 @@ Above example assumes you are using `dbus_firewalld` emulation where
 interfaces are attached and detached to zones by NetworkManager. It is the
 recommended way for laptops and personal servers.
 
-You can also use static interface to zone mapping by specifying interface
+You can also use default interface to zone mapping by specifying interface
 name(s) after zone name. This is useful for corporate servers with static
 network configuration.
 
@@ -471,7 +471,7 @@ dmz-public {
 
 Normally Foomuuri will map incoming and outgoing traffic to zones by
 source and destination network interface. These interfaces are assigned to
-zones dynamically by NetworkManager, or configured static in
+zones dynamically by NetworkManager, or configured in
 [[zone|Configuration#zone]] section.
 
 Zonemap section can be used to map traffic to different zone by using
