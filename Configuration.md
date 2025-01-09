@@ -719,6 +719,8 @@ last 10 pings were failures.
 [[shell script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor-example-command.sh]]
 how to use them.
 
+Monitor statistics are written to a file once a minute.
+
 
 ## group
 
