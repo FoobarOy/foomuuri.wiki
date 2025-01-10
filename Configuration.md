@@ -188,7 +188,7 @@ macro {
 }
 ```
 
-You can use above macros in zone-zone section:
+You can use macros in other sections, like in zone-zone:
 
 ```
 localhost-public {
@@ -207,7 +207,7 @@ Macro can include other macros, as `googlemeet` in above example does.
 
 Using `;` in macro splits it to multiple rule lines. You must use it
 when macro contains two different rules, like `tcp 443` and `udp 443` in
-above `https` macro, or `udp XXX` and `https` in `googlemeet` macro.
+`https` macro, or `udp XXX` and `https` in `googlemeet` macro.
 Do not use it when creating list of items (IP addresses for example)
 for single rule, like in `good_hosts`.
 
