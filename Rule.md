@@ -314,16 +314,6 @@ Set packet's mark. Argument can be:
   other words, this keeps lower 8 bits as they are and sets upper 8 bits.
 
 
-### mark_restore, mark_save
-
-Explicitly restore packet mark from conntrack, or save its current value to
-conntrack.
-
-These statements are usually optional. Foomuuri will automatically restore
-mark from conntrack if `mark_match` is used, and saves it if `mark_set` is
-used.
-
-
 ### queue
 
 Forward packet to userspace for example for IPS/IDS inspection
