@@ -238,8 +238,8 @@ prerouting {
 
 Matches packet's traffic control class id. Argument can be:
 
-* Class id `1:0xff01`
-* Text `none` for no priority
+* Class id `1:ff01` or `1:0xff01` (`0x` is optional)
+* Text `none` for no priority set
 
 
 ### priority_set
@@ -251,9 +251,9 @@ matcher should be used first. Example:
 
 ```
 forward {
-  daddr 192.168.0.0/16 priority_match none priority_set 1:0xff01
-  saddr 192.168.0.0/16 priority_match none priority_set 1:0xff01
-  priority_match none priority_set 1:0x0002
+  daddr 192.168.0.0/16 priority_match none priority_set 1:ff01
+  saddr 192.168.0.0/16 priority_match none priority_set 1:ff01
+  priority_match none priority_set 1:2
 }
 ```
 
