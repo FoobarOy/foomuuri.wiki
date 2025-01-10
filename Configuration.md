@@ -175,9 +175,16 @@ macro {
   # Define rate limit as macro
   ssh_rate    saddr_rate "5/minute burst 5"
 
-  # Macro can be split to two lines with + (append) or \ (continue in next line)
+  # Long macro can be split to multiple lines with "+" (append to previous) or
+  # "\" (continue in next line).
+  # Warning: Using "+" or "\" does not add ";". You must add it yourself when
+  # needed.
   good_hosts  10.0.0.1 fd00:f00::1
   good_hosts  + 10.0.0.2 fd00:f00::2
+  another     10.0.0.3 \
+              10.0.0.4
+  semicolon   http
+  semicolon   + ; https
 }
 ```
 
