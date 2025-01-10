@@ -214,6 +214,50 @@ Matches packet's mark. Argument can be:
 * Negative number with mask `-0x0000/0xff00` for non-equal check
 
 
+### mark_set
+
+Set packet's mark. Argument can be:
+
+* Number `42` or `0x2a`
+* Number with mask `0x100/0xff00`, meaning set bits `0xff00` to `0x100`. In
+  other words, this keeps lower 8 bits as they are and sets upper 8 bits.
+
+This is not normal matcher as it matches everything. Usually some other
+matcher should be used first. Example:
+
+```
+prerouting {
+  iifname eth0 mark_set 0x100/0xff00  # Mark traffic from eth0 and accept it
+  iifname eth1 mark_set 0x200/0xff00  # Mark traffic from eth1 and accept it
+  mark_set 0x300/0xff00               # Mark all other traffic
+}
+```
+
+
+### priority_match
+
+Matches packet's traffic control class id. Argument can be:
+
+* Class id `1:0xff01`
+* Text `none` for no priority
+
+
+### priority_set
+
+Set packet's traffic control class id.
+
+This is not normal matcher as it matches everything. Usually some other
+matcher should be used first. Example:
+
+```
+forward {
+  daddr 192.168.0.0/16 priority_match none priority_set 1:0xff01
+  saddr 192.168.0.0/16 priority_match none priority_set 1:0xff01
+  priority_match none priority_set 1:0x0002
+}
+```
+
+
 ### ct_status
 
 Matches packet's conntrack status, mostly used with
@@ -303,15 +347,6 @@ chain. Not normally used.
 
 These statements are used in `snat` and `dnat` [[sections|Configuration#snat]]
 to mangle traffic source or destination IP address.
-
-
-### mark_set
-
-Set packet's mark. Argument can be:
-
-* Number `42` or `0x2a`
-* Number with mask `0x100/0xff00`, meaning set bits `0xff00` to `0x100`. In
-  other words, this keeps lower 8 bits as they are and sets upper 8 bits.
 
 
 ### queue
