@@ -162,38 +162,38 @@ snat {
   saddr 10.0.0.0/8 oifname enp2s0 masquerade
 }
 
-# Multi-ISP magic is here, using marks to select which ISP to use:
+# Multi-ISP magic is here, using marks to select which ISP to use. Order
+# of the rules is important. Specific rules should be first, generic last.
 
 prerouting {
-  # Do nothing if mark is already set (not zero). Existing mark will be used.
-  mark_match -0x0000/0xff00 accept
+  # Accept if mark is already set (not zero). Existing mark will be used.
+  mark_match -0x0000/0xff00
 
-  # For active-active configuration use following line. It uses random number
-  # generator to mark traffic with 0x100 or 0x200. This routes 60% (0-5)
-  # of the traffic to ISP1 and 40% (6-9) to ISP2.
-  nft "meta mark set numgen random mod 10 map { 0-5: 0x100, 6-9: 0x200 }"
+  # == Incoming traffic ==
 
-  # For active-passive configuration uncomment next line and add comment to
-  # above nft-line. It simply assigns mark 0x100 (ISP1) to all traffic and
-  # uses ISP2 only as fallback.
-  #mark_set 0x100/0xff00
-
-  # Mark incoming traffic from enp1s0 as 0x100 (ISP1) and enp2s0 as
-  # 0x200 (ISP2). This is needed for correctly routing reply packets.
+  # Mark traffic from enp1s0 as 0x100 (ISP1) and enp2s0 as 0x200 (ISP2).
+  # This is needed for correctly routing reply packets.
   iifname enp1s0 mark_set 0x100/0xff00
   iifname enp2s0 mark_set 0x200/0xff00
 
-  # More specific rules can also be added. For example, uncomment next line to
+  # == Outgoing traffic ==
+
+  # Specific rules should be added first. For example, uncomment next line to
   # route all SSH traffic from internal to public via ISP2.
   #iifname enp8s0 ssh mark_set 0x200/0xff00
 
   # Similarly, some source IPs can always be routed via ISP1.
   #saddr 10.0.1.0/24 mark_set 0x100/0xff00
-}
 
-output {
-  # Restore mark from conntrack for locally generated packets
-  mark_restore
+  # For active-active configuration use following line. It uses random number
+  # generator to mark traffic with 0x100 or 0x200. This routes 60% (0-5)
+  # of outgoing traffic to ISP1 and 40% (6-9) to ISP2.
+  nft "meta mark set numgen random mod 10 map { 0-5: 0x100, 6-9: 0x200 } ct mark set meta mark accept"
+
+  # For active-passive configuration uncomment next line and add comment to
+  # above nft-line. It simply assigns mark 0x100 (ISP1) to all traffic and
+  # uses ISP2 only as fallback.
+  #mark_set 0x100/0xff00
 }
 
 hook {
