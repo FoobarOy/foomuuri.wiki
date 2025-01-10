@@ -194,14 +194,22 @@ You can use above macros in zone-zone section:
 localhost-public {
   https daddr good_hosts   # Allow https to specific IP addresses
   tcp 23 daddr good_hosts  # Allow TCP 23 to specific IP addresses
-  https reject  # Reject all other https traffic
-  googlemeet    # Allow Google Meet to everywhere
+  https reject             # Reject all other https traffic
+  googlemeet               # Allow Google Meet to everywhere
 }
 
 public-localhost {
-  ssh ssh_rate  # Allow incoming ssh with rate limit
+  ssh ssh_rate             # Allow incoming ssh with rate limit
 }
 ```
+
+Macro can include other macros, as `googlemeet` in above example does.
+
+Using `;` in macro splits it to multiple rule lines. You must use it
+when macro contains two different rules, like `tcp 443` and `udp 443` in
+above `https` macro, or `udp XXX` and `https` in `googlemeet` macro.
+Do not use it when creating list of items (IP addresses for example)
+for single rule, like in `good_hosts`.
 
 All
 [[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
