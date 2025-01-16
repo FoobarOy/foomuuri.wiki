@@ -196,13 +196,6 @@ prerouting {
   #mark_set 0x100/0xff00
 }
 
-hook {
-  # Setup "ip rule" and "ip route" rules when Foomuuri starts or stops.
-  # See below for example "multi-isp" file.
-  post_start /etc/foomuuri/multi-isp start
-  post_stop  /etc/foomuuri/multi-isp stop
-}
-
 # foomuuri-monitor config:
 
 target isp1 {
@@ -276,16 +269,16 @@ localhost-internal {
 }
 ```
 
-Example `multi-isp` hook script. Remember to save it as executable,
-`chmod 750 multi-isp`.
+Example `/etc/foomuuri/multi-isp` script. Remember to save it as executable,
+`chmod 750 /etc/foomuuri/multi-isp`.
 
 ```
 #!/bin/sh
 
 case "${1}" in
     "start")
-        # Foomuuri started
-        echo "start"
+        # Started, run by foomuuri-multi-isp.service
+        echo "Foomuuri multi-ISP start"
 
         # Create new route tables for both ISPs having default route
         /usr/sbin/ip route add table 1001 default dev enp1s0 via 172.23.70.254
@@ -306,8 +299,8 @@ case "${1}" in
         ;;
 
     "stop")
-        # Foomuuri stopped
-        echo "stop"
+        # Stopped, run by foomuuri-multi-isp.service
+        echo "Foomuuri multi-ISP stop"
 
         # Add default route back to main table
         /usr/sbin/ip route add table main default dev enp1s0 via 172.23.70.254 metric 100
@@ -329,16 +322,16 @@ case "${1}" in
 
     "up")
         # ISP is up, add rules to route traffic to it
-        echo "isp${2} up"
+        echo "Foomuuri multi-ISP isp${2} up"
         # Use packet mark to select this ISP
-        /usr/sbin/ip rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2}
+        /usr/sbin/ip rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2} 2> /dev/null
         # Fallback to this ISP if other is down
-        /usr/sbin/ip rule add prio 120${2} from all table 100${2}
+        /usr/sbin/ip rule add prio 120${2} from all table 100${2} 2> /dev/null
         ;;
 
     "down")
         # ISP is down, delete its rules
-        echo "isp${2} down"
+        echo "Foomuuri multi-ISP isp${2} down"
         /usr/sbin/ip rule del prio 110${2}
         /usr/sbin/ip rule del prio 120${2}
         ;;
@@ -347,4 +340,25 @@ case "${1}" in
         echo "syntax error"
         exit 1
 esac
+```
+
+Example `/etc/systemd/system/foomuuri-multi-isp.service` file. Remember to
+enable it with `systemctl enable foomuuri-multi-isp.service`.
+
+```
+[Unit]
+Description=Multizone bidirectional nftables firewall - Multi-ISP
+Documentation=https://github.com/FoobarOy/foomuuri/wiki
+After=network-online.target
+Requires=network-online.target
+PartOf=foomuuri.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/etc/foomuuri/multi-isp start
+ExecStop=/etc/foomuuri/multi-isp stop
+
+[Install]
+WantedBy=multi-user.target
 ```
