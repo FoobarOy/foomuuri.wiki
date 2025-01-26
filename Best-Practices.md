@@ -281,19 +281,19 @@ case "${1}" in
         echo "Foomuuri multi-ISP start"
 
         # Create new route tables for both ISPs having default route
-        /usr/sbin/ip route add table 1001 default dev enp1s0 via 172.23.70.254
-        /usr/sbin/ip route add table 1002 default dev enp2s0 via 172.23.12.254
+        ip route add table 1001 default dev enp1s0 via 172.23.70.254
+        ip route add table 1002 default dev enp2s0 via 172.23.12.254
 
         # Delete default routes from main table
-        /usr/sbin/ip route del table main default dev enp1s0 via 172.23.70.254
-        /usr/sbin/ip route del table main default dev enp2s0 via 172.23.12.254
+        ip route del table main default dev enp1s0 via 172.23.70.254
+        ip route del table main default dev enp2s0 via 172.23.12.254
 
         # Start rules with main-table lookup
-        /usr/sbin/ip rule add prio 1000 from all table main
+        ip rule add prio 1000 from all table main
 
         # Connections with specific source IP must go to correct ISP
-        /usr/sbin/ip rule add prio 1001 from 172.23.70.36 table 1001
-        /usr/sbin/ip rule add prio 1002 from 172.23.12.31 table 1002
+        ip rule add prio 1001 from 172.23.70.36 table 1001
+        ip rule add prio 1002 from 172.23.12.31 table 1002
 
         # Other ISP-specific rules will be added by monitor's up-event.
         ;;
@@ -303,37 +303,37 @@ case "${1}" in
         echo "Foomuuri multi-ISP stop"
 
         # Add default route back to main table
-        /usr/sbin/ip route add table main default dev enp1s0 via 172.23.70.254 metric 100
-        /usr/sbin/ip route add table main default dev enp2s0 via 172.23.12.254 metric 101
+        ip route add table main default dev enp1s0 via 172.23.70.254 metric 100
+        ip route add table main default dev enp2s0 via 172.23.12.254 metric 101
 
         # Delete added rules
-        /usr/sbin/ip rule del prio 1000
-        /usr/sbin/ip rule del prio 1001
-        /usr/sbin/ip rule del prio 1002
-        /usr/sbin/ip rule del prio 1101 2> /dev/null
-        /usr/sbin/ip rule del prio 1102 2> /dev/null
-        /usr/sbin/ip rule del prio 1201 2> /dev/null
-        /usr/sbin/ip rule del prio 1202 2> /dev/null
+        ip rule del prio 1000
+        ip rule del prio 1001
+        ip rule del prio 1002
+        ip rule del prio 1101 2> /dev/null
+        ip rule del prio 1102 2> /dev/null
+        ip rule del prio 1201 2> /dev/null
+        ip rule del prio 1202 2> /dev/null
 
         # Delete added route tables
-        /usr/sbin/ip route flush table 1001
-        /usr/sbin/ip route flush table 1002
+        ip route flush table 1001
+        ip route flush table 1002
         ;;
 
     "up")
         # ISP is up, add rules to route traffic to it
         echo "Foomuuri multi-ISP isp${2} up"
         # Use packet mark to select this ISP
-        /usr/sbin/ip rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2} 2> /dev/null
+        ip rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2} 2> /dev/null
         # Fallback to this ISP if other is down
-        /usr/sbin/ip rule add prio 120${2} from all table 100${2} 2> /dev/null
+        ip rule add prio 120${2} from all table 100${2} 2> /dev/null
         ;;
 
     "down")
         # ISP is down, delete its rules
         echo "Foomuuri multi-ISP isp${2} down"
-        /usr/sbin/ip rule del prio 110${2}
-        /usr/sbin/ip rule del prio 120${2}
+        ip rule del prio 110${2}
+        ip rule del prio 120${2}
         ;;
 
     *)
