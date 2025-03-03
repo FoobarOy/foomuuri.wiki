@@ -373,7 +373,7 @@ Downloaded content can be filtered by adding `|filter` after filename,
 URL or hostname. Multiple filters can be chained.
 
 * `|shell:/path/to/command` pipe it via external command
-* `|json:jqfilter` use external `jq` command to parse it as JSON data
+* `|json:filter` use external `jq` command to parse it as JSON data
 * `|html:XPath` parse it as HTML data, using XPath filter
 * `|xml:XPath` parse it as XML data, using XPath filter
 * `|missing-ok` don't print warning if download or DNS resolve fails
