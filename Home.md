@@ -29,11 +29,11 @@ install Foomuuri. Help is available via
   support
 * [[Logging|Rule#logging]] and counting
 * [[Rate|Rule#rate-limit]] limiting
-* DNS hostname [[lookup|Configuration#resolve]] support with dynamic IP
-  address refreshing
+* DNS hostname [[lookup|Configuration#iplist]] and IP-list support with dynamic
+  IP address refreshing
+* [[Country database|Configuration#iplist]] support aka geolocation
 * [[Multi-ISP|Best-Practices#multi-isp]] support with internal network
   connectivity [[monitor|Configuration#target]]
-* [[Country database|Configuration#iplist]] support aka geolocation
 * [[IPsec|Rule#sipsec-dipsec]] matching support
 * Ability to [[map|Configuration#zonemap]] certain traffic to separate zones
 * D-Bus API
