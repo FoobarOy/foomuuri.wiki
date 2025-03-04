@@ -772,8 +772,8 @@ last 10 pings were failures.
 how to use them.
 
 It is recommended to use IP address instead of hostname as fping target.
-Hostname lookup will fail if network is down when starting monitor. Foomuuri
-will handle this but it causes 30 second delay and possible fping restart
+Hostname lookup will fail if network is down when fping starts. Foomuuri
+will handle this but it will cause 30 second delay and possible fping restart
 loop.
 
 Monitor statistics are written to a file once a minute.
