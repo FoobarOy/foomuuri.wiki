@@ -313,6 +313,19 @@ public-localhost {
 ```
 
 
+### dscp
+
+Matches packet's differentiated services code point (DSCP) value
+[new in version 0.28]. Example:
+
+```
+internal-public {
+  saddr 10.0.0.4 dscp 10
+  dscp af13
+}
+```
+
+
 ## Statements
 
 
