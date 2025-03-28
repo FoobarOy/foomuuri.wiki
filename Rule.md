@@ -627,6 +627,8 @@ localhost-public {
 }
 ```
 
+Please note that template does not support matchers, only macro does.
+
 See [[host firewall|Host-Firewall#example-configuration-for-multi-zone]]
 for another example.
 
