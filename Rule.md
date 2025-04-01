@@ -610,8 +610,10 @@ source or destination.
 
 ### template
 
-Template is similar to [[macro|Configuration#macro]] but it is used to
-define list of rules, while macro is used to define single rule. Example:
+Template is very similar to [[macro|Configuration#macro]]. It's just another
+way to define list of rules. Usually macro refers to single service
+(like `domain` or `facetime`) while template refers to list of different
+services. Example:
 
 ```
 template my_own_name {  # Define template called "my_own_name"
@@ -627,10 +629,8 @@ localhost-public {
 }
 ```
 
-Please note that template does not support matchers, only macro does.
-
 See [[host firewall|Host-Firewall#example-configuration-for-multi-zone]]
-for another example.
+for real life example.
 
 
 ### szone, dzone, new_szone, new_dzone
