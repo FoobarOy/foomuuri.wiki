@@ -503,8 +503,10 @@ localhost-any {
 
 ## template
 
-Template is similar to [[macro|Configuration#macro]] but it is used to
-define list of rules, while macro defines single rule. Example:
+Template is very similar to [[macro|Configuration#macro]]. It's just another
+way to define list of rules. Usually macro refers to single service
+(like `domain` or `facetime`) while template refers to list of different
+services. Example:
 
 ```
 template outgoing_services {
@@ -679,6 +681,19 @@ prerouting {
 
   # Use mark 0x300 for SSH traffic from eth2
   iifname eth2 ssh mark_set 0x300/0xff00
+}
+```
+
+Chain type and hook priority can also be specified [new in version 0.28].
+Example:
+
+```
+prerouting filter raw {
+  ...
+}
+
+postrouting nat srcnat + 20 {
+  ...
 }
 ```
 
