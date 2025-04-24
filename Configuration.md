@@ -48,6 +48,7 @@ foomuuri {
   priority_offset 5
   dbus_firewalld no
   nft_bin nft
+  try-reload_timeout 15
 }
 ```
 
@@ -109,6 +110,9 @@ to zones via D-Bus call. This option enables Foomuuri to listen to FirewallD
 D-Bus and do the same thing.
 
 `nft_bin` is the name for `nft` binary. Full path can be specified if required.
+
+`try-reload_timeout` is the timeout in seconds for `foomuuri try-reload`
+command.
 
 
 ## zone
