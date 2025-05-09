@@ -422,16 +422,25 @@ Following variables are supported in log prefix [new in version 0.29]:
 * `$(dzone)`
 * `$(statement)`
 
+More text to default log prefix can be added with `log + "my text"`
+[new in version 0.29].
+
 Example:
 
 ```
 public-localhost {
+  # Use default log prefix "public-localhost DROP"
+  ssh drop log
+
   # Drop and log incoming http with custom prefix
   http drop log "incoming-http dropped"
 
   # Drop and log https with custom prefix with variables. This results to
   # prefix "public => localhost: DROP"
   https drop log "$(szone) => $(dzone): $(statement)"
+
+  # Drop telnet with prefix "public-localhost DROP:telnet"
+  telnet drop log + ":telnet"
 
   # Use default log prefix "public-localhost DROP"
   drop log
