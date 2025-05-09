@@ -796,6 +796,22 @@ Hostname lookup will fail if network is down when fping starts. Foomuuri
 will handle this but it will cause 30 second delay and possible fping restart
 loop.
 
+Optional `command_down_interval` can be specified [new in version 0.29].
+Foomuuri will run it every `down_interval` seconds (default to 600, every
+10 minutes). Example:
+
+```
+target my-isp-router {
+   # Connectivity is still down. Ask NetworkManager to re-initialize
+   # eth0 connection.
+   command_down_interval nmcli connection up eth0
+
+   # Run it every 15 minutes
+   down_interval 900
+   ...
+}
+```
+
 Monitor statistics are written to a file once a minute.
 
 
@@ -815,6 +831,11 @@ group my-isp-group {
 This creates monitor called `my-isp-group` which includes two targets.
 Group is considered up if any of the targets is up. It is considered down
 if all of the targets are down.
+
+Optional `command_down_interval` and `down_interval` can also be defined.
+See [[above|Configuration#target]] for description. It's usually better
+idea to define them in `group {}` with multiple targets than in single
+`target {}`.
 
 
 ## Miscellaneous
