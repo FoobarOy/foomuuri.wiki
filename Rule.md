@@ -413,15 +413,27 @@ counters can be listed with `foomuuri list`.
 ### log
 
 Write log entry (journal / syslog) when traffic matches this rule. Optional
-log text can be added. Default text is "zone-zone statement", for example
+log prefix can be added. Default prefix is "szone-dzone STATEMENT", for example
 "localhost-public REJECT".
+
+Following variables are supported in log prefix [new in version 0.29]:
+
+* `$(szone)`
+* `$(dzone)`
+* `$(statement)`
+
+Example:
 
 ```
 public-localhost {
-  # Drop and log incoming http with custom text
+  # Drop and log incoming http with custom prefix
   http drop log "incoming-http dropped"
-  ...
-  # Use default log text "public-localhost DROP"
+
+  # Drop and log https with custom prefix with variables. This results to
+  # prefix "public => localhost: DROP"
+  https drop log "$(szone) => $(dzone): $(statement)"
+
+  # Use default log prefix "public-localhost DROP"
   drop log
 }
 ```
