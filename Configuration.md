@@ -38,6 +38,7 @@ foomuuri {
   log_rpfilter yes
   log_invalid no
   log_smurfs no
+  log_prefix "$(szone)-$(dzone) $(statement)"
   log_level "level info flags skuid"
   localhost_zone localhost
   dbus_zone public
@@ -62,6 +63,8 @@ Value can be:
 * `yes` to log it with `log_rate`
 * `no` to not log
 * `"3/second burst 10"` to log it with specific rate
+
+`log_prefix` defines the default log prefix for [[logging|Rule#log]].
 
 `log_level` is the syslog level of logging. For possible values see
 rule specific [[version|Rule#log_level]].
