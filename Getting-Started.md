@@ -4,9 +4,9 @@ The easiest way to install Foomuuri is to use packages from your Linux
 distribution.
 
 
-## Fedora, RHEL9, CentOS Stream
+## Fedora, RHEL, CentOS Stream
 
-Foomuuri is included to Fedora 38 (and newer) and to EPEL9.
+Foomuuri is included to Fedora and to EPEL.
 
 ```
 # Install packages
@@ -34,8 +34,8 @@ journalctl --follow --dmesg
 
 ## Debian, Ubuntu
 
-Foomuuri is include to Debian 12 backports (Bookworm), Debian Unstable
-(Sid), Ubuntu 23.10 (Mantic) and Ubuntu 24.04 (Noble).
+Foomuuri is include to Debian 12 backports (Bookworm), Debian 13 (Trixie),
+Debian Unstable (Sid), Ubuntu 23.10 (Mantic) and Ubuntu 24.04 (Noble).
 
 ```
 # Install packages
