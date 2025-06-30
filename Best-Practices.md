@@ -327,9 +327,9 @@ case "${1}" in
         # ISP is up, add rules to route traffic to it
         echo "Foomuuri multi-ISP isp${2} up"
         # Use packet mark to select this ISP
-        ${IP} rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2} 2> /dev/null
+        ${IP} rule add prio 110${2} from all fwmark 0x${2}00/0xff00 table 100${2}
         # Fallback to this ISP if other is down
-        ${IP} rule add prio 120${2} from all table 100${2} 2> /dev/null
+        ${IP} rule add prio 120${2} from all table 100${2}
         ;;
 
     "down")
