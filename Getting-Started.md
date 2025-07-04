@@ -3,6 +3,9 @@
 The easiest way to install Foomuuri is to use packages from your Linux
 distribution.
 
+See [[host firewall|Host-Firewall]] for example `/etc/foomuuri/foomuuri.conf`
+configuration file.
+
 
 ## Fedora, RHEL, CentOS Stream
 
