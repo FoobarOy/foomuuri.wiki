@@ -32,8 +32,8 @@ install Foomuuri. Help is available via
 * DNS hostname [[lookup|Configuration#iplist]] and IP-list support with dynamic
   IP address refreshing
 * [[Country database|Configuration#iplist]] support aka geolocation
-* [[Multi-ISP|Best-Practices#multi-isp]] support with internal network
-  connectivity [[monitor|Configuration#target]]
+* [[Multiple ISP|Multiple-ISP]] support with internal network
+  [[connectivity monitor|Monitor]]
 * [[IPsec|Rule#sipsec-dipsec]] matching support
 * Ability to [[map|Configuration#zonemap]] certain traffic to separate zones
 * D-Bus API
@@ -50,5 +50,7 @@ install Foomuuri. Help is available via
 * [[Router Firewall|Router-Firewall]]
 * [[Configuration|Configuration]]
   * [[Rule|Rule]]
+* [[Connectivity Monitor|Monitor]]
+* [[Multiple ISP|Multiple-ISP]]
 * [[Best Practices|Best-Practices]]
 * [[ChangeLog|https://github.com/FoobarOy/foomuuri/blob/main/CHANGELOG.md]]

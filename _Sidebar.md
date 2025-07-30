@@ -4,4 +4,7 @@
 * [[Router Firewall|Router-Firewall]]
 * [[Configuration|Configuration]]
   * [[Rule|Rule]]
+* [[Connectivity Monitor|Monitor]]
+* [[Multiple ISP|Multiple-ISP]]
 * [[Best Practices|Best-Practices]]
+* [[ChangeLog|https://github.com/FoobarOy/foomuuri/blob/main/CHANGELOG.md]]
