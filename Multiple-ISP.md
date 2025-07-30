@@ -5,6 +5,8 @@ simultaneous uplink connections) with active-active (load balancing) or
 active-passive (failover) configuration. Both configuration types are very
 similar, with only one line changed.
 
+## Configuration with static ISP routes
+
 This example configuration assumes:
 
 * ISP #1 is network interface `enp1s0`, my own IP is 172.23.70.36/24, gateway
@@ -242,4 +244,191 @@ ExecStop=/etc/foomuuri/multi-isp stop
 
 [Install]
 WantedBy=multi-user.target
+```
+
+## Configuration with routes dynamically allocated by ISPs
+
+This example configuration assumes:
+
+* ISP #1 is on the network interface `enp1s0` with routes and IP addresses allocated via DHCP/IPv6RA. Traffic will be marked with value 0x100.
+* ISP #2 is on the network interface `enp2s0` with routes and IP addresses allocated via DHCP/IPv6RA. Traffic will be marked with value 0x200.
+* Zone `internal` network interface is `enp8s0` with IP 10.0.0.1/24. Outgoing traffic to `public` zone is masqueraded.
+* At least the public interfaces and their routing tables will be managed by `systemd-networkd`.
+* This example demonstrates a purely failover setup from ISP #1 to ISP #2. For load balancing add a second target monitor for `enp2s0` in `foomuuri.conf` and adjust the `switch.sh` script to identify and replace the fwmark randomizer as documented in the static routes example above.
+
+Initiate the routing tables by creating the following two files.
+
+`/etc/systemd/networkd.conf.d/table-primary.conf`:
+
+```
+[Network]
+RouteTable=primary:100
+```
+
+`/etc/systemd/networkd.conf.d/table-secondary.conf`:
+
+```
+[Network]
+RouteTable=secondary:200
+```
+
+Configure `enp1s0` as followed in `/etc/systemd/network/enp1s0.network`:
+
+```
+[Match]
+Name=enp1s0
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=yes
+
+[DHCPv4]
+RouteTable=primary
+
+[IPv6AcceptRA]
+RouteTable=primary
+
+[RoutingPolicyRule]
+FirewallMark=0x100/0xff00
+Family=both
+Table=primary
+Priority=40100
+
+[RoutingPolicyRule]
+Family=both
+Table=primary
+Priority=41000
+```
+
+Configure `enp2s0` as followed in `/etc/systemd/network/enp2s0.network`:
+
+```
+[Match]
+Name=enp2s0
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=yes
+
+[DHCPv4]
+RouteTable=secondary
+
+[IPv6AcceptRA]
+RouteTable=secondary
+
+[RoutingPolicyRule]
+FirewallMark=0x200/0xff00
+Family=both
+Table=secondary
+Priority=40200
+
+[RoutingPolicyRule]
+Family=both
+Table=secondary
+Priority=42000
+```
+
+After a restart of `systemd-networkd` the `ip route show table main` command should show this output:
+
+`10.0.0.0/24 dev enp8s0 proto kernel scope link src 10.0.0.1`
+
+As you can see no default route is defined in the main routing table because `systemd-networkd` added them only to our separate primary and secondary tables as defined above. This can be confirmed by checking the outputs of `ip route show table 100` and `ip route show table 200`. You should see the routes added via DHCP (`ip -6 route show table 100` for ipv6 router advertisement).
+
+`ip rule` should output something like this:
+
+```
+0:	from all lookup local
+32766:	from all lookup main
+32767:	from all lookup default
+40100:	from all fwmark 0x100/0xff00 lookup 100 proto static
+40200:	from all fwmark 0x200/0xff00 lookup 200 proto static
+41000:	from all lookup 100 proto static
+42000:	from all lookup 200 proto static
+```
+
+The catchall rules `41000` and `42000` are needed so `localhost` knows where to lookup the default routes.
+
+Now all that is missing is to configure `foomuuri` to use the `fwmark` rules.
+
+Example `foomuuri.conf` file:
+
+```
+zone {
+    localhost
+    internal enp8s0
+    public   enp1s0 enp2s0
+}
+
+foomuuri {
+    rpfilter -enp1s0 -enp2s0
+}
+
+snat {
+    oifname enp1s0 masquerade
+    oifname enp2s0 masquerade
+}
+
+prerouting {
+    mark_match -0x0000/0xff00
+
+    iifname enp1s0 mark_set 0x100/0xff00
+    iifname enp2s0 mark_set 0x200/0xff00
+}
+
+target main {
+  command fping --iface enp1s0 8.8.8.8
+  command_up /etc/foomuuri/switch.sh up
+  command_down /etc/foomuuri/switch.sh down
+}
+
+zone-zone rules...
+
+```
+
+If the `fping` monitor recognizes no uplink on the main interface `enp1s0` the following `switch.sh` script (remember to `chmod 750`) will set the default fwmark to 0x200 from the backup interface `enp2s0` by directly manipulating the nft prerouting chain.
+
+```
+#!/bin/bash
+
+case "$1" in
+    up)
+        echo "main is up"
+
+        FWMARK="0x00000100"
+        FWMASK="0xffff01ff"
+        ;;
+    down)
+        echo "main is down"
+
+        FWMARK="0x00000200"
+        FWMASK="0xffff02ff"
+        ;;
+    *)
+        echo "syntax error"
+        exit 1
+esac
+
+HANDLE="$(
+    nft --handle list chain inet foomuuri filter_prerouting_mangle |
+    grep --only-matching --perl-regexp '^\s+meta mark set meta mark.*handle\s\K([0-9]+)$'
+)"
+
+if [[ $HANDLE ]]
+then
+    echo "catchall fwmark rule with handle $HANDLE found"
+
+    nft replace rule inet foomuuri filter_prerouting_mangle handle "$HANDLE" \
+        meta mark set meta mark \& "$FWMASK" \| "$FWMARK" \
+        ct mark set meta mark accept
+
+    echo "replaced handle $HANDLE with new fwmark ${FWMARK}/${FWMASK}"
+else
+    echo "no existing catchall fwmark rule found"
+
+    nft add rule inet foomuuri filter_prerouting_mangle \
+        meta mark set meta mark \& "$FWMASK" \| "$FWMARK" \
+        ct mark set meta mark accept
+
+    echo "added catchall fwmark ${FWMARK}/${FWMASK}"
+fi
 ```
