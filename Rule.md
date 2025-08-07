@@ -93,7 +93,7 @@ Matches incoming / outgoing interface name. This is used mostly on `snat`,
 from 10.0.0.0/8, going to eth0, and masquerades it.
 
 Multiple interface names can be specified. Negative interface name(s) works
-too, meaning all but specified name(s).
+too, meaning all but specified name(s). [New in version 0.29]
 
 
 ### ipv4, ipv6
