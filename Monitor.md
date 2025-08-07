@@ -4,8 +4,11 @@ Foomuuri includes simple network connectivity monitor. It can monitor your
 internet connection by pinging some external server. Command can
 be run if network link goes up or down. Example
 [[script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor.event]]
-to send an email to root is included in doc directory. Another example is
-[[multiple ISP|Multiple-ISP]] configuration and script.
+to send an email to root is included in doc directory. Another examples are
+[[multiple ISP|Multiple-ISP]] configurations and scripts.
+
+Foomuuri Monitor assumes that network interfaces are up all the time, only
+connectivity (network cable) is lost.
 
 
 ## target
