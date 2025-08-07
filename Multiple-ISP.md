@@ -2,10 +2,15 @@
 
 Foomuuri supports multiple ISPs (aka multi-ISP aka multi-WAN aka multiple
 simultaneous uplink connections) with active-active (load balancing) or
-active-passive (failover) configuration. Both configuration types are very
-similar, with only one line changed.
+active-passive (failover) configuration.
+
 
 ## Configuration with static ISP routes
+
+This example requires static ISP routes. It works with NetworkManager and
+systemd-networkd. Both active-active and active-passive configurations are
+supported. Both configuration types are very similar, with only one line
+changed.
 
 This example configuration assumes:
 
@@ -246,6 +251,7 @@ ExecStop=/etc/foomuuri/multi-isp stop
 WantedBy=multi-user.target
 ```
 
+
 ## Configuration with routes dynamically allocated by ISPs
 
 This example configuration assumes:
@@ -348,31 +354,30 @@ As you can see no default route is defined in the main routing table because `sy
 
 The catchall rules `41000` and `42000` are needed so `localhost` knows where to lookup the default routes.
 
-Now all that is missing is to configure `foomuuri` to use the `fwmark` rules.
+Now all that is missing is to configure Foomuuri to use the `fwmark` rules.
 
 Example `foomuuri.conf` file:
 
 ```
 zone {
-    localhost
-    internal enp8s0
-    public   enp1s0 enp2s0
+  localhost
+  internal enp8s0
+  public   enp1s0 enp2s0
 }
 
 foomuuri {
-    rpfilter -enp1s0 -enp2s0
+  rpfilter -enp1s0 -enp2s0
 }
 
 snat {
-    oifname enp1s0 masquerade
-    oifname enp2s0 masquerade
+  oifname enp1s0 masquerade
+  oifname enp2s0 masquerade
 }
 
 prerouting {
-    mark_match -0x0000/0xff00
-
-    iifname enp1s0 mark_set 0x100/0xff00
-    iifname enp2s0 mark_set 0x200/0xff00
+  mark_match -0x0000/0xff00
+  iifname enp1s0 mark_set 0x100/0xff00
+  iifname enp2s0 mark_set 0x200/0xff00
 }
 
 target main {
@@ -382,7 +387,6 @@ target main {
 }
 
 zone-zone rules...
-
 ```
 
 If the `fping` monitor recognizes no uplink on the main interface `enp1s0` the following `switch.sh` script (remember to `chmod 750`) will set the default fwmark to 0x200 from the backup interface `enp2s0` by directly manipulating the nft prerouting chain.
