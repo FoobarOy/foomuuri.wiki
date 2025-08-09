@@ -7,9 +7,6 @@ be run if network link goes up or down. Example
 to send an email to root is included in doc directory. Another examples are
 [[multiple ISP|Multiple-ISP]] configurations and scripts.
 
-Foomuuri Monitor assumes that network interfaces are up all the time, only
-connectivity (network cable) is lost.
-
 
 ## target
 
@@ -29,7 +26,7 @@ Better real life example is:
 
 ```
 target my-isp-router {
-  command      fping --interval 2000 172.25.31.149
+  command      fping --interval=2000 172.25.31.149
   command_up   /etc/foomuuri/monitor.event
   command_down /etc/foomuuri/monitor.event
 }
@@ -37,8 +34,10 @@ target my-isp-router {
 
 This pings IP 172.25.31.149 every two seconds and runs `monitor.event`
 script when link goes up or down. That script sends an email to root.
-See `man fping` or their [[website|https://www.fping.org/]] for description
-of `fping` parameters.
+
+See `man fping` or its [[website|https://www.fping.org/]] for description
+of `fping` parameters. Foomuuri supports both `interval` and `squiet` modes.
+It is recommended to use full seconds in `--interval`.
 
 "Up" and "down" are defined with parameters:
 
@@ -63,10 +62,10 @@ last 10 pings were failures.
 [[shell script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor-example-command.sh]]
 how to use them.
 
-It is recommended to use IP address instead of hostname as fping target.
-Hostname lookup will fail if network is down when fping starts. Foomuuri
-will handle this but it will cause 30 second delay and possible fping restart
-loop.
+It is recommended to use IP address instead of hostname as `fping` target.
+Hostname lookup will fail if network is down when `fping` starts. Foomuuri
+will handle this but it will cause 30 second delay and possible `fping`
+restart loop.
 
 Optional `command_down_interval` can be specified [new in version 0.29].
 Foomuuri will run it every `down_interval` seconds (default to 600, every
@@ -89,8 +88,8 @@ Monitor statistics are written to a file once a minute.
 
 ## group
 
-Multiple network connectivity monitor [[targets|Monitor#target]] can be
-grouped to single monitor. Example:
+Multiple monitor [[targets|Monitor#target]] can be grouped to single
+monitor. Example:
 
 ```
 group my-isp-group {
@@ -100,11 +99,11 @@ group my-isp-group {
 }
 ```
 
-This creates monitor called `my-isp-group` which includes two targets.
+This creates a monitor called `my-isp-group` which includes two targets.
 Group is considered up if any of the targets is up. It is considered down
 if all of the targets are down.
 
 Optional `command_down_interval` and `down_interval` can also be defined.
-See [[above|Monitor#target]] for description. It's usually better
-idea to define them in `group {}` with multiple targets than in single
+See [[above|Monitor#target]] for description. It is usually safer to run
+up and down commands in `group {}` with multiple targets than in single
 `target {}`.
