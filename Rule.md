@@ -356,10 +356,12 @@ This is a special statement to return from current nftables chain to caller
 chain. Not normally used.
 
 
-### masquerade, snat to, dnat to
+### masquerade, snat to, dnat to, snat_prefix to, dnat_prefix to
 
 These statements are used in `snat` and `dnat` [[sections|Configuration#snat]]
 to mangle traffic source or destination IP address.
+
+[Prefix NAT is new in version 0.29]
 
 
 ### queue
