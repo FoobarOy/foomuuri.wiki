@@ -326,6 +326,21 @@ internal-public {
 ```
 
 
+### tproxy
+
+Transparent proxy traffic to ipaddress:port [new in version 0.29]. Example:
+
+```
+prerouting {
+  # Use lower 8 bits to mark tproxy traffic
+  mark_match -0x00/0xff  # Anti-loop protection
+
+  # All IPv4 and IPv6 TCP traffic
+  tcp tproxy 127.0.0.1:8888 [::1]:8888 mark_set 0x01/0xff
+}
+```
+
+
 ## Statements
 
 
