@@ -37,8 +37,8 @@ journalctl --follow --dmesg
 
 ## Debian, Ubuntu
 
-Foomuuri is include to Debian 12 backports (Bookworm), Debian 13 (Trixie),
-Debian Unstable (Sid), Ubuntu 23.10 (Mantic) and Ubuntu 24.04 (Noble).
+Foomuuri is include to Debian sid, forky, trixie (13) and bookworm-backports
+(12), Ubuntu 23.10 (Mantic) and Ubuntu 24.04 (Noble).
 
 ```
 # Install packages
