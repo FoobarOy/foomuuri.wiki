@@ -667,15 +667,21 @@ public-internal {
 ```
 
 
-## prerouting, postrouting, output, forward
+## prerouting, postrouting, forward, input, output
 
-These sections are used to specify packet mangle rules. `prerouting` is for
-all incoming packets, `postrouting` is for all outgoing packets,
-`output` is for all locally generated packets and `forward` is for all
-forwarded packets. Mangle rules are processed before normal zone-zone
-filtering rules.
+These sections are used to specify packet mangle rules. Mangle rules are
+processed before normal zone-zone filtering rules.
 
-Normally these sections are used to [[set|Rule#mark_set]] packet mark value.
+* `prerouting` is for all incoming packets
+* `postrouting` is for all outgoing packets
+* `forward` is for all forwarded packets (for example `internal-public`)
+* `input` is for all packets targetted to `localhost` (`public-localhost`)
+  [new in version 0.29]
+* `output` is for all locally generated packets (`localhost-public`)
+
+Normally these sections are used to [[set|Rule#mark_set]] packet mark value
+or [[MSS clamping|Rule#mss]].
+
 Example:
 
 ```

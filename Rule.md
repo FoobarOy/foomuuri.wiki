@@ -692,14 +692,32 @@ sane, sip, snmp, tftp`
 
 ### mss
 
-Sets maximum segment size (MSS clamping) to all traffic in zone-zone
-section. Some connections, like IPsec, might require this. Example:
+Sets maximum segment size (MSS clamping) to all traffic. Some connections,
+like IPsec or PPPoE, might require this. Example:
 
 ```
 localhost-vpn {
   mss 1390
   ssh
   reject log
+}
+```
+
+Special value `mss pmtu` can be used to calculate the value in runtime
+based on what the routing cache has observed via Path MTU Discovery (PMTUD)
+[new in version 0.29]. Example:
+
+```
+forward {  # internal-public
+  mss pmtu
+}
+
+input {    # public-localhost
+  mss pmtu
+}
+
+output {   # localhost-public
+  mss pmtu
 }
 ```
 
