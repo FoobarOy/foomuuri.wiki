@@ -1,4 +1,4 @@
-# Best Practices
+# Best Practices / FAQ
 
 ## Configuration files
 
@@ -77,6 +77,39 @@ doesn't. There are two alternative ways to edit connections with zone support:
 
 This needs to be done only when changing firewall zone for connection. All
 other edits can be done with GNOME Control Center.
+
+
+## DHCP
+
+To obtain an IP address with DHCP you must allow both outgoing `dhcp-server`
+and incoming `dhcp-client` for reply packets. Example:
+
+```
+localhost-public {
+  dhcp-server    # Send a request to remote DHCP server to get IPv4 lease
+  dhcpv6-server  # Same for IPv6
+}
+
+public-localhost {
+  dhcp-client    # Allow reply from remote DHCP server
+  dhcpv6-client  # Same for IPv6
+}
+```
+
+If you run DHCP server to your local `internal` zone clients similar rules
+are required:
+
+```
+internal-localhost {
+  dhcp-server    # Allow incoming DHCP request from local client
+  dhcpv6-server
+}
+
+localhost-internal {
+  dhcp-client    # Allow reply to local client
+  dhcpv6-client
+}
+```
 
 
 ## Proxy ARP

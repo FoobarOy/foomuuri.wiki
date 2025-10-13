@@ -52,5 +52,5 @@ install Foomuuri. Help is available via
   * [[Rule|Rule]]
 * [[Connectivity Monitor|Monitor]]
 * [[Multiple ISP|Multiple-ISP]]
-* [[Best Practices|Best-Practices]]
+* [[Best Practices / FAQ|Best-Practices]]
 * [[ChangeLog|https://github.com/FoobarOy/foomuuri/blob/main/CHANGELOG.md]]
