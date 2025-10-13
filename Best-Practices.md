@@ -82,7 +82,7 @@ other edits can be done with GNOME Control Center.
 ## DHCP
 
 To obtain an IP address with DHCP you must allow both outgoing `dhcp-server`
-and incoming `dhcp-client` for reply packets. Example:
+and incoming `dhcp-client`. Example:
 
 ```
 localhost-public {
