@@ -141,10 +141,11 @@ See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/31]]
 how to define custom nftables chains and how to jump to them.
 
 
-## QEMU/libvirt and vnet interfaces
+## QEMU/libvirt and vnet interfaces in a bridge
 
 See [[discussions|https://github.com/FoobarOy/foomuuri/discussions/15]] how
-to silently drop `OUTPUT REJECT IN= OUT=vnetXX` log entries.
+to silently drop `OUTPUT REJECT IN= OUT=vnetXX` log entries. These lines
+are logged after bridge interface is added or removed.
 
 
 ## Don't route private networks to public internet
