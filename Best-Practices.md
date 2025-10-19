@@ -96,8 +96,8 @@ public-localhost {
 }
 ```
 
-If you run DHCP server to your local `internal` zone clients similar rules
-are required:
+Similar rules are required if you run DHCP server on `localhost` serving IP
+leases to your local `internal` zone clients:
 
 ```
 internal-localhost {
