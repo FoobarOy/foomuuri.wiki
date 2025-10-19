@@ -82,31 +82,38 @@ other edits can be done with GNOME Control Center.
 ## DHCP
 
 To obtain an IP address with DHCP you must allow both outgoing `dhcp-server`
-and incoming `dhcp-client`. Example:
+request and incoming `dhcp-client` reply. Example:
 
 ```
 localhost-public {
-  dhcp-server    # Send a request to remote DHCP server to get IPv4 lease
-  dhcpv6-server  # Same for IPv6
+  # Allow localhost's DHCP client to send a request to a DHCP server running
+  # on public zone (discover/request a lease).
+  dhcp-server
+  dhcpv6-server
 }
 
 public-localhost {
-  dhcp-client    # Allow reply from remote DHCP server
-  dhcpv6-client  # Same for IPv6
+  # Allow reply packet from public's DHCP server to localhost's client
+  # (offer an IP address).
+  dhcp-client
+  dhcpv6-client
 }
 ```
 
 Similar rules are required if you run DHCP server on `localhost` serving IP
-leases to your local `internal` zone clients:
+leases to your `internal` zone clients:
 
 ```
 internal-localhost {
-  dhcp-server    # Allow incoming DHCP request from local client
+  # Allow incoming DHCP discover/request from internal's client to
+  # DHCP server running on localhost.
+  dhcp-server
   dhcpv6-server
 }
 
 localhost-internal {
-  dhcp-client    # Allow reply to local client
+  # Allow localhost's DHCP server to send an offer reply to internal's client.
+  dhcp-client
   dhcpv6-client
 }
 ```
