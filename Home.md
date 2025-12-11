@@ -7,7 +7,8 @@ for example configuration files.
 
 [[Getting started|Getting-Started]] page contains quick instructions how to
 install Foomuuri. Help is available via
-[discussions](https://github.com/FoobarOy/foomuuri/discussions).
+[discussions](https://github.com/FoobarOy/foomuuri/discussions) and
+IRC channel `#foomuuri` on Libera.Chat.
 
 
 ## Features
