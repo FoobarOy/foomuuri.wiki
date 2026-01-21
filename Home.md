@@ -50,7 +50,7 @@ IRC channel `#foomuuri` on Libera.Chat.
 * [[Host Firewall|Host-Firewall]]
 * [[Router Firewall|Router-Firewall]]
 * [[Configuration|Configuration]]
-  * [[Rule|Rule]]
+* [[Rule|Rule]]
 * [[Connectivity Monitor|Monitor]]
 * [[Multiple ISP|Multiple-ISP]]
 * [[Best Practices / FAQ|Best-Practices]]
