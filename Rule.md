@@ -536,20 +536,21 @@ There are three types of rates:
 * New connection rates (`x/time burst y`), ignoring if some of
   them have already been closed.
 
-  * `"5/second"`
   * `"7/second burst 30"`
-  * `"30/minute"`
+  * `"3/second"` (no burst specified, so `burst 5` is assumed)
+  * `"1/minute burst 1"`
   * `"50/minute burst 200"`
+  * `"30/minute"`
+  * `"100/hour burst 200"`
   * `"100/hour"`
-  * `"100/hour burst 100"`
   * `"over 8/second burst 10"`
 
 * Bandwidth rates (`x bytes/time burst y bytes`) [new in version 0.28]:
 
-  * `"10 mbytes/second"`
   * `"10 mbytes/second burst 12000 kbytes"`
-  * `"over 10 mbytes/second"`
+  * `"10 mbytes/second"`
   * `"over 10 mbytes/second burst 12000 kbytes"`
+  * `"over 10 mbytes/second"`
 
 * Conntrack rates (`ct count x`) counting total number of established, active
   connections:
@@ -563,7 +564,8 @@ much it leaks, 3 units per minute, or 1 unit per every 20 seconds. Every new
 connection adds one unit of water to it. If it fits, rule matches (usually:
 connection is accepted). If the bucket overflows, rule doesn't match.
 
-If burst is not specified, value 5 is assumed for it.
+If burst is not specified, Linux kernel assumes value 5 for it. Minimum value
+for burst is 1.
 
 Some examples:
 
