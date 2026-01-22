@@ -298,9 +298,9 @@ processed in following block order:
 
 ## iplist
 
-(This section is for version 0.28 or newer. For older versions see below
+[This section is for version 0.28 or newer. For older versions see below
 [[old resolve|Configuration#resolve-old]] and
-[[old iplist|Configuration#iplist-old]] sections.)
+[[old iplist|Configuration#iplist-old]] sections.]
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 hostname lookups and download external IP-lists. These addresses are then
@@ -448,8 +448,8 @@ localhost-public {
 
 ## resolve (old)
 
-(This section is for version 0.27 or older only. For newer versions see
-above [[iplist|Configuration#iplist]] section.)
+[This section is for version 0.27 or older only. For newer versions see
+above [[iplist|Configuration#iplist]] section.]
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 lookups for hostnames and store their IPv4 and IPv6 addresses to set. Set
@@ -484,8 +484,8 @@ saved for reloads and reboots.
 
 ## iplist (old)
 
-(This section is for version 0.27 or older only. For newer versions see
-above [[iplist|Configuration#iplist]] section.)
+[This section is for version 0.27 or older only. For newer versions see
+above [[iplist|Configuration#iplist]] section.]
 
 This is similar to `resolve` but set content can be specified as:
 
