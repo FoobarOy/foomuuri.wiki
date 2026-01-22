@@ -298,6 +298,10 @@ processed in following block order:
 
 ## iplist
 
+(This section is for version 0.28 or newer. For older versions see below
+[[old resolve|Configuration#resolve-(old)]] and
+[[old iplist|Configuration#iplist-(old)]] sections.)
+
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 hostname lookups and download external IP-lists. These addresses are then
 stored to sets and are cached across reboots and single lookup failures.
@@ -442,11 +446,10 @@ localhost-public {
 ```
 
 
-## resolve
+## resolve (old)
 
-This section is deprecated in version 0.28. Use
-[[iplist|Configuration#iplist]] instead. This documentation is for older
-version only.
+(This section is for version 0.27 or older only. For newer versions see
+above [[iplist|Configuration#iplist]] section.)
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 lookups for hostnames and store their IPv4 and IPv6 addresses to set. Set
@@ -477,6 +480,85 @@ Lookups are refreshed every 15 minutes. This interval can be changed using
 `systemctl edit foomuuri-resolve.timer`. Single lookup failure does not
 matter, Foomuuri will cache results for 24 hours. These results are also
 saved for reloads and reboots.
+
+
+## iplist (old)
+
+(This section is for version 0.27 or older only. For newer versions see
+above [[iplist|Configuration#iplist]] section.)
+
+This is similar to `resolve` but set content can be specified as:
+
+* Filename containing one IP address per line, with or without mask
+* URL for file, as above
+* IPv4 or IPv6 address, with or without mask [new in version 0.25]
+
+`iplist` can be used to blacklist or whitelist IP addresses, or to
+download IP address country databases (aka geolocation). Set name must
+begin with `@` character.
+
+Set name without filename or URL configures an empty set. Its entries can be
+manipulated with `foomuuri iplist add` and `foomuuri iplist del` commands.
+
+```
+iplist {
+  # Download Finnish IPv4 and IPv6 addresses from https://github.com/ipverse/rir-ip
+  @fi   https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv4-aggregated.txt
+  @fi   + https://raw.githubusercontent.com/ipverse/rir-ip/master/country/fi/ipv6-aggregated.txt
+
+  # Download Finnish Elisa operator IP addresses from https://github.com/ipverse/asn-ip
+  @elisa  https://raw.githubusercontent.com/ipverse/asn-ip/master/as/719/ipv4-aggregated.txt
+  @elisa  + https://raw.githubusercontent.com/ipverse/asn-ip/master/as/719/ipv6-aggregated.txt
+
+  # Read blacklist from text files
+  @blacklist  /etc/foomuuri/blacklist*.txt
+
+  # Read content from file and add some extra IPs to it
+  @whitelist  /etc/foomuuri/whitelist*.txt 10.0.0.0/8 192.0.2.32
+
+  # Manipulate this list with "foomuuri iplist add mylist 10.0.0.1" command.
+  @mylist
+}
+
+public-localhost {
+  # Don't allow blacklisted addresses to IMAP
+  imap saddr @blacklist drop log "public-localhost DROP-blacklist"
+
+  # Allow mylist entries to IMAP without rate
+  imap saddr @mylist
+
+  # Allow Finnish users to IMAP with fast 1 per second rate
+  imap saddr @fi saddr_rate "1/second burst 10"
+
+  # Allow everybody to IMAP with slow 1 per minute rate. This includes
+  # over rate limit Finnish users.
+  imap saddr_rate "1/minute burst 1"
+
+  # ...rest of the rules...
+}
+```
+
+Lookups are refreshed every 24 hours. Like in `resolve`, lookups are
+cached for 10 days for lookup failures, reloads and reboots.
+
+Refresh interval can be configured [new in version 0.22] globally or
+per-iplist with `refresh` option:
+
+```
+iplist {
+  # Set global refresh interval
+  refresh 4h15m
+
+  # Use global refresh interval
+  @blacklist  /etc/foomuuri/blacklist*.txt
+
+  # Use per-iplist refresh interval
+  @whitelist  /etc/foomuuri/whitelist*.txt refresh=1h15m
+}
+```
+
+Interval is rounded to 15 minutes. This can be configured with
+`systemctl edit foomuuri-iplist.timer` command.
 
 
 ## zone-any, any-zone, any-any
