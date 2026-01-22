@@ -299,8 +299,8 @@ processed in following block order:
 ## iplist
 
 (This section is for version 0.28 or newer. For older versions see below
-[[old resolve|Configuration#resolve-(old)]] and
-[[old iplist|Configuration#iplist-(old)]] sections.)
+[[old resolve|Configuration#resolve-old]] and
+[[old iplist|Configuration#iplist-old]] sections.)
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 hostname lookups and download external IP-lists. These addresses are then
