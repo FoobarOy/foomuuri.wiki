@@ -196,7 +196,7 @@ macro {
 }
 ```
 
-You can use macros in other sections, like in zone-zone:
+You can use above macros in other sections:
 
 ```
 localhost-public {
@@ -222,6 +222,12 @@ for single rule, like in `good_hosts`.
 All
 [[known macros|https://github.com/FoobarOy/foomuuri/blob/main/etc/default.services.conf]]
 can be listed with `foomuuri list macro` command.
+
+Macro expansion can be skipped by writing word in quotes. For example `"ssh"`
+is kept as `ssh` and not expanded to `tcp 22`.
+
+For safety reasons macro expansion is not done in `zone` or `foomuuri`
+sections.
 
 
 ## zone-zone
@@ -858,13 +864,11 @@ Multiple words can be combined to single word by writing them in quotes.
 For example `ssh accept log "accept ssh for testing"` will accept SSH
 traffic with log message `accept ssh for testing`.
 
-Macro [[expansion|Configuration#macro]] can be skipped by writing word in
-quotes. For example `"ssh"` is kept as `ssh` and not expanded to `tcp 22`.
-
 Output from external command can be used to generate rules. It can return
 single line, multiple lines or part of line. Syntax is
 `$(shell command to run)`. Command is run with shell so pipes and `;` will
-work. Be careful to run only trusted commands.
+work. Be careful to run only trusted commands. `$(shell)` is processed before
+[[macro|Configuration#macro]] expansion.
 
 Example:
 
@@ -885,5 +889,4 @@ localhost-public {
 public-localhost {
   tcp local_port_range  # Allow TCP to ports 32768-60999 (default range)
 }
-
 ```
