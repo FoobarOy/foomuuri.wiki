@@ -866,9 +866,9 @@ traffic with log message `accept ssh for testing`.
 
 Output from external command can be used to generate rules. It can return
 single line, multiple lines or part of line. Syntax is
-`$(shell command to run)`. Command is run with shell so pipes and `;` will
-work. Be careful to run only trusted commands. `$(shell)` is processed before
-[[macro|Configuration#macro]] expansion.
+`$(shell command to run with parameters)`. Command is run with shell so pipes
+and `;` will work. Be careful to run only trusted commands. `$(shell)` is
+processed before [[macro|Configuration#macro]] expansion.
 
 Example:
 
@@ -888,5 +888,14 @@ localhost-public {
 
 public-localhost {
   tcp local_port_range  # Allow TCP to ports 32768-60999 (default range)
+}
+```
+
+Command to run can not contain `)` character. For such complex commands it's
+better to create shell script and call that:
+
+```
+macro {
+  mymacro  $(shell /etc/foomuuri/mymacro.sh parameters)
 }
 ```
