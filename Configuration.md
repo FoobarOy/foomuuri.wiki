@@ -309,8 +309,8 @@ processed in following block order:
 [[old iplist|Configuration#iplist-old]] sections.]
 
 Instead of using static IP addresses Foomuuri can perform periodical DNS
-hostname lookups and download external IP-lists. These addresses are then
-stored to sets and are cached across reboots and single lookup failures.
+hostname lookups and download external IP-lists. These addresses are
+stored to sets and cached across reboots and single lookup failures.
 
 First word in line is set name, which must begin with `@` character.
 Next words can be:
@@ -408,6 +408,10 @@ iplist {
   @netscanner  https://internet-measurement.com/|html://div/pre/text()
 }
 ```
+
+Maximum content size for downloaded IP address list can be defined with
+`url_max_size=bytes` line [new in version 0.32]. Default value is
+33554432 (32 MiB). List will be ignored if it's too large.
 
 Optional `-merge` option disables IP address auto-merge. Normally it is
 recommended to keep it enabled. For `fail2ban` alike scenarios (see below)
