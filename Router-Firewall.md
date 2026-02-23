@@ -139,8 +139,10 @@ snat {
 dnat {
   # DNAT incoming SMTP and HTTPS traffic from public to dmz server. This
   # section is needed only if dmz server doesn't have public IP address.
-  iifname eth0 smtp http https dnat to 10.1.0.2  # public -> dmz
-  iifname eth1 daddr 192.0.2.32 smtp http https dnat to 10.1.0.2  # internal -> dmz
+  #
+  # In version 0.28 and older use "dnat to 10.1.0.2" instead of "dnat 10.1.0.2".
+  iifname eth0 smtp http https dnat 10.1.0.2  # public -> dmz
+  iifname eth1 daddr 192.0.2.32 smtp http https dnat 10.1.0.2  # internal -> dmz
 }
 
 macro {

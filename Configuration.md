@@ -711,6 +711,9 @@ zonemap {
 ## snat
 
 Source NAT is used to mangle traffic by using standard [[rules|Rule]].
+In version 0.28 and older use `snat to IP-address` instead of
+`snat IP-address`.
+
 Example:
 
 ```
@@ -721,7 +724,7 @@ snat {
 
   # Use outgoing IP 192.0.2.32 to all non-IPsec traffic coming from
   # 10.0.0.0/8 and going to eth1 interface.
-  saddr 10.0.0.0/8 oifname eth1 -dipsec snat to 192.0.2.32
+  saddr 10.0.0.0/8 oifname eth1 -dipsec snat 192.0.2.32
 
   # IPv6-to-IPv6 Network Prefix Translation (NPTv6) [new in version 0.29]
   saddr fd00:f00:4444::/64 oifname eth2 snat_prefix to 2a03:1111:222:8888::/64
@@ -735,29 +738,32 @@ See [[dnat|Configuration#dnat]] below for more examples.
 ## dnat
 
 Destination NAT is used to mangle traffic by using standard [[rules|Rule]].
+In version 0.28 and older use `dnat to IP-address` instead of
+`dnat IP-address`.
+
 Example:
 
 ```
 dnat {
   # http traffic to 10.0.0.1 is DNAT'ed to 10.0.0.2 port 8080
-  daddr 10.0.0.1 http dnat to 10.0.0.2:8080
+  daddr 10.0.0.1 http dnat 10.0.0.2:8080
 
   # http traffic to fd00:f00::1 is DNAT'ed to fd00:f00::2 port 8080
   # [new in version 0.22]
-  daddr fd00:f00::1 http dnat to [fd00:f00::2]:8080
+  daddr fd00:f00::1 http dnat [fd00:f00::2]:8080
 
   # http traffic to 10.0.0.6 is DNAT'ed to 10.0.0.7, port doesn't change
-  daddr 10.0.0.6 http dnat to 10.0.0.7
+  daddr 10.0.0.6 http dnat 10.0.0.7
 
   # All smtp traffic from eth2 is DNAT'ed to 10.0.0.8 or fd00:f00::8,
   # port doesn't change
-  iifname eth2 smtp dnat to 10.0.0.8 fd00:f00::8
+  iifname eth2 smtp dnat 10.0.0.8 fd00:f00::8
 
   # All traffic from eth1 inteface is DNAT'ed to 10.0.0.3
-  iifname eth1 dnat to 10.0.0.3
+  iifname eth1 dnat 10.0.0.3
 
   # http traffic to 10.0.0.4 coming from interface eth2 is DNAT'ed to 10.0.0.5
-  iifname eth2 daddr 10.0.0.4 http dnat to 10.0.0.5
+  iifname eth2 daddr 10.0.0.4 http dnat 10.0.0.5
 }
 ```
 
