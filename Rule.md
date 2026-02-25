@@ -384,6 +384,31 @@ and examples.
 [Prefix NAT is new in version 0.29.]
 
 
+### notrack
+
+Mark matching packet to not be added to conntrack [new in version 0.28]. This
+has to be done early in `prerouting` section. For example high load DNS server
+can use this for DNS queries.
+
+Example:
+
+```
+# Incoming traffic
+prerouting filter raw {
+  domain notrack        # dport
+  tcp sport 53 notrack  # sport
+  udp sport 53 notrack
+}
+
+# Locally created traffic
+output filter raw {
+  domain notrack
+  tcp sport 53 notrack
+  udp sport 53 notrack
+}
+```
+
+
 ### queue
 
 Forward packet to userspace for example for IPS/IDS inspection
