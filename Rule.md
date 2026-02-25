@@ -400,6 +400,27 @@ forward {
 ```
 
 
+### nftrace
+
+Enable nftrace ruleset debugging for matching packets [new in version 0.32].
+This is usually done in `input`, `output` or `forward` section. Tracing events
+can be viewed with `nft monitor trace` command.
+
+Example:
+
+```
+input {
+  # Trace all incoming packets - generates lot of trace!
+  nftrace
+}
+
+forward {
+  # Trace all forwarded ssh packets
+  ssh nftrace
+}
+```
+
+
 ## Logging
 
 
