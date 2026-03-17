@@ -38,7 +38,7 @@ IRC channel `#foomuuri` on Libera.Chat.
 * [[IPsec|Rule#sipsec-dipsec]] matching support
 * Ability to [[map|Configuration#zonemap]] certain traffic to separate zones
 * D-Bus API
-* FirewallD emulation for NetworkManager's zone support
+* Firewalld emulation for NetworkManager's zone support
 * Raw nftables [[rules|Rule#nft]] can be used
 * Fresh design, written to use modern nftables's features
 
