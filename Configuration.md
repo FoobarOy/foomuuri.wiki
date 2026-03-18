@@ -417,6 +417,12 @@ Optional `-merge` option disables IP address auto-merge. Normally it is
 recommended to keep it enabled. For `fail2ban` alike scenarios (see below)
 it is recommended to be disabled. [New in version 0.30]
 
+Foomuuri startup will not add IP addresses to lists marked with optional
+`-start` option. Entries will be added later by `foomuuri-iplist.timer`
+service. This can be used with "unsafe" external iplists to make sure
+Foomuuri start will not fail or block your access for first minutes after
+reboot. [New in version 0.33]
+
 Iplists can be manipulated from command line, for example by `fail2ban`
 external program. Command `foomuuri iplist add @setname ipaddress` adds IP
 address to `@setname`. Other commands are `foomuuri iplist list`,
