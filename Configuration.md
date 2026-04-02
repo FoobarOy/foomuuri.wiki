@@ -3,7 +3,7 @@
 ## Configuration files
 
 Foomuuri reads configuration files from `/etc/foomuuri/*.conf` in alphabetical
-order, including all sub directories. Foomuuri also reads static configuration
+order, including all subdirectories. Foomuuri also reads static configuration
 from `/usr/share/foomuuri/*.conf` which can be overwritten in `/etc/foomuuri`.
 
 Raw `nftables` rules can be written to `/etc/foomuuri/*.nft` and they will be
@@ -155,7 +155,7 @@ zone {
 ```
 
 It is also possible to use wildcard interface names. If you define `wg*`
-then make sure that NetworkManager doesn't try to assing `wg0` to any zone.
+then make sure that NetworkManager doesn't try to assign `wg0` to any zone.
 It would create "interval overlap" error as `wg*` and `wg0` conflicts.
 
 ```
