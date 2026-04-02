@@ -387,6 +387,15 @@ iplist {
 Above timeouts are rounded to 15 minutes. This can be configured with
 `systemctl edit foomuuri-iplist.timer` command.
 
+Timeout can be:
+
+* `4w` weeks
+* `2d` days
+* `3h` hours
+* `15m` minutes
+* `900s` seconds
+* `2d3h15m` or `1w90m` combination of above
+
 Downloaded content can be filtered by adding `|filter` after filename,
 URL or hostname. Multiple filters can be chained.
 
