@@ -413,12 +413,12 @@ Maximum content size for downloaded IP address list can be defined with
 `url_max_size=bytes` line [new in version 0.32]. Default value is
 33554432 (32 MiB). List will be ignored if it's too large.
 
-Optional `-merge` option disables IP address auto-merge. Normally it is
+Optional `merge=no` option disables IP address auto-merge. Normally it is
 recommended to keep it enabled. For `fail2ban` alike scenarios (see below)
 it is recommended to be disabled. [New in version 0.30]
 
 Foomuuri startup will not add IP addresses to lists marked with optional
-`-start` option. Entries will be added later by `foomuuri-iplist.timer`
+`start=no` option. Entries will be added later by `foomuuri-iplist.timer`
 service. This can be used with "unsafe" external iplists to make sure
 Foomuuri start will not fail or block your access for first minutes after
 reboot. [New in version 0.33]
@@ -431,7 +431,7 @@ usage. Example:
 
 ```
 iplist {
-  @blacklist -merge
+  @blacklist merge=no
 }
 
 # Manipulate with command:
