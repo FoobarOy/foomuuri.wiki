@@ -68,8 +68,8 @@ destination IP.
 
 ### mac_saddr, mac_daddr
 
-Matches source / destination MAC address for incoming traffic
-[new in version 0.24]. This doesn't work for outgoing traffic.
+Matches source / destination MAC address for incoming traffic. This doesn't
+work for outgoing traffic.
 
 Address can be:
 
@@ -166,9 +166,8 @@ from same port.
 
 ### protocol
 
-Matches specific protocol traffic [new in version 0.22]. For example
-`protocol gre` will match all GRE traffic and `protocol sctp 22` will
-match SCTP traffic to port 22.
+Matches specific protocol traffic. For example `protocol gre` will match all
+GRE traffic and `protocol sctp 22` will match SCTP traffic to port 22.
 
 For TCP, UDP, ICMP and ICMPv6 protocols it is recommended to use
 [[shortcut|Rule#tcp-udp-icmp-icmpv6]] matchers.
@@ -265,9 +264,8 @@ forward {
 ### ct_status
 
 Matches packet's conntrack status, mostly used with
-[[SNAT or DNAT|Configuration#dnat]] [new in version 0.24].
-Valid arguments are: expected, seen-reply, assured, confirmed, snat, dnat,
-dying.
+[[SNAT or DNAT|Configuration#dnat]]. Valid arguments are: expected,
+seen-reply, assured, confirmed, snat, dnat, dying.
 
 
 ### cgroup
@@ -289,8 +287,7 @@ startup.
 
 ### time
 
-Matches current time, date and day of the week [new in version 0.24].
-Argument can be:
+Matches current time, date and day of the week. Argument can be:
 
 * Time `hh:mm` or `hh:mm:ss`
 * Time interval `hh:mm-hh:mm`
@@ -364,9 +361,9 @@ You should always add explicit final statement as last rule to every
 
 ### continue
 
-Continues to next rule [new in version 0.24]. This is used mostly to debug
-rules. For example rule `saddr 10.0.0.4 counter log continue` counts and
-logs traffic from 10.0.0.4 and continues to next rule.
+Continues to next rule. This is used mostly to debug rules. For example rule
+`saddr 10.0.0.4 counter log continue` counts and logs traffic from 10.0.0.4 and
+continues to next rule.
 
 
 ### return
@@ -411,8 +408,8 @@ output filter raw {
 
 ### queue
 
-Forward packet to userspace for example for IPS/IDS inspection
-[new in version 0.25]. Optional flags and target can be specified. Example:
+Forward packet to userspace for example for IPS/IDS inspection. Optional flags
+and target can be specified. Example:
 
 ```
 forward {
@@ -523,7 +520,7 @@ additional entry per second.
 ### log_level
 
 This overrides global `foomuuri { log_level ... }` logging level for this
-single rule [new in version 0.22].
+single rule.
 
 Possible values are:
 
@@ -778,9 +775,9 @@ output {   # localhost-public
 ### conntrack, -conntrack
 
 Rules are processed after conntrack check (flag `conntrack`, default value).
-Flag `-conntrack` [new in version 0.24] can be added to process rule before
-conntrack. Conntrack will accept established and related traffic so normal
-rule will see only new traffic.
+Flag `-conntrack` can be added to process rule before conntrack. Conntrack
+will accept established and related traffic so normal rule will see only new
+traffic.
 
 This can be used to count all traffic instead of new connections only, or
 to accept traffic without adding it to conntrack. For example high load

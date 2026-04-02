@@ -266,9 +266,9 @@ Foomuuri will automatically add final `drop log` (or `reject log` for
 `localhost-something`) rule to zone-zone section if not specified. It is
 always better to add explicit final rule to configuration.
 
-Zone-zone section `localhost-localhost` [new in version 0.22] (aka loopback
-traffic, aka `127.0.0.1` and `::1`) is special case. It's final rule is
-`accept`. Usually there is no need to add `localhost-localhost`section.
+Zone-zone section `localhost-localhost` (aka loopback traffic, aka
+`127.0.0.1` and `::1`) is special case. It's final rule is `accept`. Usually
+there is no need to add `localhost-localhost`section.
 
 Normal use case for `localhost-localhost` is to deny some traffic and then
 accept everything else.
@@ -470,7 +470,7 @@ above [[iplist|Configuration#iplist]] section.]
 Instead of using static IP addresses Foomuuri can perform periodical DNS
 lookups for hostnames and store their IPv4 and IPv6 addresses to set. Set
 name must begin with `@` character. Static IPv4 or IPv6 address with or
-without mask can also be used [new in version 0.25].
+without mask can also be used.
 
 ```
 resolve {
@@ -507,7 +507,7 @@ This is similar to `resolve` but set content can be specified as:
 
 * Filename containing one IP address per line, with or without mask
 * URL for file, as above
-* IPv4 or IPv6 address, with or without mask [new in version 0.25]
+* IPv4 or IPv6 address, with or without mask.
 
 `iplist` can be used to blacklist or whitelist IP addresses, or to
 download IP address country databases (aka geolocation). Set name must
@@ -557,8 +557,8 @@ public-localhost {
 Lookups are refreshed every 24 hours. Like in `resolve`, lookups are
 cached for 10 days for lookup failures, reloads and reboots.
 
-Refresh interval can be configured [new in version 0.22] globally or
-per-iplist with `refresh` option:
+Refresh interval can be configured globally or per-iplist with
+`refresh` option:
 
 ```
 iplist {
@@ -607,7 +607,7 @@ localhost-internal {
 ```
 
 Matcher `szone -public` can be used in rule to skip adding it to
-`public-localhost` [new in version 0.24]. Example:
+`public-localhost`. Example:
 
 ```
 any-localhost {
@@ -755,7 +755,6 @@ dnat {
   daddr 10.0.0.1 http dnat 10.0.0.2:8080
 
   # http traffic to fd00:f00::1 is DNAT'ed to fd00:f00::2 port 8080
-  # [new in version 0.22]
   daddr fd00:f00::1 http dnat [fd00:f00::2]:8080
 
   # http traffic to 10.0.0.6 is DNAT'ed to 10.0.0.7, port doesn't change
@@ -837,9 +836,8 @@ postrouting nat srcnat + 20 {
 ## invalid, rpfilter, smurfs
 
 Packets entering `invalid`, `rpfilter` or `smurfs` chains will be dropped.
-These sections can be used to specify more rules to them [new in version 0.23].
-For example load balanced IPVS traffic might enter to `invalid` chain and must
-be accepted:
+These sections can be used to specify more rules to them. For example load
+balanced IPVS traffic might enter to `invalid` chain and must be accepted:
 
 ```
 invalid {
