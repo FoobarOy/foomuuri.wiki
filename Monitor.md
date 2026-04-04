@@ -3,7 +3,7 @@
 Foomuuri includes simple network connectivity monitor. It can monitor your
 internet connection by pinging some external server. Command can
 be run if network link goes up or down. Example
-[[command|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor.event]]
+[[command|https://github.com/FoobarOy/foomuuri/blob/main/misc/monitor.event]]
 to send an email notification to root is included in doc directory. Another
 examples are [[multiple ISP|Multiple-ISP]] configurations and commands.
 
@@ -60,7 +60,7 @@ Target is considered down if 30 of the last 100 pings were failures or
 last 10 pings were failures.
 
 `curl` and other programs can also be used instead of `fping`. See example
-[[shell script|https://github.com/FoobarOy/foomuuri/blob/main/doc/monitor-example-command.sh]]
+[[shell script|https://github.com/FoobarOy/foomuuri/blob/main/misc/monitor-example-command.sh]]
 how to use them.
 
 It is recommended to use IP address instead of hostname as `fping` target.
