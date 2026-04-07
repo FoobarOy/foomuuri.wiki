@@ -1,4 +1,6 @@
-# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+> [!IMPORTANT]
+> Documentation is moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]].
+> This wiki documentation is depreciated.
 
 # Rule
 
