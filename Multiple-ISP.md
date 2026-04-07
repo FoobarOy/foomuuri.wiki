@@ -1,3 +1,5 @@
+# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+
 # Multiple ISP
 
 Foomuuri supports multiple ISPs (aka multi-ISP aka multi-WAN aka multiple

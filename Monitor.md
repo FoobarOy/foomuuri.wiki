@@ -1,3 +1,5 @@
+# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+
 # Foomuuri Monitor
 
 Foomuuri includes simple network connectivity monitor. It can monitor your

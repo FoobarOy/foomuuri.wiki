@@ -1,3 +1,5 @@
+# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+
 # Rule
 
 Each line in configuration section is a single rule. Single rule contains

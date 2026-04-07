@@ -1,3 +1,5 @@
+# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+
 # Getting Started
 
 The easiest way to install Foomuuri is to use packages from your Linux

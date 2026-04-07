@@ -1,3 +1,5 @@
+# Documentation moved to [[https://foomuuri.foobar.fi/latest/|https://foomuuri.foobar.fi/latest/]]
+
 # Foomuuri
 
 Foomuuri is a multizone bidirectional nftables firewall.
